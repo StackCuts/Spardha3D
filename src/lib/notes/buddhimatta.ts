@@ -2,6 +2,136 @@ import type { ChapterExamNote } from "@/lib/notes/types";
 
 export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
   {
+    chapterId: "series",
+    bookId: "buddhimatta",
+    chapterNumber: 1,
+    title: {
+      mr: "संख्या व अक्षर मालिका — Δ₁/Δ₂ पायरी, n²±n, n³−n, चुकीचे पद व लयबद्ध गट",
+      semi: "Number & Letter Series — Difference Ladder, Power Forms, Wrong Term & Cyclic Groups",
+      en: "Number & Letter Series — Pattern Recognition & Quick Formulas",
+    },
+    weightageMarks: "3–6 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मधील सर्वाधिक गुण देणारा ३–६ प्रश्नांचा घटक",
+      semi: "Top 3–6 question high-weightage topic in Police, Talathi TCS & MPSC Prelims",
+      en: "Highest-frequency reasoning chapter across Police, Talathi TCS & MPSC Prelims",
+    },
+    blueprintSummary: {
+      mr: "हळू वाढ दिसल्यास Δ₁ → Δ₂ पायरी काढा; 0,6,24,60,120 म्हणजे n³−n व 2,6,12,20 म्हणजे n²+n लक्षात ठेवा; चुकीच्या पदात दोन शेजारचे फरक बिघडतात; आणि लयबद्ध गटांत एकूण लांबी N मोजून समान भाग पाडा.",
+      semi: "Compute Δ₁ → Δ₂ for gradual series, spot n²+n / n³−n benchmarks instantly, pinpoint wrong terms via two broken gaps, and slice cyclic blanks by total length N.",
+      en: "Solve linear/quadratic series via difference ladders, memorize power templates, isolate faulty terms by double-gap breaks, and factor rhythmic letter strings.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "sr-ladder",
+        title: {
+          mr: "पायरी पद्धत (Δ₁ व दुहेरी फरक Δ₂)",
+          semi: "First & Second Difference Ladder (Δ₁ → Δ₂)",
+          en: "Two-Level Difference Ladder",
+        },
+        latex: "\\Delta_1 = T_{k+1} - T_k \\quad|\\quad \\Delta_2 = \\Delta_1(k+1) - \\Delta_1(k) = \\text{स्थिर}",
+        note: {
+          mr: "हळू वाढत्या ७०% मालिका पहिल्या किंवा दुसऱ्या फरकाच्या पायरीतच सुटतात.",
+          semi: "70% of slow-growing series stabilize to a constant step at Δ₁ or Δ₂.",
+          en: "Take differences until constant, then step back upward.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "sr-power",
+        title: {
+          mr: "वर्ग-घन साचे (n²+n, n²−1, n³−n)",
+          semi: "Standard Power Templates (n²±n, n³−n)",
+          en: "Benchmark Square & Cube Patterns",
+        },
+        latex: "n^2+n:\\; 2,6,12,20,30,42 \\quad|\\quad n^3-n:\\; 0,6,24,60,120,210",
+        note: {
+          mr: "2,6,12,20 किंवा 0,6,24,60 दिसताच थेट n²+n किंवा n³−n लावा — फरक काढायची गरज नाही!",
+          semi: "Recognize 2,6,12,20,30 as n²+n and 0,6,24,60,120 as n³−n on sight.",
+          en: "Instant landmark recognition avoids slow gap calculations.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "sr-cyclic",
+        title: {
+          mr: "लयबद्ध अक्षर गट नियम (एकूण लांबी N)",
+          semi: "Cyclic Letter Series Total-Length Rule",
+          en: "Block Partitioning for Letter Blanks",
+        },
+        latex: "N=12 \\Rightarrow 3\\times 4 \\text{ किंवा } 4\\times 3 \\quad|\\quad N=15 \\Rightarrow 3\\times 5 \\quad|\\quad N=16 \\Rightarrow 4\\times 4",
+        note: {
+          mr: "अक्षरे + '_' रिकाम्या जागा दोन्ही मिळून एकूण N मोजा आणि समान गटांत रेषा मारा.",
+          semi: "Count blanks '_' included in N, slice evenly, and copy matching block columns.",
+          en: "Include underscore slots when calculating total string length N.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "sr-m1",
+        wrong: {
+          mr: "2, 3, 5, 7, 11, 13 नंतर विषम संख्या समजून 15 उत्तर निवडणे",
+          semi: "Picking 15 after 2, 3, 5, 7, 11, 13 by confusing primes with odd numbers",
+          en: "Mistaking prime sequence for odd numbers and selecting 15",
+        },
+        right: {
+          mr: "सुरुवात 2 ने असेल तर त्या मूळ संख्या (Primes) असतात; 13 नंतर 17 येते (15 मूळ नाही!).",
+          semi: "2 is even, so 2,3,5,7,11,13 is Prime series — next term is 17 (not 15)!",
+          en: "Presence of 2 signals primes; next prime after 13 is 17.",
+        },
+      },
+      {
+        id: "sr-m2",
+        wrong: {
+          mr: "a_ca_cab_... सारख्या मालिकेत फक्त अक्षरे मोजून गट पाडणे ('_' सोडून देणे)",
+          semi: "Counting only visible letters while ignoring '_' blanks in cyclic group partitioning",
+          en: "Omitting blank slots when finding total cyclic length N",
+        },
+        right: {
+          mr: "अक्षरे आणि रिकाम्या जागा दोन्ही मिळून एकूण N मोजा (उदा. 8 अक्षरे + 4 रकाने = 12 ⇒ 3×4 गट).",
+          semi: "Always include blank underscores in N (e.g., 8 letters + 4 blanks = 12 → 3×4 blocks).",
+          en: "Always sum letters plus blanks before factoring into equal groups.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "sr-ex1",
+        marksLabel: { mr: "MPSC / तलाठी टाइप", semi: "MPSC / Talathi Type", en: "MPSC / Talathi Type" },
+        question: {
+          mr: "5, 10, 17, 26, 39, 50 या मालिकेत चुकीचे पद (Wrong Term) कोणते व त्याजागी काय हवे?",
+          semi: "Find the wrong number in 5, 10, 17, 26, 39, 50 and its correct replacement.",
+          en: "Identify the wrong term in 5, 10, 17, 26, 39, 50.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: फरक काढा ⇒ +5, +7, +9, +13, +11.",
+              semi: "Step 1: Consecutive differences = +5, +7, +9, +13, +11.",
+              en: "Step 1: Compute adjacent differences: +5, +7, +9, +13, +11.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: +5, +7, +9 नंतर +11 आणि +13 हवे होते (किंवा n²+1: 2²+1..7²+1); येथे 39 मुळे दोन्ही शेजारचे फरक बिघडले, म्हणून 39 ऐवजी 6²+1 = 37 हवे!",
+              semi: "Step 2: Both gaps around 39 (+13, +11) deviate from +11, +13 (n²+1 rule: 6²+1 = 37).",
+              en: "Step 2: Both neighbors of 39 break the odd-difference progression (+11, +13); 39 should be 37.",
+            },
+            latex: "6^2 + 1 = 37 \\neq 39 \\implies \\Delta = +11, +13 \\text{ बरोबर!}",
+          },
+        ],
+        finalAnswer: { mr: "३९ चुकीचे (बरोबर ३७)", semi: "39 is wrong (Correct: 37)", en: "39 (should be 37)" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/series/",
+  },
+  {
     chapterId: "coding-decoding",
     bookId: "buddhimatta",
     chapterNumber: 2,

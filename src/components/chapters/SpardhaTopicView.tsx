@@ -23,6 +23,7 @@ import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { PercentageLab } from "@/components/chapters/PercentageLab";
 import { ProfitLossLab } from "@/components/chapters/ProfitLossLab";
 import { RatioPartnershipLab } from "@/components/chapters/RatioPartnershipLab";
+import { SeriesLab } from "@/components/chapters/SeriesLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { VennSyllogismLab } from "@/components/chapters/VennSyllogismLab";
@@ -147,6 +148,7 @@ export function SpardhaTopicView({
   const isCodingDecoding = chapter.id === "coding-decoding";
   const isCountingMirror = chapter.id === "counting-mirror";
   const isVennSyllogism = chapter.id === "venn-syllogism";
+  const isSeries = chapter.id === "series";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
@@ -160,7 +162,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -203,6 +205,8 @@ export function SpardhaTopicView({
           <CountingMirrorLab chapter={chapter} />
         ) : isVennSyllogism ? (
           <VennSyllogismLab chapter={chapter} />
+        ) : isSeries ? (
+          <SeriesLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (

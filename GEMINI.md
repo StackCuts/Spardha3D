@@ -36,9 +36,10 @@
    - **#10 `ages` (`Ages3DStage` 3D Constant Age Gap-Lock & Past-Now-Future Timeline + (S±D)/2 Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`b76674e`)**
    - **#11 `counting-mirror` (`CountingMirror3DStage` 3D Triangle Base-Sum × Floors & Mirror/Water Flip + R×C Grid & Word Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`c897a9b`)**
    - **#12 `venn-syllogism` (`VennSyllogism3DStage` 3D All/Some/No/Only-a-Few Rings & Set Union Stack + Conclusion Verifier + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`8bbffab`)**
-   - **#13 `coding-decoding` (`CodingDecoding3DStage` 3D EJOTY Shifts & Opposite Pairs Sum=27 + Live Word-Rank Tester + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - **#13 `coding-decoding` (`CodingDecoding3DStage` 3D EJOTY Shifts & Opposite Pairs Sum=27 + Live Word-Rank Tester + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`7d60396`)**
+   - **#14 `series` (`Series3DStage` 3D Difference Ladder Δ₁/Δ₂ & Power Towers n²±n/n³−n + Live Solver & Cyclic Slicer + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
    - **Remaining Chapters Queue:**
-     - **Buddhimatta (`4` remaining + `1` starter upgrade):** `series`, `blood-relations`, `seating-ranking`, `puzzles` (include Data Interpretation Pie/Bar/Table DI coverage), plus `cubes-dice` full 4-module upgrade.
+     - **Buddhimatta (`3` remaining + `1` starter upgrade):** `blood-relations`, `seating-ranking`, `puzzles` (include Data Interpretation Pie/Bar/Table DI coverage), plus `cubes-dice` full 4-module upgrade.
      - **Ankganit (`5` remaining + `1` starter upgrade):** `number-system`, `fractions-decimals`, `lcm-hcf`, `indices-surds`, `mensuration-area`, plus `foundation-math` full 4-module upgrade.
 3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
    - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
