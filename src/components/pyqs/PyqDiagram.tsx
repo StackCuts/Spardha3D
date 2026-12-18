@@ -944,6 +944,88 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
     );
   }
 
+  if (id === "mpsc-2023-q95-seating") {
+    const seats = ["B", "E", "G", "F", "D", "C", "A"];
+    return (
+      <div className="my-2 overflow-hidden rounded-xl border border-indigo-200 bg-white p-2.5">
+        <svg viewBox="0 0 360 120" className="mx-auto block w-full max-w-[360px]" aria-label="Seating Order Diagram for MPSC 2023 Q95">
+          <text x="20" y="22" fontSize="11" fontWeight="700" fill="#475569">उत्तर टोक (North)</text>
+          <text x="340" y="22" textAnchor="end" fontSize="11" fontWeight="700" fill="#475569">दक्षिण टोक (South)</text>
+          <line x1="20" y1="34" x2="340" y2="34" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4 3" />
+          {seats.map((s, idx) => {
+            const x = 32 + idx * 45;
+            const isG = s === "G";
+            const isF = s === "F";
+            return (
+              <g key={s}>
+                <rect
+                  x={x - 16}
+                  y={44}
+                  width="32"
+                  height="32"
+                  rx="8"
+                  fill={isF ? "#dcfce7" : isG ? "#dbeafe" : "#f8fafc"}
+                  stroke={isF ? "#16a34a" : isG ? "#2563eb" : "#64748b"}
+                  strokeWidth={isF || isG ? "2.4" : "1.6"}
+                />
+                <text x={x} y={64} textAnchor="middle" fontSize="14" fontWeight="800" fill="#0f172a">{s}</text>
+                <text x={x} y={92} textAnchor="middle" fontSize="10" fontWeight="700" fill="#64748b">
+                  {idx + 1}
+                </text>
+              </g>
+            );
+          })}
+          <text x="180" y="111" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#15803d">
+            पूर्वेकडे तोंड ⇒ उजवी बाजू दक्षिणेकडे → G च्या लगेच उजवीकडे F!
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "mpsc-2023-q99-compass") {
+    return (
+      <div className="my-2 overflow-hidden rounded-xl border border-emerald-200 bg-white p-2.5">
+        <svg viewBox="0 0 340 192" className="mx-auto block w-full max-w-[340px]" aria-label="Direction Compass Diagram for MPSC 2023 Q99">
+          <defs>
+            <marker id="mpscArrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563eb" />
+            </marker>
+            <marker id="mpscArrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+          <text x="115" y="20" textAnchor="middle" fontSize="11" fontWeight="800" fill="#475569">उत्तर (N)</text>
+          <text x="306" y="114" textAnchor="middle" fontSize="11" fontWeight="800" fill="#475569">पूर्व (E)</text>
+          <line x1="45" y1="150" x2="115" y2="150" stroke="#2563eb" strokeWidth="2.5" markerEnd="url(#mpscArrowBlue)" />
+          <text x="80" y="164" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4ed8">१. पूर्वेकडे</text>
+          <line x1="115" y1="150" x2="115" y2="50" stroke="#2563eb" strokeWidth="2.5" markerEnd="url(#mpscArrowBlue)" />
+          <text x="64" y="102" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4ed8">२. 90° डावे (50m)</text>
+          <line x1="115" y1="50" x2="177" y2="112" stroke="#0f172a" strokeWidth="2.6" />
+          <circle cx="177" cy="112" r="4" fill="#0f172a" />
+          <text x="182" y="130" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0f172a">३. 135° उजवे (आग्नेय / SE)</text>
+          <line x1="177" y1="112" x2="228" y2="61" stroke="#059669" strokeWidth="2.8" markerEnd="url(#mpscArrowGreen)" />
+          <text x="242" y="46" textAnchor="middle" fontSize="11" fontWeight="800" fill="#047857">डावा हात = ईशान्य (NE)</text>
+          <text x="170" y="183" textAnchor="middle" fontSize="10" fontWeight="700" fill="#334155">
+            तोंड आग्नेय (135°) कडे ⇒ 90° डावा हात ईशान्य (45° NE) कडे!
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "mpsc-2023-q100-venn") {
+    return (
+      <div className="my-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-2.5">
+        <svg viewBox="0 0 280 150" className="mx-auto block w-full max-w-[280px]" aria-label="Three-Circle Venn Diagram for MPSC 2023 Q100">
+          <circle cx="90" cy="60" r="44" fill="none" stroke="#0f172a" strokeWidth="2.2" />
+          <circle cx="190" cy="60" r="44" fill="none" stroke="#0f172a" strokeWidth="2.2" />
+          <circle cx="140" cy="96" r="44" fill="none" stroke="#0f172a" strokeWidth="2.2" />
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div className="my-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-500">
       Visual Reference ({id})

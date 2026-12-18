@@ -58,6 +58,12 @@ const TALATHI_2023_A17_S1_ANKGANIT_IDS = [
 const TALATHI_2023_A17_S1_BUDDHIMATTA_IDS = [
   1, 2, 4, 5, 6, 8, 9, 10, 12, 17, 21, 22, 25,
 ].map((n) => `t23a17s1-q${n}`);
+const MPSC_2023_COMBINE_ANKGANIT_IDS = [
+  81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 94,
+].map((n) => `mpsc23-q${n}`);
+const MPSC_2023_COMBINE_BUDDHIMATTA_IDS = [
+  91, 92, 93, 95, 96, 97, 98, 99, 100,
+].map((n) => `mpsc23-q${n}`);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -152,6 +158,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "नवी मुंबई पेपरमधील सर्व ४९ अंकगणित + बुद्धिमत्ता प्रश्न • ७ SVG आकृत्या व बेसिक-ट्रिक सोल्यूशन्ससह",
       semi: "All 49 Maths & Reasoning Qs from Navi Mumbai 2026 • 7 SVGs Verified",
       en: "49 Mathematically Verified Maths & Reasoning Qs with 7 custom SVGs",
+    },
+    isLive: true,
+  },
+  {
+    id: "mpsc-2023-combine-prelims",
+    year: 2023,
+    subject: "mpsc",
+    session: {
+      mr: "MPSC संयुक्त गट-ब व गट-क पूर्व परीक्षा २०२३ (संच A)",
+      semi: "MPSC Combine Group B & C Prelims 2023 (Set A)",
+      en: "MPSC Non-Gazetted Group B & C Combined Prelims 2023 (Set A)",
+    },
+    paperCode: "Set A • Q.81–Q.100 (20 Marks • Final Key Verified)",
+    maxMarks: 20,
+    durationMinutes: 25,
+    highlights: {
+      mr: "३० एप्रिल २०२३ संयुक्त पूर्व परीक्षा (संच A) मधील सर्व २० अंकगणित व बुद्धिमत्ता प्रश्न • ७ जून २०२३ अंतिम उत्तरतालिकेसह १००% पडताळलेले",
+      semi: "All 20 Math & Reasoning Qs (Q.81–Q.100, Set A) from 30 Apr 2023 Combine Prelims • 100% Final Key Verified",
+      en: "Official 30 Apr 2023 Combine Group B & C Prelims (Q.81–Q.100) with Zero Base + 15s Tricks & 3 custom SVGs",
     },
     isLive: true,
   },
@@ -326,6 +351,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 26,
         attemptRule: "13/13",
         questionIds: TALATHI_2023_A17_S1_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "mpsc-2023-combine-prelims": {
+    id: "mpsc-2023-combine-prelims",
+    maxMarks: 20,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 11,
+        attemptRule: "11/11",
+        questionIds: MPSC_2023_COMBINE_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 9,
+        attemptRule: "9/9",
+        questionIds: MPSC_2023_COMBINE_BUDDHIMATTA_IDS,
       },
     ],
   },
