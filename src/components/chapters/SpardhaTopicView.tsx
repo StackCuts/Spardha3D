@@ -18,6 +18,7 @@ import { InterestLab } from "@/components/chapters/InterestLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { PercentageLab } from "@/components/chapters/PercentageLab";
 import { ProfitLossLab } from "@/components/chapters/ProfitLossLab";
+import { RatioPartnershipLab } from "@/components/chapters/RatioPartnershipLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
@@ -141,6 +142,7 @@ export function SpardhaTopicView({
   const isTimeWork = chapter.id === "time-work";
   const isPercentage = chapter.id === "percentage";
   const isProfitLoss = chapter.id === "profit-loss";
+  const isRatioPartnership = chapter.id === "ratio-partnership";
   const isInterest = chapter.id === "interest";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
@@ -148,7 +150,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isInterest && (
+        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -191,6 +193,8 @@ export function SpardhaTopicView({
           <PercentageLab chapter={chapter} />
         ) : isProfitLoss ? (
           <ProfitLossLab chapter={chapter} />
+        ) : isRatioPartnership ? (
+          <RatioPartnershipLab chapter={chapter} />
         ) : isInterest ? (
           <InterestLab chapter={chapter} />
         ) : (

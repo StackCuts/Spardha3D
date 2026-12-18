@@ -544,6 +544,206 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/profit-loss/",
   },
   {
+    chapterId: "ratio-partnership",
+    bookId: "ankganit",
+    chapterNumber: 9,
+    title: {
+      mr: "गुणोत्तर, प्रमाण, मिश्रण व भागीदारी — शेजार व Alligation नोट्स",
+      semi: "Ratio, Proportion, Mixture & Partnership Notes",
+      en: "Ratio, Alligation & Partnership Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मधील सर्वाधिक विचारले जाणारे मिश्रण व भागीदारी गणिते",
+      semi: "High-yield ratio, milk-water, coins & partnership chapter",
+      en: "Core quantitative topic for Police Bharti, Talathi & MPSC",
+    },
+    blueprintSummary: {
+      mr: "शेजार ट्रिकने A:B:C विलीनीकरण, दूध-पाणीत स्थिर घटक स्केलिंग, Alligation क्रॉस, x(1−y/x)ⁿ बदली आणि भांडवल×मुदत = नफा ही ५ सूत्रे पाठ ठेवा.",
+      semi: "Master Neighbor ratio merge, Constant-Milk scaling, Alligation cross, x(1−y/x)^n, and Capital×Time.",
+      en: "Merge multi-ratios, balance constant mixture ingredients, and split profits by Capital × Time.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "rp-merge",
+        title: {
+          mr: "गुणोत्तर विलीनीकरण (A:B:C) व मध्यम/तृतीय/चतुर्थ प्रमाण",
+          semi: "Neighbor Merge & Mean / Third / Fourth Proportions",
+          en: "Ratio Merging & Proportional Identities",
+        },
+        latex: "\\begin{gathered} A:B,\\; B:C \\Rightarrow A:B:C \\\\ \\text{Mean}=\\sqrt{ab},\\; \\text{3rd}=\\frac{b^2}{a},\\; \\text{4th}=\\frac{bc}{a} \\end{gathered}",
+        note: {
+          mr: "शेजारच्या रिकाम्या जागी शेजारचाच अंक भरून उभा गुणाकार करा; C:B उलटे दिले असल्यास आधी B:C करा.",
+          semi: "Fill blanks with adjacent neighbor values; flip C:B to B:C before aligning.",
+          en: "Fill adjacent slots to align the middle term before multiplying down.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "rp-mix",
+        title: {
+          mr: "Alligation क्रॉस नियम व साखळी बदली सूत्र",
+          semi: "Rule of Alligation & Repeated Replacement",
+          en: "Alligation Cross & Replacement Power",
+        },
+        latex: "\\begin{gathered} \\frac{Q_1}{Q_2} = \\frac{D - M}{M - C} \\\\ \\text{उरलेले दूध} = x\\left(1 - \\frac{y}{x}\\right)^n \\end{gathered}",
+        note: {
+          mr: "ऑलगेशनमध्ये तिन्ही किंमती नेहमी खरेदी किमतीत (CP) असाव्यात; बदली प्रक्रियेत n म्हणजे एकूण फेऱ्या.",
+          semi: "Keep all three values in CP for Alligation; n is total replacement cycles.",
+          en: "Always convert mean selling price to cost price before Alligation subtraction.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "rp-coins",
+        title: {
+          mr: "नाण्यांची पिशवी (₹1:50p:25p) व स्थिर दूध स्केलिंग",
+          semi: "Coin Bag Pack Value & Constant Liquid Scaling",
+          en: "Coin Count-to-Value & Invariant Component",
+        },
+        latex: "\\begin{gathered} \\text{पॅक मूल्य} = \\sum (n_i \\cdot v_i) \\\\ \\text{नवे पाणी} - \\text{जुने पाणी} = \\Delta W \\end{gathered}",
+        note: {
+          mr: "पाणी जोडल्यास दुधाचे लिटर प्रमाण स्थिर ठेवून नवीन गुणोत्तर जुळवा; नाण्यांत संख्या × दर्शनी किंमत करा.",
+          semi: "Lock milk quantity when only water is added; multiply coin ratio by face value.",
+          en: "Scale ratios using the untouched ingredient as anchor.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+      {
+        id: "rp-partner",
+        title: {
+          mr: "भागीदारी नफा वाटप (भांडवल × मुदत) व क्रॉस-फरक",
+          semi: "Partnership Profit (Capital × Time)",
+          en: "Partnership Capital × Time Rule",
+        },
+        latex: "P_1 : P_2 = (C_1 \\cdot T_1) : (C_2 \\cdot T_2)",
+        note: {
+          mr: "उशिरा सामील झाल्यास '12 − विलंब महिने' ही मुदत घ्या; हजार शून्ये आधीच कट करा.",
+          semi: "If partner joins m months late in a 1-year business, Time = 12 − m.",
+          en: "Subtract joining delay from total duration before multiplying capital.",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "rp-m1",
+        wrong: {
+          mr: "'B 4 महिन्यांनंतर आला' म्हणून B ची मुदत T₂ = 4 महिने घेणे",
+          semi: "Taking Time = 4 months when partner joins AFTER 4 months",
+          en: "Plugging joining delay directly as investment duration",
+        },
+        right: {
+          mr: "वर्षाअंती नफ्यासाठी राहिलेली मुदत T₂ = 12 − 4 = 8 महिने घ्यायची!",
+          semi: "Subtract delay from total period: Time = 12 − 4 = 8 months!",
+          en: "Remaining business period is 12 − 4 = 8 months.",
+        },
+      },
+      {
+        id: "rp-m2",
+        wrong: {
+          mr: "A:B = 2:3 आणि C:B = 5:4 मध्ये C:B न उलटता सरळ शेजार गुणाकार करणे",
+          semi: "Multiplying A:B and C:B directly without aligning middle term B",
+          en: "Applying neighbor fill without placing shared term B in center",
+        },
+        right: {
+          mr: "आधी C:B ला उलटे करून B:C = 4:5 करा, मगच A:B:C = 8:12:15 काढा!",
+          semi: "Flip C:B = 5:4 into B:C = 4:5 first so common term B aligns vertically!",
+          en: "Reorder C:B to B:C = 4:5 before merging.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "rp-ex1",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "45 लिटर दूध-पाणी मिश्रणात प्रमाण 4:1 आहे. त्यात किती लिटर पाणी टाकल्यास नवीन प्रमाण 3:2 होईल?",
+          semi: "45L mixture has Milk:Water = 4:1. How much water to add so new ratio becomes 3:2?",
+          en: "45L mixture (4:1): how much water to add to make ratio 3:2?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "सुरुवातीला 4+1 = 5 भाग = 45L ⇒ 1 भाग = 9L ⇒ दूध = 36L आणि पाणी = 9L.",
+              semi: "5 parts = 45L ⇒ Milk = 36L, Water = 9L.",
+              en: "Milk = 36L, Water = 9L.",
+            },
+          },
+          {
+            text: {
+              mr: "फक्त पाणी घातल्याने दूध 36L स्थिर राहील. नव्या 3:2 मध्ये 3 भाग = 36L ⇒ 1 भाग = 12L ⇒ नवे पाणी = 2×12 = 24L ⇒ जोडलेले पाणी = 24−9 = 15L.",
+              semi: "New 3 parts milk = 36L ⇒ 2 parts water = 24L ⇒ Added = 24 − 9 = 15L.",
+              en: "36L stays fixed as 3 parts ⇒ water becomes 24L (+15L added).",
+            },
+            latex: "\\text{नवे पाणी} = 24\\text{L} \\Rightarrow +W = 24 - 9 = 15\\text{L}",
+          },
+        ],
+        finalAnswer: { mr: "15 लिटर पाणी", semi: "15 Litres Water", en: "15 Litres Water" },
+      },
+      {
+        id: "rp-ex2",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "एका पिशवीत ₹1, 50 पैसे व 25 पैशांची नाणी 2:3:4 प्रमाणात असून एकूण रक्कम ₹180 आहे, तर 50 पैशांची नाणी किती?",
+          semi: "₹1, 50p, 25p coins in ratio 2:3:4 total ₹180. Find number of 50p coins.",
+          en: "Bag of ₹1, 50p, 25p coins (2:3:4) sums to ₹180. Count of 50p coins:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "1 पॅक मूल्य = 2(₹1) + 3(₹0.50) + 4(₹0.25) = 2 + 1.5 + 1 = ₹4.50.",
+              semi: "1 pack value = 2 + 1.5 + 1 = ₹4.50.",
+              en: "Pack value = ₹4.50.",
+            },
+          },
+          {
+            text: {
+              mr: "पॅक संख्या k = 180 / 4.5 = 40 ⇒ 50 पैशांची नाणी = 3 × 40 = 120.",
+              semi: "k = 180 / 4.5 = 40 ⇒ 50p coins = 3 × 40 = 120.",
+              en: "k = 40 ⇒ 50p coins = 120.",
+            },
+            latex: "k = \\frac{180}{4.5} = 40 \\Rightarrow 3\\times 40 = 120\\text{ नाणी}",
+          },
+        ],
+        finalAnswer: { mr: "120 नाणी", semi: "120 Coins", en: "120 Coins" },
+      },
+      {
+        id: "rp-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "40 लिटर शुद्ध दुधातून 4 लिटर काढून पाणी घातले (एकूण 2 वेळा क्रिया). शेवटी किती लिटर दूध शिल्लक राहील?",
+          semi: "From 40L pure milk, 4L is replaced with water twice total. Remaining pure milk?",
+          en: "40L pure milk, 4L replaced with water twice total. Milk remaining:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "दरवेळी काढलेला अंश y/x = 4/40 = 1/10 (10%) व एकूण फेऱ्या n = 2.",
+              semi: "Fraction replaced y/x = 4/40 = 1/10; n = 2 cycles.",
+              en: "y/x = 4/40 = 1/10, n = 2.",
+            },
+          },
+          {
+            text: {
+              mr: "उरलेले दूध = 40 × (9/10)² = 40 × 0.81 = 32.4 लिटर.",
+              semi: "Remaining Milk = 40 × (0.9)² = 32.4 L.",
+              en: "Milk = 40 × 0.81 = 32.4 L.",
+            },
+            latex: "40\\left(1 - \\frac{4}{40}\\right)^2 = 40\\times\\frac{81}{100} = 32.4\\text{L}",
+          },
+        ],
+        finalAnswer: { mr: "32.4 लिटर दूध", semi: "32.4 Litres Milk", en: "32.4 Litres Milk" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/ratio-partnership/",
+  },
+  {
     chapterId: "interest",
     bookId: "ankganit",
     chapterNumber: 11,
