@@ -582,6 +582,60 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
     );
   }
 
+  if (id === "thane-2026-q16-grid") {
+    const rows = [
+      ["81", "5", "4"],
+      ["361", "10", "9"],
+      ["144", "?", "7"],
+    ];
+    return (
+      <div className="my-2 inline-block rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <table className="border-collapse text-center text-sm font-bold text-slate-900">
+          <tbody>
+            {rows.map((r, ri) => (
+              <tr key={ri}>
+                {r.map((val, ci) => (
+                  <td
+                    key={ci}
+                    className={`h-10 w-16 border border-slate-800 ${
+                      val === "?" ? "bg-amber-50 text-amber-700" : "bg-white"
+                    }`}
+                  >
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  if (id === "thane-2026-q98-strip") {
+    const cells = ["1", "2", "4", "7", "11", "16", "?"];
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <table className="border-collapse text-center text-sm font-bold text-slate-900">
+          <tbody>
+            <tr>
+              {cells.map((val, idx) => (
+                <td
+                  key={idx}
+                  className={`h-10 w-10 border border-slate-800 ${
+                    val === "?" ? "bg-amber-50 text-amber-700" : "bg-white"
+                  }`}
+                >
+                  {val}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   return (
     <div className="my-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-500">
       Visual Reference ({id})

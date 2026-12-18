@@ -38,6 +38,12 @@ const AMRAVATI_2026_ANKGANIT_IDS = Array.from(
   { length: 25 },
   (_, i) => `amravati26-q${76 + i}`,
 );
+const THANE_2026_ANKGANIT_IDS = [
+  1, 2, 3, 4, 5, 6, 7, 19, 23, 24, 47, 62, 69, 73, 91, 92, 93, 95, 96, 97, 99, 100,
+].map((n) => `thane26-q${n}`);
+const THANE_2026_BUDDHIMATTA_IDS = [
+  8, 9, 10, 11, 12, 13, 14, 15, 16, 49, 53, 58, 63, 64, 68, 89, 94, 98,
+].map((n) => `thane26-q${n}`);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -94,6 +100,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "अमरावती ग्रामीण पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • संच A उत्तरतालिकेसह पडताळणी",
       semi: "All 50 Reasoning & Arithmetic Qs from Amravati Rural • Set A Verified",
       en: "Full 50 Qs (Q.26–Q.50 & Q.76–Q.100) from Official Set A with Dual Solutions",
+    },
+    isLive: true,
+  },
+  {
+    id: "police-2026-thane",
+    year: 2026,
+    subject: "police",
+    session: {
+      mr: "ठाणे शहर पोलीस भरती (२९ मार्च २०२६ • संच D)",
+      semi: "Thane City Police Bharti (29 Mar 2026 • Set D)",
+      en: "Thane City Police Bharti (29 Mar 2026 • Set D)",
+    },
+    paperCode: "Official Set D • 40 Qs (40 Marks • Dual Trick)",
+    maxMarks: 40,
+    durationMinutes: 40,
+    highlights: {
+      mr: "ठाणे आयुक्तालय पेपरमधील सर्व ४० उपलब्ध अंकगणित + बुद्धिमत्ता प्रश्न • संच D उत्तरतालिकेसह पडताळणी",
+      semi: "All 40 available Maths & Reasoning Qs from Thane City • Set D Verified",
+      en: "40 Verified Maths & Reasoning Qs (Q.5 Bonus included; Page 9 omitted in source PDF)",
     },
     isLive: true,
   },
@@ -219,6 +244,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 25,
         attemptRule: "25/25",
         questionIds: AMRAVATI_2026_ANKGANIT_IDS,
+      },
+    ],
+  },
+  "police-2026-thane": {
+    id: "police-2026-thane",
+    maxMarks: 40,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 22,
+        attemptRule: "22/22",
+        questionIds: THANE_2026_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 18,
+        attemptRule: "18/18",
+        questionIds: THANE_2026_BUDDHIMATTA_IDS,
       },
     ],
   },
