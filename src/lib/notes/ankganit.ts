@@ -944,6 +944,190 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/ratio-partnership/",
   },
   {
+    chapterId: "ages",
+    bookId: "ankganit",
+    chapterNumber: 10,
+    title: {
+      mr: "वयवारी — फरक स्थिर, पूर्वी-नंतर व कुटुंब सरासरी नोट्स",
+      semi: "Problems on Ages — Gap-Lock & Ratio Notes",
+      en: "Problems on Ages Notes",
+    },
+    weightageMarks: "2–3 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मधील झटपट सुटणारे प्रश्न",
+      semi: "Quick-scoring age ratio & average problems across all exams",
+      en: "Consistent marks chapter in Police Bharti, Talathi TCS & MPSC",
+    },
+    blueprintSummary: {
+      mr: "दोन लोकांच्या वयातील फरक कधीच बदलत नाही! फरक समान (Gap-Lock) करा, पूर्वी↔नंतर अंतर (t₁+t₂) जोडा आणि बेरीज-फरकासाठी (S±D)/2 वापरा.",
+      semi: "Lock age differences across ratios, add t₁+t₂ across past/future, shift group averages by +t, and apply (S±D)/2.",
+      en: "Solve age word problems without x using Gap-Lock, time-bridging, and (S±D)/2.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "ag-gap",
+        title: {
+          mr: "सुवर्ण नियम: वयातील फरक (Gap-Lock)",
+          semi: "Constant Age Gap & Ratio Scaling",
+          en: "Invariant Difference & Unit Jump",
+        },
+        latex: "\\begin{gathered} (A - B)_{\\text{कायम}} = \\text{स्थिर} \\\\ 1\\text{ भाग} = \\frac{\\Delta\\text{वर्षे}}{\\Delta\\text{भाग}} \\end{gathered}",
+        note: {
+          mr: "दोन्ही गुणोत्तरांतील आडवा फरक सारखा नसल्यास परस्पर फरकाने गुणून समान करा.",
+          semi: "Equalize internal horizontal gaps of past and present ratios before reading the vertical jump.",
+          en: "Cross-scale ratios so horizontal differences match before equating vertical shift.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ag-span",
+        title: {
+          mr: "पूर्वी ↔ नंतर वेळ प्रवास व आज सरासरी शिफ्ट",
+          semi: "Past-to-Future Jump & Average Age Shift",
+          en: "Time Span & Family Average Shift",
+        },
+        latex: "\\begin{gathered} \\text{पूर्वी} \\leftrightarrow \\text{नंतर} \\Rightarrow \\Delta T = t_1 + t_2 \\\\ \\text{आज सरासरी} = \\text{पूर्वीची} + t \\end{gathered}",
+        note: {
+          mr: "विरुद्ध बाजूंचे वर्षे नेहमी जोडा; एकाच बाजूचे (उदा. दोन्ही 'नंतर') असल्यास वजाबाकी करा.",
+          semi: "Add years when crossing Past↔Future; subtract when both are Past or both Future.",
+          en: "Bridge past-to-future by adding t₁ + t₂; translate averages linearly by +t.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ag-sd",
+        title: {
+          mr: "बेरीज (S) व फरक (D) वरून तोंडी वय",
+          semi: "(S±D)/2 Sum-Difference Shortcut",
+          en: "Direct Sum & Difference Formula",
+        },
+        latex: "\\text{मोठा} = \\frac{S+D}{2},\\quad \\text{लहान} = \\frac{S-D}{2}",
+        note: {
+          mr: "समीकरण मांडण्यापेक्षा थेट बेरीज आणि फरकाची अर्धी केल्यास ३ सेकंदांत अचूक उत्तर मिळते.",
+          semi: "Half of (S+D) gives older age; half of (S−D) gives younger age immediately.",
+          en: "Read both ages directly without setting up simultaneous equations.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "ag-m1",
+        wrong: {
+          mr: "6 वर्षांपूर्वीचे गुणोत्तर वापरून निघालेले वय थेट 'आजचे वय' म्हणून टिक करणे",
+          semi: "Marking past age as today's present age",
+          en: "Forgetting to add t₁ back when solving from a past ratio",
+        },
+        right: {
+          mr: "6 वर्षांपूर्वीचे B = 10 निघाल्यास आजचे वय = 10 + 6 = 16 वर्षे होते!",
+          semi: "If B was 10 six years ago, add +6 to reach today's age = 16!",
+          en: "Always translate back to the exact target year requested.",
+        },
+      },
+      {
+        id: "ag-m2",
+        wrong: {
+          mr: "5 वर्षांपूर्वी पती-पत्नीची बेरीज 46 होती, म्हणून आज 46 + 5 = 51 मानणे",
+          semi: "Adding +5 instead of +10 for two spouses over 5 years",
+          en: "Advancing total sum by t instead of N×t",
+        },
+        right: {
+          mr: "दोघांचेही वय 5-5 वर्षे वाढल्याने आजची बेरीज = 46 + (2×5) = 56 वर्षे असते!",
+          semi: "Both age by 5 years each ⇒ add +10 ⇒ 56 years!",
+          en: "Add 5 years per person (+10 total) before subtracting.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "ag-ex1",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "6 वर्षांपूर्वी A व B चे गुणोत्तर 6:5 होते. 4 वर्षांनंतर ते 11:10 होईल, तर B चे आजचे वय किती?",
+          semi: "6 yrs ago A:B = 6:5; 4 yrs later 11:10. Present age of B?",
+          en: "6 yrs ago A:B = 6:5; 4 yrs later 11:10. Present age of B?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "6 वर्षांपूर्वी ते 4 वर्षांनंतर असा एकूण प्रवास = 6 + 4 = 10 वर्षे.",
+              semi: "Elapsed span across Present = 6 + 4 = 10 years.",
+              en: "Total time span = 6 + 4 = 10 years.",
+            },
+          },
+          {
+            text: {
+              mr: "6:5 आणि 11:10 दोन्हीत फरक 1 समान आहे. 6→11 (+5 भाग) = 10 वर्षे ⇒ 1 भाग = 2. म्हणून 6 पूर्वी B = 5×2 = 10 ⇒ आज B = 10 + 6 = 16 वर्षे.",
+              semi: "5 parts = 10 yrs ⇒ 1 part = 2. B(6 ago)=10 ⇒ Today B = 16 yrs.",
+              en: "5 parts = 10 ⇒ 1 part = 2 ⇒ B = 10 + 6 = 16 years.",
+            },
+            latex: "5\\text{ भाग} = 10\\text{ वर्षे} \\Rightarrow B_{\\text{आज}} = 5(2) + 6 = 16",
+          },
+        ],
+        finalAnswer: { mr: "16 वर्षे", semi: "16 Years", en: "16 Years" },
+      },
+      {
+        id: "ag-ex2",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "10 वर्षांपूर्वी आईचे वय मुलीच्या 4 पट होते. आज आई मुलीच्या दुप्पट आहे, तर मुलीचे आजचे वय किती?",
+          semi: "10 yrs ago Mother was 4× daughter; today Mother is 2× daughter. Daughter's present age?",
+          en: "10 yrs ago 4:1; today 2:1. Daughter's present age:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "10 पूर्वी = 4:1 (फरक 3); आज = 2:1 (फरक 1). फरक समान करण्यासाठी आजला ×3 करा ⇒ 6:3 (फरक 3).",
+              semi: "10 ago 4:1 (gap 3); scale Today 2:1 by ×3 ⇒ 6:3 (gap 3).",
+              en: "Scale 2:1 to 6:3 so gap matches 3.",
+            },
+          },
+          {
+            text: {
+              mr: "उडी 4→6 = 2 भाग = 10 वर्षे ⇒ 1 भाग = 5 वर्षे ⇒ मुलीचे आजचे वय (3 भाग) = 3 × 5 = 15 वर्षे.",
+              semi: "2 parts = 10 yrs ⇒ 1 part = 5 ⇒ Daughter = 3 × 5 = 15 years.",
+              en: "2 parts = 10 ⇒ 1 part = 5 ⇒ Daughter = 15 years.",
+            },
+            latex: "2\\text{ भाग} = 10 \\Rightarrow 3\\text{ भाग} = 3\\times 5 = 15\\text{ वर्षे}",
+          },
+        ],
+        finalAnswer: { mr: "15 वर्षे", semi: "15 Years", en: "15 Years" },
+      },
+      {
+        id: "ag-ex3",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "5 वर्षांपूर्वी पती-पत्नीचे सरासरी वय 23 वर्षे होते. आज पती, पत्नी व बाळाचे सरासरी वय 20 वर्षे आहे, तर बाळाचे वय किती?",
+          semi: "5 yrs ago H&W avg was 23; today H, W & Child avg is 20. Child's age?",
+          en: "5 yrs ago H&W avg 23; today H, W & Child avg 20. Child's age:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "आज पती-पत्नीचे सरासरी वय = 23 + 5 = 28 ⇒ आज दोघांची बेरीज = 2 × 28 = 56 वर्षे.",
+              semi: "Today H&W avg = 23+5 = 28 ⇒ Present sum = 56.",
+              en: "Today H+W = 2×28 = 56.",
+            },
+          },
+          {
+            text: {
+              mr: "आज तिघांची बेरीज = 3 × 20 = 60 ⇒ बाळाचे वय = 60 − 56 = 4 वर्षे.",
+              semi: "Today H+W+C = 60 ⇒ Child = 60 − 56 = 4 years.",
+              en: "Child = 60 − 56 = 4 years.",
+            },
+            latex: "\\text{बाळ} = (3\\times 20) - (2\\times 28) = 60 - 56 = 4\\text{ वर्षे}",
+          },
+        ],
+        finalAnswer: { mr: "4 वर्षे", semi: "4 Years", en: "4 Years" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/ages/",
+  },
+  {
     chapterId: "interest",
     bookId: "ankganit",
     chapterNumber: 11,
