@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
+import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
@@ -132,13 +133,14 @@ export function SpardhaTopicView({
   const isCubesDice = chapter.id === "cubes-dice";
   const isClockCalendar = chapter.id === "clock-calendar";
   const isSpeedTrains = chapter.id === "speed-trains";
+  const isDirectionSense = chapter.id === "direction-sense";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isClockCalendar && !isSpeedTrains && (
+        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -173,6 +175,8 @@ export function SpardhaTopicView({
           <ClockCalendarLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
+        ) : isDirectionSense ? (
+          <DirectionSenseLab chapter={chapter} />
         ) : (
           <>
             {/* Interactive Lab */}

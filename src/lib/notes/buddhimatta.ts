@@ -2,6 +2,202 @@ import type { ChapterExamNote } from "@/lib/notes/types";
 
 export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
   {
+    chapterId: "direction-sense",
+    bookId: "buddhimatta",
+    chapterNumber: 4,
+    title: {
+      mr: "दिशा व अंतर — L-R कॅन्सल, त्रिकुटे व सावली ट्रिक",
+      semi: "Direction Sense — Turns, Triplets & Sun Shadow Notes",
+      en: "Direction & Distance Sense — Formulas & Exam Traps",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये हमखास २–३ प्रश्न येणारा घटक",
+      semi: "Guaranteed 2–3 visual reasoning marks in Police Bharti, TCS & MPSC Prelims",
+      en: "Consistent 2–3 question scoring topic in Police, Talathi & MPSC Prelims",
+    },
+    blueprintSummary: {
+      mr: "फक्त तोंडाची दिशा विचारल्यास L व R जोडे कापा; अंतर विचारल्यास N−S व E−W वजा करून (3-4-5, 5-12-13, 8-15-17) त्रिकुटाने ३ सेकंदांत कर्ण काढा.",
+      semi: "Cancel Left-Right turns for final direction, or reduce ΔN−S & ΔE−W into Pythagoras triplets for shortest distance.",
+      en: "Cancel L-R pairs for direction, apply Pythagoras triplets for shortest path, and remember Morning=West shadow.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "ds-turns",
+        title: {
+          mr: "उजवे-डावे वळण व कोन नियम (L-R Cancel)",
+          semi: "Turn Cancellation & Signed Angle Formula",
+          en: "Left-Right & Net Angular Turn Rules",
+        },
+        latex: "\\begin{gathered} 1\\text{L}+1\\text{R}=0,\\; 2\\text{R}=\\text{Opp},\\; 4\\text{R}=\\text{Same} \\\\ \\theta_{\\text{net}} = \\Sigma\\text{CW} - \\Sigma\\text{ACW} \\end{gathered}",
+        note: {
+          mr: "Right = +९०° (CW), Left = −९०° (ACW). ४५° म्हणजे १ उपदिशा पुढे/मागे.",
+          semi: "Every 45° step equals 1 sub-direction sector (N ↔ NE ↔ E ...).",
+          en: "Each 45° shift moves one sector around the 8-point compass.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ds-pyth",
+        title: {
+          mr: "किमान सरळ अंतर व पायथागोरस त्रिकुटे",
+          semi: "Shortest Distance & Golden Exam Triplets",
+          en: "Shortest Displacement & Pythagoras Triplets",
+        },
+        latex: "\\begin{gathered} d = \\sqrt{(\\Delta N\\text{-}S)^2 + (\\Delta E\\text{-}W)^2} \\\\ (3,4,5),\\;(6,8,10),\\;(5,12,13),\\;(8,15,17) \\end{gathered}",
+        note: {
+          mr: "उत्तर व दक्षिण नेहमी परस्परांतून वजा करा; तसेच पूर्व व पश्चिम वजा करून राहिलेले X आणि Y घ्या.",
+          semi: "Always cancel opposite axes (N vs S, E vs W) before applying the triplet.",
+          en: "Cancel North vs South and East vs West first, then apply Pythagoras.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ds-shadow",
+        title: {
+          mr: "सूर्योदय व सूर्यास्त सावली चार्ट",
+          semi: "Sunrise & Sunset Shadow Orientation",
+          en: "Morning vs Evening Shadow Rules",
+        },
+        latex: "\\begin{gathered} \\text{Morning: } L\\to N,\\; R\\to S \\;(\\text{Shadow W}) \\\\ \\text{Evening: } L\\to S,\\; R\\to N \\;(\\text{Shadow E}) \\end{gathered}",
+        note: {
+          mr: "सकाळी सूर्य पूर्वेला असल्याने सावली नेहमी पश्चिमेस; संध्याकाळी सूर्य पश्चिमेला असल्याने सावली नेहमी पूर्वेस!",
+          semi: "Morning shadows fall West; evening shadows fall East — regardless of facing!",
+          en: "Morning = West shadow; Evening = East shadow.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "ds-m1",
+        wrong: {
+          mr: "'शेवटच्या बिंदूपासून प्रारंभ बिंदू कोणत्या दिशेला?' विचारल्यास प्रारंभपासूनचीच दिशा लिहिणे",
+          semi: "Answering Start → End direction when question asks End → Start direction",
+          en: "Confusing 'from starting point' with 'relative to ending point'",
+        },
+        right: {
+          mr: "प्रारंभ ते शेवट 'ईशान्य (NE)' असेल तर 'शेवटपासून प्रारंभ' ठीक उलट म्हणजे 'नैऋत्य (SW)' असतो!",
+          semi: "If End is NE from Start, then Start is SW (exact opposite) from End!",
+          en: "Flip the final direction (NE ↔ SW, N ↔ S) whenever measured back from End to Start.",
+        },
+      },
+      {
+        id: "ds-m2",
+        wrong: {
+          mr: "३:०० वाजता मिनिट काटाही पूर्वेकडे मानणे (जेव्हा १२ = उत्तर दिले असते)",
+          semi: "Assuming minute hand also points East at 3:00 sharp",
+          en: "Mixing up Hour hand vs Minute hand direction at exact o'clock times",
+        },
+        right: {
+          mr: "ठीक ३:०० वाजता तास काटा ३ (पूर्व) वर पण मिनिट काटा १२ (उत्तर) वरच असतो — विचारलेला काटा नीट वाचा!",
+          semi: "At 3:00 sharp, Hour hand points East (3), Minute hand points North (12).",
+          en: "Verify whether the question asks about the Hour hand or the Minute hand.",
+        },
+      },
+      {
+        id: "ds-m3",
+        wrong: {
+          mr: "'सकाळी रामची सावली श्यामच्या उजवीकडे पडली' म्हणजे रामचे तोंड दक्षिण मानणे",
+          semi: "Applying the Left/Right shadow rule to the person casting the shadow instead of the observer",
+          en: "Assigning facing direction to the shadow owner instead of the Left/Right observer",
+        },
+        right: {
+          mr: "सावली ज्याच्या डाव्या/उजव्या बाजूला पडते (श्यामच्या), त्याचे तोंड दक्षिण; समोरचा राम उत्तर दिशेला पाहत असतो!",
+          semi: "The observer whose Right sees West shadow (Shyam) faces South; Ram opposite him faces North.",
+          en: "Check whose Left/Right sees the shadow first; the opposite friend faces the opposite direction.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "ds-ex1",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "सुनीता उत्तरेला १० मी गेली, नंतर उजवीकडे ६ मी गेली व पुन्हा उजवीकडे २ मी चालली. तर ती मूळ जागेपासून किती अंतरावर व कोणत्या दिशेला आहे?",
+          semi: "Walks 10m N, right 6m E, right 2m S. Shortest distance & direction from start?",
+          en: "Sunita walks 10m N, 6m E, and 2m S. Find distance and direction from start.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "निव्वळ उत्तर = 10 − 2 = 8 मी; निव्वळ पूर्व = 6 मी.",
+              semi: "Net North = 10 − 2 = 8m; Net East = 6m.",
+              en: "Net N = 8m, Net E = 6m.",
+            },
+          },
+          {
+            text: {
+              mr: "त्रिकुट (6, 8, 10) ⇒ अंतर = √(8² + 6²) = 10 मी, दिशा = उत्तर-पूर्व (ईशान्य).",
+              semi: "Triplet (6, 8, 10) ⇒ 10 m, Direction = North-East (NE).",
+              en: "Distance = √(64+36) = 10 m North-East.",
+            },
+            latex: "\\sqrt{8^2+6^2} = 10\\text{ m (NE)}",
+          },
+        ],
+        finalAnswer: { mr: "१० मीटर (ईशान्य)", semi: "10 m (North-East)", en: "10 m (North-East)" },
+      },
+      {
+        id: "ds-ex2",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "एका सकाळी कबीर व रोहन समोरासमोर बोलत उभे असताना रोहनची सावली कबीरच्या ठीक डावीकडे पडली, तर रोहनचे तोंड कोणत्या दिशेला आहे?",
+          semi: "At sunrise, Rohan's shadow falls strictly to Kabir's LEFT. Which way is Rohan facing?",
+          en: "One morning Rohan's shadow falls directly to Kabir's left. Which way does Rohan face?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "सकाळी सावली नेहमी पश्चिमेला असते. ती कबीरच्या डावीकडे म्हणजे कबीरची डावी बाजू = पश्चिम ⇒ कबीरचे तोंड उत्तर (N).",
+              semi: "Morning shadow = West = Kabir's LEFT ⇒ Kabir faces North.",
+              en: "Morning Left Shadow means Kabir faces North.",
+            },
+          },
+          {
+            text: {
+              mr: "दोघे समोरासमोर असल्याने रोहनचे तोंड कबीरच्या विरुद्ध म्हणजे दक्षिण (South) दिशेला असेल!",
+              semi: "Since they face each other, Rohan faces opposite = South!",
+              en: "Facing each other means Rohan faces South!",
+            },
+          },
+        ],
+        finalAnswer: { mr: "दक्षिण (South)", semi: "दक्षिण (South)", en: "South" },
+      },
+      {
+        id: "ds-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "दक्षिणेकडे तोंड असलेला एक अधिकारी प्रथम ९०° घड्याळाच्या उलट दिशेने (ACW) आणि नंतर १३५° घड्याळाच्या दिशेने (CW) वळतो, तर आता त्याचे तोंड कोठे आहे?",
+          semi: "Facing South, turns 90° ACW then 135° CW. Final facing direction?",
+          en: "An officer facing South turns 90° ACW and then 135° CW. Final direction?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "निव्वळ कोन = +135° (CW) − 90° (ACW) = +45° (CW).",
+              semi: "Net turn = +135° (CW) − 90° (ACW) = +45° (CW).",
+              en: "Net turn = 135° − 90° = +45° CW.",
+            },
+            latex: "+135^{\\circ} - 90^{\\circ} = +45^{\\circ}\\text{ (CW)}",
+          },
+          {
+            text: {
+              mr: "दक्षिणेपासून ४५° घड्याळाच्या दिशेने (CW) वळल्यास नैऋत्य (South-West) दिशा मिळते.",
+              semi: "Rotating 45° CW from South lands cleanly on South-West (SW).",
+              en: "45° clockwise from South is South-West (SW).",
+            },
+          },
+        ],
+        finalAnswer: { mr: "नैऋत्य (South-West)", semi: "नैऋत्य (South-West)", en: "South-West (SW)" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/direction-sense/",
+  },
+  {
     chapterId: "clock-calendar",
     bookId: "buddhimatta",
     chapterNumber: 5,
