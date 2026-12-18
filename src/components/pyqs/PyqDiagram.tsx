@@ -906,6 +906,44 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
     );
   }
 
+  if (id === "talathi-2023-s1-q1-venn") {
+    return (
+      <div className="my-2 overflow-hidden rounded-xl border border-indigo-200 bg-white p-2.5">
+        <svg viewBox="0 0 320 178" className="mx-auto block w-full max-w-[330px]" aria-label="Syllogism Venn Diagram for Talathi 2023 Q1">
+          <circle cx="122" cy="92" r="66" fill="#eff6ff" stroke="#2563eb" strokeWidth="2.2" />
+          <text x="108" y="42" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1d4ed8">लेण्या (L)</text>
+          <circle cx="108" cy="100" r="38" fill="#e0e7ff" stroke="#4f46e5" strokeWidth="2.2" />
+          <text x="96" y="102" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#3730a3">गुहा (G)</text>
+          <circle cx="198" cy="100" r="48" fill="#ecfdf5" fillOpacity="0.72" stroke="#059669" strokeWidth="2.2" />
+          <text x="218" y="102" textAnchor="middle" fontSize="13" fontWeight="800" fill="#047857">घरे (H)</text>
+          <text x="160" y="170" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#334155">
+            सर्व गुहा ⊂ लेण्या व काही गुहा ∩ घरे ⇒ घरे ∩ लेण्या नक्की!
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "talathi-2023-s1-q6-venn") {
+    return (
+      <div className="my-2 overflow-hidden rounded-xl border border-amber-200 bg-white p-2.5">
+        <svg viewBox="0 0 340 132" className="mx-auto block w-full max-w-[340px]" aria-label="Syllogism Venn Diagram for Talathi 2023 Q6">
+          <circle cx="62" cy="58" r="38" fill="#fef3c7" fillOpacity="0.7" stroke="#d97706" strokeWidth="2" />
+          <text x="52" y="61" textAnchor="middle" fontSize="12" fontWeight="800" fill="#92400e">डाळी</text>
+          <circle cx="130" cy="58" r="38" fill="#dbeafe" fillOpacity="0.65" stroke="#2563eb" strokeWidth="2" />
+          <text x="130" y="61" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#1e40af">कडधान्ये</text>
+          <circle cx="198" cy="58" r="38" fill="#dcfce7" fillOpacity="0.65" stroke="#16a34a" strokeWidth="2" />
+          <text x="198" y="61" textAnchor="middle" fontSize="12" fontWeight="800" fill="#166534">बिया</text>
+          <circle cx="266" cy="58" r="38" fill="#fae8ff" fillOpacity="0.65" stroke="#9333ea" strokeWidth="2" />
+          <text x="276" y="61" textAnchor="middle" fontSize="12" fontWeight="800" fill="#6b21a8">काजू</text>
+          <text x="170" y="118" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569">
+            डाळी↔बिया व कडधान्ये↔काजू यांत थेट छेद नाही ⇒ दोन्ही असत्य!
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div className="my-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-500">
       Visual Reference ({id})

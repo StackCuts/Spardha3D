@@ -14,8 +14,10 @@
      - #2 Akola (`2024–25`, Set C, Q.1–Q.50, Revised Final Key) — **LIVE & VERIFIED (`b55aaea`)**
      - #3 Amravati Rural (`15 Mar 2026`, Set A, Q.26–Q.50 & Q.76–Q.100) — **LIVE & VERIFIED (`1a053d7`)**
      - #4 Thane (`29 Mar 2026`, Set D, 40 Qs available — Page 9/Q.77–Q.88 omitted in scan) — **LIVE & VERIFIED (`8a06436`)**
-     - #5 Navi Mumbai (`2026`, Constable PDF, Q.1–Q.25 & Q.77–Q.100, 49 Qs + 7 SVGs) — **LIVE & VERIFIED**
-   - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS) & MPSC Combine (Group B & C Prelims).
+     - #5 Navi Mumbai (`2026`, Constable PDF, Q.1–Q.25 & Q.77–Q.100, 49 Qs + 7 SVGs) — **LIVE & VERIFIED (`80580a3`)**
+   - **Talathi / Saralseva TCS PDFs (`reference_pdfs/talathi/`):**
+     - #1 Talathi 2023 (`17 Aug 2023 • Shift 1 • TCS`, General Intelligence 25 Qs = 50 Marks + 2 Venn SVGs + `06 Dec 2023` Objections Redressal PDF verified) — **LIVE & VERIFIED**
+   - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS Shift #2+) & MPSC Combine (Group B & C Prelims).
 2. **Phase B — Interactive Chapters & 3D/Visual Labs (AFTER Papers):**
    - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
    - Already Live Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).

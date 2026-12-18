@@ -52,6 +52,12 @@ const NAVI_2026_BUDDHIMATTA_IDS = Array.from(
   { length: 25 },
   (_, i) => `navi26-q${1 + i}`,
 );
+const TALATHI_2023_A17_S1_ANKGANIT_IDS = [
+  3, 7, 11, 13, 14, 15, 16, 18, 19, 20, 23, 24,
+].map((n) => `t23a17s1-q${n}`);
+const TALATHI_2023_A17_S1_BUDDHIMATTA_IDS = [
+  1, 2, 4, 5, 6, 8, 9, 10, 12, 17, 21, 22, 25,
+].map((n) => `t23a17s1-q${n}`);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -188,28 +194,23 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
     isLive: true,
   },
   {
-    id: "talathi-tcs-2023-pack",
+    id: "talathi-2023-aug17-s1",
     year: 2023,
     subject: "talathi",
     session: {
-      mr: "तलाठी व सरळसेवा TCS पॅटर्न (लवकरच)",
-      semi: "Talathi / Saralseva TCS Pack (Upcoming)",
-      en: "Talathi & Saralseva TCS Pattern Pack (Upcoming)",
+      mr: "तलाठी भरती २०२३ (१७ ऑगस्ट • शिफ्ट १ • TCS)",
+      semi: "Talathi Bharti 2023 (17 Aug • Shift 1 • TCS)",
+      en: "Maharashtra Talathi Bharti 2023 (17 Aug • Shift 1 • TCS)",
     },
-    paperCode: "TCS-IBPS • Official Answer-Key Sync",
+    paperCode: "TCS Shift 1 • General Intelligence 25 Qs (50 Marks)",
     maxMarks: 50,
     durationMinutes: 30,
     highlights: {
-      mr: "TCS-IBPS चे अधिकृत २५ प्रश्न (५० गुण) अधिकृत उत्तरतालिकेसह जोडले जात आहेत",
-      semi: "Official 25 Qs (50 Marks) TCS–IBPS shift sets queued for next batch",
-      en: "Official TCS–IBPS 25-Question sets queued for next content update",
+      mr: "तलाठी २०२३ च्या पहिल्याच शिफ्टमधील (१७ ऑगस्ट, सकाळी ९ ते ११) सर्व २५ अंकगणित व बुद्धिमत्ता चाचणी प्रश्न (५० गुण) • अंतिम आक्षेप तालिकेसह १००% पडताळलेले",
+      semi: "All 25 Arithmetic & Reasoning Qs (50 Marks) from 17 Aug 2023 Shift 1 • Verified with Final Objections Key",
+      en: "Official 17 Aug 2023 Shift 1 (General Intelligence) • 25 Qs (50 Marks) verified with Objections PDF",
     },
-    specialNote: {
-      mr: "अधिकृत पेपर PDF व्हेरिफिकेशननंतर लाइव्ह होईल.",
-      semi: "Will go live right after official answer-key verification.",
-      en: "Queued for verification against official answer keys.",
-    },
-    isLive: false,
+    isLive: true,
   },
 ];
 
@@ -307,6 +308,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 25,
         attemptRule: "25/25",
         questionIds: NAVI_2026_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "talathi-2023-aug17-s1": {
+    id: "talathi-2023-aug17-s1",
+    maxMarks: 50,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 24,
+        attemptRule: "12/12",
+        questionIds: TALATHI_2023_A17_S1_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 26,
+        attemptRule: "13/13",
+        questionIds: TALATHI_2023_A17_S1_BUDDHIMATTA_IDS,
       },
     ],
   },
