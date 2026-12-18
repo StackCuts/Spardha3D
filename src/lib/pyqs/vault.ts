@@ -30,6 +30,14 @@ const AKOLA_2026_BUDDHIMATTA_IDS = Array.from(
   { length: 25 },
   (_, i) => `akola26-q${26 + i}`,
 );
+const AMRAVATI_2026_BUDDHIMATTA_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `amravati26-q${26 + i}`,
+);
+const AMRAVATI_2026_ANKGANIT_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `amravati26-q${76 + i}`,
+);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -67,6 +75,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "अधिकृत अकोला पोलीस पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • सुधारित संच C उत्तरतालिकेसह १००% पडताळणी",
       semi: "All 50 Arithmetic & Reasoning Qs from Akola Police • 100% Set C Revised Key Verified",
       en: "Full 50 Qs (Q.1–Q.50) verified against Akola Revised Answer Key with Dual Solutions",
+    },
+    isLive: true,
+  },
+  {
+    id: "police-2026-amravati",
+    year: 2026,
+    subject: "police",
+    session: {
+      mr: "अमरावती ग्रामीण पोलीस भरती (१५ मार्च २०२६ • संच A)",
+      semi: "Amravati Rural Police Bharti (15 Mar 2026 • Set A)",
+      en: "Amravati Rural Police Bharti (15 Mar 2026 • Set A)",
+    },
+    paperCode: "Official Q.26–Q.50 & Q.76–Q.100 • 50 Marks (Basic + 15s Trick)",
+    maxMarks: 50,
+    durationMinutes: 45,
+    highlights: {
+      mr: "अमरावती ग्रामीण पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • संच A उत्तरतालिकेसह पडताळणी",
+      semi: "All 50 Reasoning & Arithmetic Qs from Amravati Rural • Set A Verified",
+      en: "Full 50 Qs (Q.26–Q.50 & Q.76–Q.100) from Official Set A with Dual Solutions",
     },
     isLive: true,
   },
@@ -174,6 +201,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 25,
         attemptRule: "25/25",
         questionIds: AKOLA_2026_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "police-2026-amravati": {
+    id: "police-2026-amravati",
+    maxMarks: 50,
+    sections: [
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: AMRAVATI_2026_BUDDHIMATTA_IDS,
+      },
+      {
+        id: "sec-ankganit",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: AMRAVATI_2026_ANKGANIT_IDS,
       },
     ],
   },

@@ -3,6 +3,48 @@
 import React from "react";
 import type { PyqDiagramId } from "@/lib/pyqs/types";
 
+function BowtieVert({ x, y }: { x: number; y: number }) {
+  return (
+    <polygon
+      points={`${x - 8},${y - 16} ${x + 8},${y - 16} ${x - 8},${y + 16} ${x + 8},${y + 16}`}
+      fill="none"
+      stroke="#0f172a"
+      strokeWidth="1.8"
+    />
+  );
+}
+
+function BowtieHoriz({ x, y }: { x: number; y: number }) {
+  return (
+    <polygon
+      points={`${x - 15},${y - 8} ${x - 15},${y + 8} ${x + 15},${y - 8} ${x + 15},${y + 8}`}
+      fill="none"
+      stroke="#0f172a"
+      strokeWidth="1.8"
+    />
+  );
+}
+
+function DoubleArrowVert({ x, y }: { x: number; y: number }) {
+  return (
+    <g stroke="#0f172a" strokeWidth="1.8" fill="none">
+      <line x1={x} y1={y - 15} x2={x} y2={y + 15} />
+      <polyline points={`${x - 3.5},${y - 10} ${x},${y - 16} ${x + 3.5},${y - 10}`} />
+      <polyline points={`${x - 3.5},${y + 10} ${x},${y + 16} ${x + 3.5},${y + 10}`} />
+    </g>
+  );
+}
+
+function DoubleArrowHoriz({ x, y }: { x: number; y: number }) {
+  return (
+    <g stroke="#0f172a" strokeWidth="1.8" fill="none">
+      <line x1={x - 18} y1={y} x2={x + 18} y2={y} />
+      <polyline points={`${x - 13},${y - 3.5} ${x - 19},${y} ${x - 13},${y + 3.5}`} />
+      <polyline points={`${x + 13},${y - 3.5} ${x + 19},${y} ${x + 13},${y + 3.5}`} />
+    </g>
+  );
+}
+
 export function PyqDiagram({ id }: { id: PyqDiagramId }) {
   if (id === "pune-2026-q61-grid") {
     const rows = 4;
@@ -347,6 +389,195 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
             <text x="62" y="69" textAnchor="middle" fontSize="15" fontWeight="800" fill="#0f172a">{d.front}</text>
           </svg>
         ))}
+      </div>
+    );
+  }
+
+  if (id === "amravati-2026-q32-rect") {
+    const rows = 2;
+    const cols = 3;
+    const cellW = 58;
+    const cellH = 38;
+    const padX = 12;
+    const padY = 10;
+    const width = padX * 2 + cols * cellW;
+    const height = padY * 2 + rows * cellH;
+    return (
+      <div className="my-2 inline-block rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-auto w-52 max-w-full"
+          role="img"
+          aria-label="2 by 3 rectangle grid for counting total rectangles"
+        >
+          {Array.from({ length: rows }).map((_, r) =>
+            Array.from({ length: cols }).map((__, c) => (
+              <rect
+                key={`${r}-${c}`}
+                x={padX + c * cellW}
+                y={padY + r * cellH}
+                width={cellW}
+                height={cellH}
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="2"
+              />
+            )),
+          )}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "amravati-2026-q33-series") {
+    return (
+      <div className="my-2 rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-3">
+        <svg viewBox="0 0 360 72" className="h-auto w-full max-w-md" role="img" aria-label="4-panel figure series ending in question mark">
+          <rect x="6" y="6" width="84" height="58" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+          <rect x="90" y="6" width="90" height="58" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+          <rect x="180" y="6" width="90" height="58" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+          <rect x="270" y="6" width="84" height="58" fill="#fffbeb" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Panel 1: vertical lollipop */}
+          <circle cx="48" cy="21" r="6" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="48" y1="27" x2="48" y2="52" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Panel 2: up arrow + horiz lollipop */}
+          <line x1="108" y1="16" x2="108" y2="52" stroke="#0f172a" strokeWidth="1.8" />
+          <polyline points="104,22 108,14 112,22" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="122" y1="35" x2="156" y2="35" stroke="#0f172a" strokeWidth="1.8" />
+          <circle cx="163" cy="35" r="6" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Panel 3: vert hourglass + right arrow */}
+          <BowtieVert x={200} y={35} />
+          <line x1="216" y1="35" x2="256" y2="35" stroke="#0f172a" strokeWidth="1.8" />
+          <polyline points="250,31 258,35 250,39" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          {/* Panel 4: ? */}
+          <text x="312" y="42" textAnchor="middle" fontSize="22" fontWeight="800" fill="#b45309">?</text>
+        </svg>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 96 58" className="h-14 w-24">
+              <rect x="6" y="4" width="84" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.6" />
+              <DoubleArrowVert x={26} y={29} />
+              <BowtieVert x={64} y={29} />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">A</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 96 58" className="h-14 w-24">
+              <rect x="6" y="4" width="84" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.6" />
+              <DoubleArrowVert x={24} y={29} />
+              <BowtieHoriz x={61} y={29} />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">B</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 96 58" className="h-14 w-24">
+              <rect x="6" y="4" width="84" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.6" />
+              <BowtieHoriz x={34} y={29} />
+              <DoubleArrowVert x={71} y={29} />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">C</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 96 58" className="h-14 w-24">
+              <rect x="6" y="4" width="84" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.6" />
+              <BowtieVert x={48} y={22} />
+              <DoubleArrowHoriz x={48} y={45} />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">D</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "amravati-2026-q34-dice") {
+    const cells = [
+      { x: 56, y: 8, label: "४" },
+      { x: 14, y: 44, label: "१" },
+      { x: 56, y: 44, label: "५" },
+      { x: 56, y: 80, label: "२" },
+      { x: 98, y: 80, label: "३" },
+      { x: 56, y: 116, label: "६" },
+    ];
+    return (
+      <div className="my-2 inline-block rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 156 160" className="h-36 w-36" role="img" aria-label="Unfolded cube net showing faces 4, 1, 5, 2, 3, 6">
+          {cells.map((c, idx) => (
+            <g key={idx}>
+              <rect
+                x={c.x}
+                y={c.y}
+                width={42}
+                height={36}
+                fill={c.label === "२" ? "#eff6ff" : "#ffffff"}
+                stroke="#0f172a"
+                strokeWidth="1.8"
+              />
+              <text x={c.x + 21} y={c.y + 23} textAnchor="middle" fontSize="15" fontWeight="800" fill="#0f172a">
+                {c.label}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "amravati-2026-q43-pattern") {
+    return (
+      <div className="my-2 rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-3">
+        <svg viewBox="0 0 130 130" className="h-28 w-28" role="img" aria-label="2 by 2 symmetric geometric pattern missing bottom-right cell">
+          <rect x="10" y="10" width="110" height="110" fill="#ffffff" stroke="#0f172a" strokeWidth="2.2" />
+          <line x1="65" y1="10" x2="65" y2="120" stroke="#0f172a" strokeWidth="2" />
+          <line x1="10" y1="65" x2="120" y2="65" stroke="#0f172a" strokeWidth="2" />
+          {/* Top-Left */}
+          <line x1="10" y1="10" x2="65" y2="65" stroke="#0f172a" strokeWidth="2" />
+          <line x1="10" y1="65" x2="37.5" y2="37.5" stroke="#0f172a" strokeWidth="2" />
+          {/* Top-Right */}
+          <line x1="120" y1="10" x2="65" y2="65" stroke="#0f172a" strokeWidth="2" />
+          <line x1="120" y1="65" x2="92.5" y2="37.5" stroke="#0f172a" strokeWidth="2" />
+          {/* Bottom-Left */}
+          <line x1="10" y1="120" x2="65" y2="65" stroke="#0f172a" strokeWidth="2" />
+          <line x1="10" y1="65" x2="37.5" y2="92.5" stroke="#0f172a" strokeWidth="2" />
+          {/* Bottom-Right placeholder */}
+          <rect x="66" y="66" width="53" height="53" fill="#fffbeb" />
+          <text x="92" y="100" textAnchor="middle" fontSize="22" fontWeight="800" fill="#b45309">?</text>
+        </svg>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 64 64" className="h-14 w-14">
+              <rect x="7" y="7" width="50" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="7" y1="57" x2="57" y2="7" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="7" y1="7" x2="32" y2="32" stroke="#0f172a" strokeWidth="1.8" />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">A</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 64 64" className="h-14 w-14">
+              <rect x="7" y="7" width="50" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="7" y1="7" x2="57" y2="57" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="57" y1="7" x2="32" y2="32" stroke="#0f172a" strokeWidth="1.8" />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">B</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 64 64" className="h-14 w-14">
+              <rect x="7" y="7" width="50" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="7" y1="7" x2="57" y2="57" stroke="#0f172a" strokeWidth="1.8" />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">C</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <svg viewBox="0 0 64 64" className="h-14 w-14">
+              <rect x="7" y="7" width="50" height="50" fill="#fff" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="7" y1="57" x2="57" y2="7" stroke="#0f172a" strokeWidth="1.8" />
+              <line x1="57" y1="57" x2="32" y2="32" stroke="#0f172a" strokeWidth="1.8" />
+            </svg>
+            <span className="text-[11px] font-bold text-slate-700">D</span>
+          </div>
+        </div>
       </div>
     );
   }
