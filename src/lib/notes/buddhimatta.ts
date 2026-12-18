@@ -2,6 +2,136 @@ import type { ChapterExamNote } from "@/lib/notes/types";
 
 export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
   {
+    chapterId: "coding-decoding",
+    bookId: "buddhimatta",
+    chapterNumber: 2,
+    title: {
+      mr: "सांकेतिक भाषा (कोडिंग-डिकोडिंग) — EJOTY, 27 विरुद्ध नियम व चायनीज कोडिंग",
+      semi: "Coding-Decoding — EJOTY, Sum=27 Opposites, Number Codes & Sentence Elimination",
+      en: "Coding & Decoding — Positional Shifts, Opposites & Substitution Notes",
+    },
+    weightageMarks: "2–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये हमखास २ ते ५ प्रश्न येणारा स्कोअरिंग घटक",
+      semi: "High-frequency 2–5 question scoring topic across Police, Talathi TCS & MPSC Prelims",
+      en: "Guaranteed high-weightage reasoning topic across Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "EJOTY (5,10,15,20,25) वरून अक्षर क्रमांक व 27 − क्रमांक वरून विरुद्ध जोडी काढा; संख्या कोडमध्ये बेरीज / विरुद्ध बेरीज तपासा; आणि 'म्हणतात' प्रश्नात फक्त १ पाऊल पुढे जा.",
+      semi: "Use EJOTY (5-10-15-20-25) for ranks, 27 − rank for opposites, Direct/Opposite sum for word numbers, and 1-step forward lookup for 'Called-As' traps.",
+      en: "Memorize EJOTY and Sum=27 complements, verify forward/reverse-diagonal shifts, and solve sentence codes via common-word cancellation.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "cd-ejoty-27",
+        title: {
+          mr: "EJOTY व विरुद्ध जोडी नियम (Sum = 27)",
+          semi: "EJOTY Anchors & Opposite Pair Complement",
+          en: "Alphabet Ranks & Opposite Pairs",
+        },
+        latex: "\\text{EJOTY} = (5, 10, 15, 20, 25) \\quad|\\quad \\text{Opp Pos} = 27 - \\text{Pos}",
+        note: {
+          mr: "१३ विरुद्ध जोड्या: AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN.",
+          semi: "13 pairs sum to 27: AZ, BY, CX, DW, EV, FU, GT, HS, IR, JQ, KP, LO, MN.",
+          en: "Every opposite pair adds to 27 (e.g., H=8 ↔ S=19).",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "cd-num-code",
+        title: {
+          mr: "उलट क्रमांक / विरुद्ध अक्षर बेरीज ट्रिक",
+          semi: "Opposite Rank Sum Shortcut",
+          en: "Word Opposite-Sum Formula",
+        },
+        latex: "\\text{Opp Sum} = (27 \\times N) - \\text{Direct Sum}",
+        note: {
+          mr: "जसे GO = 7+15 = 22, तर विरुद्ध बेरीज = (27×2) − 22 = 54 − 22 = 32!",
+          semi: "Quickly switch from direct rank sum to opposite sum using (27×letters) − Direct Sum.",
+          en: "Switch to opposite-rank totals without looking up reverse positions individually.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+      {
+        id: "cd-called-as",
+        title: {
+          mr: "'म्हणतात' (Called-As) १-पाऊल नियम",
+          semi: "Called-As Single-Step Substitution",
+          en: "Word Substitution One-Step Rule",
+        },
+        latex: "\\text{खरे उत्तर} \\xrightarrow{+1\\text{ पाऊल (म्हणतात)}} \\text{अंतिम कोड}",
+        note: {
+          mr: "नेहमी शेवटचा प्रश्न आधी वाचा, खरे उत्तर शोधा आणि फक्त १ पाऊल पुढे जा — साखळी पुढे वाचू नका!",
+          semi: "Find factual answer first, then jump exactly 1 step forward in the substitution chain.",
+          en: "Never chain past one 'is called' substitution.",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "cd-m1",
+        wrong: {
+          mr: "विपरीत अक्षरासाठी २७ ऐवजी २६ मधून वजा करणे (उदा. 26 − 8 = 18 'R' घेणे)",
+          semi: "Subtracting letter rank from 26 instead of 27 to find opposite letters",
+          en: "Computing 26 − pos instead of 27 − pos for opposites",
+        },
+        right: {
+          mr: "नेहमी 27 मधून वजा करा! कारण A=1 आणि Z=26 ची बेरीज 27 होते (H=8 ⇒ 27−8 = 19 = S).",
+          semi: "Always subtract from 27 (e.g., H=8 ⇒ 27−8 = 19 = S)!",
+          en: "Opposite ranks always sum to 27 (not 26).",
+        },
+      },
+      {
+        id: "cd-m2",
+        wrong: {
+          mr: "चायनीज कोडिंगमध्ये पहिला शब्द = पहिला कोड (स्थानानुसार) मानून टाकणे",
+          semi: "Assuming positional 1-to-1 order in Sentence / Chinese coding",
+          en: "Matching sentence words to codes purely by left-to-right order",
+        },
+        right: {
+          mr: "चायनीज कोडिंगचा क्रम नेहमी उलट-सुलट असतो; दोन वाक्यांतील समान शब्द व समान कोड कापूनच उत्तर काढा!",
+          semi: "Sentence codes are shuffled — match strictly by intersecting common words across two lines.",
+          en: "Isolate common words and common codes across statements.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "cd-ex1",
+        marksLabel: { mr: "पोलीस भरती / तलाठी टाइप", semi: "Police / Talathi Type", en: "Police / Talathi Type" },
+        question: {
+          mr: "जर A = 26, SUN = 27 असेल, तर 'CAT' ची किंमत किती होईल?",
+          semi: "If A = 26 and SUN = 27 (opposite ranks), what is 'CAT'?",
+          en: "If A = 26 and SUN = 27 (opposite ranks), find 'CAT'.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: C(3) + A(1) + T(20) = सरळ बेरीज 24.",
+              semi: "Step 1: Direct Sum of CAT = 3 + 1 + 20 = 24.",
+              en: "Step 1: Direct Sum = 3 + 1 + 20 = 24.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: विरुद्ध बेरीज = (27 × 3) − 24 = 81 − 24 = 57! (किंवा X=24, Z=26, G=7 ⇒ 24+26+7 = 57).",
+              semi: "Step 2: Opposite Sum = (27 × 3) − 24 = 81 − 24 = 57!",
+              en: "Step 2: Opposite Sum = 81 − 24 = 57.",
+            },
+            latex: "\\text{CAT (Opp)} = (27 \\times 3) - (3 + 1 + 20) = 81 - 24 = 57",
+          },
+        ],
+        finalAnswer: { mr: "५७", semi: "57", en: "57" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/coding-decoding/",
+  },
+  {
     chapterId: "direction-sense",
     bookId: "buddhimatta",
     chapterNumber: 4,

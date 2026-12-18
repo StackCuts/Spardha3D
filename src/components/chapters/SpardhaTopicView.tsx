@@ -15,6 +15,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { AgesLab } from "@/components/chapters/AgesLab";
 import { AveragesLab } from "@/components/chapters/AveragesLab";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
+import { CodingDecodingLab } from "@/components/chapters/CodingDecodingLab";
 import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
@@ -143,6 +144,7 @@ export function SpardhaTopicView({
   const isAverages = chapter.id === "averages";
   const isAges = chapter.id === "ages";
   const isClockCalendar = chapter.id === "clock-calendar";
+  const isCodingDecoding = chapter.id === "coding-decoding";
   const isCountingMirror = chapter.id === "counting-mirror";
   const isVennSyllogism = chapter.id === "venn-syllogism";
   const isSpeedTrains = chapter.id === "speed-trains";
@@ -158,7 +160,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCountingMirror && !isVennSyllogism && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -195,6 +197,8 @@ export function SpardhaTopicView({
           <AgesLab chapter={chapter} />
         ) : isClockCalendar ? (
           <ClockCalendarLab chapter={chapter} />
+        ) : isCodingDecoding ? (
+          <CodingDecodingLab chapter={chapter} />
         ) : isCountingMirror ? (
           <CountingMirrorLab chapter={chapter} />
         ) : isVennSyllogism ? (
