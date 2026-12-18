@@ -15,6 +15,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
+import { PercentageLab } from "@/components/chapters/PercentageLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
@@ -136,13 +137,14 @@ export function SpardhaTopicView({
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
+  const isPercentage = chapter.id === "percentage";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && (
+        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -181,6 +183,8 @@ export function SpardhaTopicView({
           <DirectionSenseLab chapter={chapter} />
         ) : isTimeWork ? (
           <TimeWorkLab chapter={chapter} />
+        ) : isPercentage ? (
+          <PercentageLab chapter={chapter} />
         ) : (
           <>
             {/* Interactive Lab */}

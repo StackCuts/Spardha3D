@@ -118,6 +118,219 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/foundation-math/",
   },
   {
+    chapterId: "percentage",
+    bookId: "ankganit",
+    chapterNumber: 7,
+    title: {
+      mr: "शेकडेवारी (टक्केवारी) — अपूर्णांक व सलग बदल नोट्स",
+      semi: "Percentage — Fraction Matrix & Shortcuts",
+      en: "Percentage & Successive Change Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "अंकगणित व DI चा पाया — पोलीस, तलाठी व MPSC मध्ये हमखास प्रश्न",
+      semi: "Backbone of Arithmetic & Data Interpretation across all exams",
+      en: "Foundation of Arithmetic, Profit-Loss, Interest & DI",
+    },
+    blueprintSummary: {
+      mr: "१/२ ते १/१६ चे अपूर्णांक पाठ करा, AB रूल (x/(100±x)) आणि सलग बदलाचे x+y+xy/100 सूत्र वापरल्यास ९५% शेकडेवारी प्रश्न तोंडी सुटतात.",
+      semi: "Memorize 1/2 to 1/16 fractions, AB Reverse rule, and x+y+xy/100 to solve 95% of % questions orally.",
+      en: "Master Fraction-% equivalents, AB rule, and successive formula for fast oral solving.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "pc-frac",
+        title: {
+          mr: "अपूर्णांक ते % शिडी व AB रिव्हर्स रूल",
+          semi: "Fraction ↔ % Table & AB Reverse Rule",
+          en: "Fraction Conversion & AB Rule",
+        },
+        latex: "\\begin{gathered} \\frac{1}{6}=16\\tfrac{2}{3}\\%,\\; \\frac{1}{8}=12.5\\%,\\; \\frac{1}{9}=11\\tfrac{1}{9}\\% \\\\ \\text{Cut}\\% = \\frac{x}{100+x}\\times 100 \\end{gathered}",
+        note: {
+          mr: "A हा B पेक्षा +1/n जास्त ⇒ B हा A पेक्षा −1/(n+1) कमी! उदा. +25% (+1/4) ⇒ −20% (−1/5).",
+          semi: "If +1/n more ⇒ reverse is −1/(n+1) less! E.g. +25% (+1/4) ⇒ −20% (−1/5).",
+          en: "+1/n increase balances with −1/(n+1) decrease for constant product.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pc-succ",
+        title: {
+          mr: "सलग वाढ-घट, क्षेत्रफळ व लोकसंख्या",
+          semi: "Successive Change & Population Compound",
+          en: "Successive % Change & Population",
+        },
+        latex: "\\begin{gathered} \\text{Net}\\% = x + y + \\frac{xy}{100} \\\\ (+x\\%, -x\\%) \\Rightarrow -\\frac{x^2}{100}\\%\\text{ घट} \\end{gathered}",
+        note: {
+          mr: "दोन वर्षांपूर्वीची लोकसंख्या काढण्यासाठी भाग द्या: P_past = P_now ÷ (1 + r/100)^n.",
+          semi: "Past population: divide by (1 + r/100)^n; equal ±x% always loses x²/100%.",
+          en: "Divide by (1 + r/100)^n to compute past population.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pc-vote",
+        title: {
+          mr: "निवडणूक मते & 'उरलेल्यापैकी' साखळी",
+          semi: "Election Margin & Remaining Income Chain",
+          en: "Elections & Remaining-of-Remaining",
+        },
+        latex: "\\begin{gathered} T\\cdot (\\text{Valid})\\cdot (w - l) = \\text{Margin} \\\\ S = I\\cdot(1-r_1)(1-r_2) \\end{gathered}",
+        note: {
+          mr: "विजयी उमेदवारास वैध मतांच्या w% मिळाल्यास पराभूतास (100−w)% मिळतात; फरक = (2w−100)%.",
+          semi: "Winner gets w% of valid → margin is (2w−100)% of valid votes.",
+          en: "Multiply survival fractions sequentially whenever 'of remaining' appears.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+      {
+        id: "pc-pass",
+        title: {
+          mr: "उत्तीर्ण गुण (Pass/Fail) & वेन सूत्र",
+          semi: "Pass Marks Formula & Dual Exam Venn",
+          en: "Pass-Fail Marks & Exam Venn",
+        },
+        latex: "\\begin{gathered} M = \\frac{\\text{Fail} + \\text{Extra}}{\\%_2 - \\%_1}\\times 100 \\\\ P_{A\\cup B} = P_A + P_B - P_{A\\cap B} \\end{gathered}",
+        note: {
+          mr: "एक नापास + एक पास ⇒ गुण जोडा; दोन्ही पास/नापास ⇒ गुण वजा करा! वेनसाठी तिन्ही एकाच (Pass किंवा Fail) रुपात घ्या.",
+          semi: "Add Fail+Extra (or subtract if same sign). Keep all Venn terms all-Pass or all-Fail.",
+          en: "Never mix Pass% and Fail% directly in Venn A + B − Both.",
+        },
+        tag: "Formula",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "pc-m1",
+        wrong: {
+          mr: "'A हा B पेक्षा २५% जास्त, म्हणून B हा A पेक्षा २५% च कमी' मानणे",
+          semi: "Assuming 25% more reverses to 25% less",
+          en: "Treating '+25% more' as symmetric to '−25% less'",
+        },
+        right: {
+          mr: "तुलनेचा पाया (Base) बदलतो! +25% (+1/4) चे उलट नेहमी −20% (−1/5) = 25/125 × 100 असते.",
+          semi: "Base shifts from B(100) to A(125) ⇒ reverse is 25/125 = 20% less!",
+          en: "Base changes to 125, giving 25/125 = 20% less.",
+        },
+      },
+      {
+        id: "pc-m2",
+        wrong: {
+          mr: "आधी +20% वाढ आणि नंतर −20% घट केल्यास निव्वळ बदल 0% मानणे",
+          semi: "Canceling +20% and −20% to 0% net change",
+          en: "Thinking +20% followed by −20% gives 0% change",
+        },
+        right: {
+          mr: "१०० → १२० → ९६ होते! समान वाढ व घट झाल्यास नेहमी −(x²/100)% म्हणजे ४% घटच होते.",
+          semi: "100 → 120 → 96! Equal ±x% ALWAYS gives a loss of x²/100 = 4%!",
+          en: "100 × 1.2 × 0.8 = 96, a guaranteed 4% decrease.",
+        },
+      },
+      {
+        id: "pc-m3",
+        wrong: {
+          mr: "'उरलेल्यापैकी २५% खर्च' आल्यास २०% + २५% = ४५% थेट एकूण उत्पन्नातून वजा करणे",
+          semi: "Adding 20% + 25% = 45% directly when prompt says 'of remaining'",
+          en: "Adding percents linearly on 'of remaining' expenditure prompts",
+        },
+        right: {
+          mr: "१०० → ८० → ८० चे २५% (२०) जाऊन ६० शिल्लक राहतात (४०% खर्च, ४५% नाही)!",
+          semi: "Apply sequentially: 100 → 80 → 80×0.75 = 60% saved (40% spent, NOT 45%)!",
+          en: "Multiply remaining fractions: 0.8 × 0.75 = 0.60 saved.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "pc-ex1",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "साखरेचे दर २५% वाढल्यास गृहिणीने मासिक खर्च कायम ठेवण्यासाठी वापर किती टक्के कमी करावा?",
+          semi: "Sugar price rises 25%. By what % should consumption drop for constant expense?",
+          en: "Sugar price rises 25%. Find % reduction in consumption to keep spend unchanged.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "AB रूल: दर x = +25% वाढल्याने वापर कपात = x ÷ (100 + x) × 100.",
+              semi: "Apply AB rule: Cut% = 25 / (100 + 25) × 100.",
+              en: "AB Rule: Cut% = 25 / (100 + 25) × 100.",
+            },
+          },
+          {
+            text: {
+              mr: "कपात = (25 ÷ 125) × 100 = 1/5 × 100 = 20%.",
+              semi: "25/125 × 100 = 20% decrease.",
+              en: "25/125 × 100 = 20%.",
+            },
+            latex: "\\text{कपात}\\% = \\frac{25}{125}\\times 100 = 20\\%",
+          },
+        ],
+        finalAnswer: { mr: "२०% कमी", semi: "20% Decrease", en: "20% Decrease" },
+      },
+      {
+        id: "pc-ex2",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "एका शहराची लोकसंख्या दरवर्षी १०% वाढते. आज ती १२,१०० असल्यास २ वर्षांपूर्वी किती होती?",
+          semi: "Population grows 10%/yr and is 12,100 today. What was it 2 years ago?",
+          en: "Population rises 10%/yr; today it is 12,100. Find population 2 years ago.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "10% = 1/10 वाढ म्हणजे दरवर्षी गुणक = 11/10; २ वर्षांपूर्वीसाठी भागाकार करा.",
+              semi: "10% = 11/10 per year; divide by (11/10)² for 2 years ago.",
+              en: "2 years growth factor = (11/10)² = 121/100.",
+            },
+          },
+          {
+            text: {
+              mr: "P = 12,100 × (10/11) × (10/11) = 100 × 100 = 10,000.",
+              semi: "P = 12,100 × (100/121) = 10,000.",
+              en: "P = 12,100 ÷ 1.21 = 10,000.",
+            },
+            latex: "P = 12100\\times\\frac{10}{11}\\times\\frac{10}{11} = 10{,}000",
+          },
+        ],
+        finalAnswer: { mr: "१०,०००", semi: "10,000", en: "10,000" },
+      },
+      {
+        id: "pc-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "एका निवडणुकीत २०% मते अवैध ठरली. विजयी उमेदवारास वैध मतांच्या ६०% मते मिळून तो १६०० मतांनी जिंकला, तर एकूण मतदान किती?",
+          semi: "20% votes invalid. Winner gets 60% of valid votes & wins by 1,600. Total votes?",
+          en: "20% invalid votes. Winner gets 60% of valid votes & wins by 1,600. Total votes?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "वैध मते = T × 80/100 (4/5); विजयी (60%) व पराभूत (40%) फरक = वैध मतांच्या 20% (1/5).",
+              semi: "Valid = 0.80 T; Margin = (60% − 40%) = 20% of Valid = 0.16 T.",
+              en: "Valid = 0.80T; Win margin = 20% of Valid = 0.16T.",
+            },
+          },
+          {
+            text: {
+              mr: "T × (4/5) × (1/5) = 1600 ⇒ T = 1600 × 25 / 4 = 10,000 मते.",
+              semi: "0.16 T = 1600 ⇒ T = 10,000 votes.",
+              en: "T = 1600 / 0.16 = 10,000.",
+            },
+            latex: "T\\times\\frac{4}{5}\\times\\frac{1}{5}=1600 \\Rightarrow T=10{,}000",
+          },
+        ],
+        finalAnswer: { mr: "१०,००० मते", semi: "10,000 Votes", en: "10,000 Votes" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/percentage/",
+  },
+  {
     chapterId: "time-work",
     bookId: "ankganit",
     chapterNumber: 12,
