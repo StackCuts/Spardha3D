@@ -639,4 +639,134 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
     ],
     chapterHubHref: "/books/buddhimatta/counting-mirror/",
   },
+  {
+    chapterId: "venn-syllogism",
+    bookId: "buddhimatta",
+    chapterNumber: 9,
+    title: {
+      mr: "वेन आकृत्या व तर्कशास्त्र (Syllogism, 'फक्त काही' व संच गणित)",
+      semi: "Venn Diagrams & Syllogism — All/Some/No, Only a Few & Set Union",
+      en: "Venn Diagrams, Syllogism Logic & Quantitative Set Puzzles",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये प्रत्येक पेपरमध्ये हमखास येणारे २–४ प्रश्न",
+      semi: "Guaranteed 2–4 questions in Police Bharti, Talathi TCS & MPSC Combine Prelims",
+      en: "Core reasoning topic with recurring questions across all Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "किमान छेदन आकृती काढा; सकारात्मक विधानांतून नकारात्मक निष्कर्ष कधीच निघत नाही; 'फक्त काही' = होकार+नकार दोन्ही; आणि संच गणितात मध्यापासून (Intersection) भरणे सुरू करा.",
+      semi: "Draw minimum-overlap Venn circles, reject definite negative results from positive statements, treat 'Only a few' as dual truth, and fill set puzzles center-out.",
+      en: "Use minimum-overlap Venn circles, check sign polarity, decode 'Only a few' cleanly, and compute n(A∪B) without double counting.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "vs-rules",
+        title: {
+          mr: "सर्व / फक्त काही / फक्त नियम (Venn Logic)",
+          semi: "All, Only a Few & Only A are B Rules",
+          en: "Syllogism Keyword Translation",
+        },
+        latex: "\\text{All } A\\to B \\Rightarrow \\text{Some } B\\to A \\quad|\\quad \\text{Only } A\\text{ are } B \\Rightarrow \\text{All } B\\to A",
+        note: {
+          mr: "'फक्त काही A हे B' म्हणजे 'काही A हे B' + 'काही A हे B नाहीत' दोन्ही सत्य; म्हणून 'सर्व A हे B असण्याची शक्यता' अशक्य!",
+          semi: "'Only a few A are B' forbids 'All A being B', while allowing 'All B being A'.",
+          en: "'Only a few' makes All A in B impossible; 'Only A are B' means All B are exclusively in A.",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "vs-either",
+        title: {
+          mr: "Either I or II (किंवा) पूरक जोड्या",
+          semi: "Complementary Pairs for Either-Or",
+          en: "Either-Or Complementary Checklist",
+        },
+        latex: "\\text{Valid: } (\\text{Some} + \\text{No}) \\;\\text{or}\\; (\\text{All} + \\text{Some Not}) \\quad|\\quad \\text{Invalid: } \\text{All} + \\text{No}",
+        note: {
+          mr: "दोन्ही घटक समान, दोन्ही स्वतंत्रपणे संशयित, १ होकार + १ नकार. अपवाद: 'All + No' मध्ये Either-Or लागत नाही!",
+          semi: "Both doubtful + same Subject/Predicate + (Some+No or All+Some Not). Never All+No!",
+          en: "Require same terms, two individually doubtful results, and valid complementary polarity.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+      {
+        id: "vs-union",
+        title: {
+          mr: "दोन संच व पास-नापास सूत्र",
+          semi: "Two-Set Union & Pass-Fail Inclusion Formula",
+          en: "Inclusion-Exclusion Set Formula",
+        },
+        latex: "n(A \\cup B) = n(A) + n(B) - n(A \\cap B), \\quad \\text{Total} = n(A \\cup B) + \\text{Neither}",
+        note: {
+          mr: "फक्त A = n(A) − n(A∩B). पास-नापास गणितात सर्व टक्केवारी एकतर 'पास' किंवा 'नापास' मध्ये बदलूनच सूत्र वापरा.",
+          semi: "Only A = n(A) − Both. Keep all percentages in the same unit (all Pass % or all Fail %) first!",
+          en: "Subtract intersection once to avoid double counting; unify Pass/Fail % before applying.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "vs-m1",
+        wrong: {
+          mr: "'सर्व A हे B आहेत' आणि 'कोणताही A हा B नाही' या जोडीला Either I or II निवडणे",
+          semi: "Applying Either-Or to the pair 'All A are B' and 'No A is B'",
+          en: "Marking Either-Or for an (All + No) conclusion pair",
+        },
+        right: {
+          mr: "All + No ही जोडी Either-Or नसते! जर प्रत्यक्षात 'काही A हे B' असतील तर दोन्ही निष्कर्ष एकाच वेळी खोटे ठरतात.",
+          semi: "Use Either-Or ONLY on (Some + No) or (All + Some Not) — NEVER on (All + No)!",
+          en: "Only (Some + No) and (All + Some not) qualify as complementary Either-Or pairs.",
+        },
+      },
+      {
+        id: "vs-m2",
+        wrong: {
+          mr: "'फक्त डॉक्टर खेळाडू आहेत' (Only doctors are players) चे 'सर्व डॉक्टर खेळाडू आहेत' असे चित्र काढणे",
+          semi: "Drawing 'Only A are B' as 'All A are B' instead of 'All B are A'",
+          en: "Reversing set containment in 'Only A are B' statements",
+        },
+        right: {
+          mr: "'Only A are B' मध्ये दुसरा शब्द नेहमी आत जातो: 'सर्व खेळाडू (B) हे डॉक्टर (A) आहेत'!",
+          semi: "'Only A are B' ALWAYS flips to 'All B are A' (and B is exclusive to A)!",
+          en: "Put B inside A whenever a statement says 'Only A are B'.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "vs-ex1",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "एका परीक्षेत 65% विद्यार्थी गणितात पास झाले, 55% इंग्रजीत पास झाले आणि 15% दोन्ही विषयांत नापास झाले, तर दोन्ही विषयांत पास किती टक्के?",
+          semi: "65% passed Math, 55% passed English, and 15% failed BOTH. What % passed BOTH?",
+          en: "65% pass Math, 55% pass English, 15% fail both. Percentage passing both?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: 15% दोन्हीत नापास ⇒ किमान एका विषयात पास = 100% − 15% = 85%.",
+              semi: "Step 1: 15% fail both ⇒ At least one pass = 100 − 15 = 85%.",
+              en: "Step 1: Union pass % = 100 − 15 = 85%.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: दोन्हीत पास = 65% + 55% − 85% = 120% − 85% = 35%.",
+              semi: "Step 2: Both pass = 65 + 55 − 85 = 35%.",
+              en: "Step 2: Both pass = 65 + 55 − 85 = 35%.",
+            },
+            latex: "\\text{Both Pass} = 65\\% + 55\\% - 85\\% = 35\\%",
+          },
+        ],
+        finalAnswer: { mr: "३५%", semi: "35%", en: "35%" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/venn-syllogism/",
+  },
 ];

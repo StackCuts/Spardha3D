@@ -24,6 +24,7 @@ import { ProfitLossLab } from "@/components/chapters/ProfitLossLab";
 import { RatioPartnershipLab } from "@/components/chapters/RatioPartnershipLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
+import { VennSyllogismLab } from "@/components/chapters/VennSyllogismLab";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -143,6 +144,7 @@ export function SpardhaTopicView({
   const isAges = chapter.id === "ages";
   const isClockCalendar = chapter.id === "clock-calendar";
   const isCountingMirror = chapter.id === "counting-mirror";
+  const isVennSyllogism = chapter.id === "venn-syllogism";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
@@ -156,7 +158,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCountingMirror && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCountingMirror && !isVennSyllogism && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -195,6 +197,8 @@ export function SpardhaTopicView({
           <ClockCalendarLab chapter={chapter} />
         ) : isCountingMirror ? (
           <CountingMirrorLab chapter={chapter} />
+        ) : isVennSyllogism ? (
+          <VennSyllogismLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (
