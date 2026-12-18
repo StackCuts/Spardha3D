@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { BookId, ChapterMeta } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
+import { getChapterNote } from "@/lib/notes";
 import type { LiveModuleId } from "@/lib/progress-store";
 
 function FoundationDivisibilityMiniLab() {
@@ -127,16 +129,20 @@ export function SpardhaTopicView({
   const isAnkganit = bookId === "ankganit";
   const isFoundation = chapter.id === "foundation-math";
   const isCubesDice = chapter.id === "cubes-dice";
+  const isClockCalendar = chapter.id === "clock-calendar";
+  const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        <ModuleProgressBar
-          moduleId={moduleId}
-          href={chapter.href}
-          title={chapter.title}
-        />
+        {!isClockCalendar && (
+          <ModuleProgressBar
+            moduleId={moduleId}
+            href={chapter.href}
+            title={chapter.title}
+          />
+        )}
 
         {/* Topic Banner */}
         <div
@@ -161,138 +167,144 @@ export function SpardhaTopicView({
           </p>
         </div>
 
-        {/* Interactive Lab */}
-        {isCubesDice && (
-          <Card className="border-emerald-200 bg-white shadow-xs">
-            <CardContent className="p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-extrabold text-slate-900">
-                  {t({
-                    mr: "3D ठोकळे व फासे सिम्युलेटर",
-                    semi: "Interactive 3D Dice & Cut Cube Lab",
-                    en: "Interactive 3D Dice & Painted Cube Lab",
-                  })}
-                </h2>
-                <Badge variant="success" className="text-[10px]">
-                  3D Live
-                </Badge>
-              </div>
-              <DiceCubeStageLoader />
-            </CardContent>
-          </Card>
+        {isClockCalendar ? (
+          <ClockCalendarLab chapter={chapter} />
+        ) : (
+          <>
+            {/* Interactive Lab */}
+            {isCubesDice && (
+              <Card className="border-emerald-200 bg-white shadow-xs">
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-sm font-extrabold text-slate-900">
+                      {t({
+                        mr: "3D ठोकळे व फासे सिम्युलेटर",
+                        semi: "Interactive 3D Dice & Cut Cube Lab",
+                        en: "Interactive 3D Dice & Painted Cube Lab",
+                      })}
+                    </h2>
+                    <Badge variant="success" className="text-[10px]">
+                      3D Live
+                    </Badge>
+                  </div>
+                  <DiceCubeStageLoader />
+                </CardContent>
+              </Card>
+            )}
+
+            {isFoundation && <FoundationDivisibilityMiniLab />}
+
+            {/* Dual Solution Demo Card (Basic vs 15-sec Shortcut) */}
+            <Card className="border-slate-200 bg-white shadow-xs">
+              <CardContent className="p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-extrabold text-slate-900">
+                    {t({
+                      mr: "पद्धत १ (शून्य बेसिक) बनाम पद्धत २ (शॉर्टकट ट्रिक)",
+                      semi: "Dual Solution Mode: Basic vs 15-sec Trick",
+                      en: "Dual Solution Format (Zero Base vs Exam Shortcut)",
+                    })}
+                  </h2>
+                  <Sparkles className="h-4 w-4 text-amber-500 shrink-0" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => setSolutionTab("basic")}
+                    className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
+                      solutionTab === "basic"
+                        ? "bg-white text-blue-800 shadow-xs"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    पद्धत १: शून्य पाया
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSolutionTab("shortcut")}
+                    className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
+                      solutionTab === "shortcut"
+                        ? "bg-white text-orange-700 shadow-xs"
+                        : "text-slate-600"
+                    }`}
+                  >
+                    <Zap className="h-3.5 w-3.5" />
+                    पद्धत २: १५s ट्रिक
+                  </button>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-800 space-y-1.5">
+                  {isCubesDice ? (
+                    solutionTab === "basic" ? (
+                      <>
+                        <p className="font-bold text-blue-900">
+                          उदाहरण: मानक फाश्यावर वरच्या बाजूला ४ असल्यास तळाशी कोणता अंक असेल?
+                        </p>
+                        <p>
+                          मानक फाश्याच्या (Standard Dice) कोणत्याही दोन विरुद्ध पृष्ठभागांवरील अंकांची बेरीज नेहमी ७ असते.
+                          म्हणून ४ + ? = ७ ⇒ ? = ३. (वरील 3D फासा फिरवून प्रत्यक्ष तपासा!)
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-bold text-orange-800">
+                          १५-सेकंद परीक्षा हॉल ट्रिक:
+                        </p>
+                        <p>
+                          आधी शेजारील दोन अंकांची बेरीज ७ होते का पहा. नसेल तर थेट <strong>७ − दिलेला अंक</strong> करा (७ − ४ = ३)!
+                        </p>
+                      </>
+                    )
+                  ) : isFoundation ? (
+                    solutionTab === "basic" ? (
+                      <>
+                        <p className="font-bold text-blue-900">
+                          उदाहरण: 45*2 ला ९ ने पूर्ण भाग जातो, तर * च्या जागी कोणता अंक येईल?
+                        </p>
+                        <p>
+                          ९ च्या कसोटीनुसार सर्व अंकांची बेरीज ९ च्या पटीत हवी: 4 + 5 + * + 2 = 11 + *.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-bold text-orange-800">
+                          ५-सेकंद कसोटी ट्रिक (9-Cancel Rule):
+                        </p>
+                        <p>
+                          ४ आणि ५ ची बेरीज ९ होते — ती जागेवरच कापा! उरले * + २ = ९ ⇒ थेट <strong>* = ७</strong>!
+                        </p>
+                      </>
+                    )
+                  ) : solutionTab === "basic" ? (
+                    <>
+                      <p className="font-bold text-blue-900">
+                        {t(chapter.title)} — शून्य पाया फोकस:
+                      </p>
+                      <p>
+                        या घटकातील सर्व बेसिक संकल्पना, स्टेप-बाय-स्टेप सोडवलेली उदाहरणे आणि पोलीस भरती / MPSC सराव संच पुढील टॉपिक मॉड्यूल अपडेटमध्ये जोडले जातील.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="font-bold text-orange-800">
+                        परीक्षा हॉल शॉर्टकट फोकस:
+                      </p>
+                      <p>
+                        प्रत्येक प्रश्नाची १५-सेकंद ट्रिक आणि मागील वर्षांच्या पेपरमधील ट्रॅप या घटकाच्या मॉड्यूलमध्ये समाविष्ट केली जाईल.
+                      </p>
+                    </>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </>
         )}
-
-        {isFoundation && <FoundationDivisibilityMiniLab />}
-
-        {/* Dual Solution Demo Card (Basic vs 15-sec Shortcut) */}
-        <Card className="border-slate-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "पद्धत १ (शून्य बेसिक) बनाम पद्धत २ (शॉर्टकट ट्रिक)",
-                  semi: "Dual Solution Mode: Basic vs 15-sec Trick",
-                  en: "Dual Solution Format (Zero Base vs Exam Shortcut)",
-                })}
-              </h2>
-              <Sparkles className="h-4 w-4 text-amber-500 shrink-0" />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => setSolutionTab("basic")}
-                className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
-                  solutionTab === "basic"
-                    ? "bg-white text-blue-800 shadow-xs"
-                    : "text-slate-600"
-                }`}
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                पद्धत १: शून्य पाया
-              </button>
-              <button
-                type="button"
-                onClick={() => setSolutionTab("shortcut")}
-                className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
-                  solutionTab === "shortcut"
-                    ? "bg-white text-orange-700 shadow-xs"
-                    : "text-slate-600"
-                }`}
-              >
-                <Zap className="h-3.5 w-3.5" />
-                पद्धत २: १५s ट्रिक
-              </button>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-800 space-y-1.5">
-              {isCubesDice ? (
-                solutionTab === "basic" ? (
-                  <>
-                    <p className="font-bold text-blue-900">
-                      उदाहरण: मानक फाश्यावर वरच्या बाजूला ४ असल्यास तळाशी कोणता अंक असेल?
-                    </p>
-                    <p>
-                      मानक फाश्याच्या (Standard Dice) कोणत्याही दोन विरुद्ध पृष्ठभागांवरील अंकांची बेरीज नेहमी ७ असते.
-                      म्हणून ४ + ? = ७ ⇒ ? = ३. (वरील 3D फासा फिरवून प्रत्यक्ष तपासा!)
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="font-bold text-orange-800">
-                      १५-सेकंद परीक्षा हॉल ट्रिक:
-                    </p>
-                    <p>
-                      आधी शेजारील दोन अंकांची बेरीज ७ होते का पहा. नसेल तर थेट <strong>७ − दिलेला अंक</strong> करा (७ − ४ = ३)!
-                    </p>
-                  </>
-                )
-              ) : isFoundation ? (
-                solutionTab === "basic" ? (
-                  <>
-                    <p className="font-bold text-blue-900">
-                      उदाहरण: 45*2 ला ९ ने पूर्ण भाग जातो, तर * च्या जागी कोणता अंक येईल?
-                    </p>
-                    <p>
-                      ९ च्या कसोटीनुसार सर्व अंकांची बेरीज ९ च्या पटीत हवी: 4 + 5 + * + 2 = 11 + *.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="font-bold text-orange-800">
-                      ५-सेकंद कसोटी ट्रिक (9-Cancel Rule):
-                    </p>
-                    <p>
-                      ४ आणि ५ ची बेरीज ९ होते — ती जागेवरच कापा! उरले * + २ = ९ ⇒ थेट <strong>* = ७</strong>!
-                    </p>
-                  </>
-                )
-              ) : solutionTab === "basic" ? (
-                <>
-                  <p className="font-bold text-blue-900">
-                    {t(chapter.title)} — शून्य पाया फोकस:
-                  </p>
-                  <p>
-                    या घटकातील सर्व बेसिक संकल्पना, स्टेप-बाय-स्टेप सोडवलेली उदाहरणे आणि पोलीस भरती / MPSC सराव संच पुढील टॉपिक मॉड्यूल अपडेटमध्ये जोडले जातील.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="font-bold text-orange-800">
-                    परीक्षा हॉल शॉर्टकट फोकस:
-                  </p>
-                  <p>
-                    प्रत्येक प्रश्नाची १५-सेकंद ट्रिक आणि मागील वर्षांच्या पेपरमधील ट्रॅप या घटकाच्या मॉड्यूलमध्ये समाविष्ट केली जाईल.
-                  </p>
-                </>
-              )}
-            </div>
-          </CardContent>
-        </Card>
 
         {/* Quick Links to Notes & Sample PYQs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {(isFoundation || isCubesDice) && (
+          {hasNotes && (
             <Link href={`/books/notes/${bookId}/${chapter.id}`}>
               <Button variant="outline" className="w-full justify-between">
                 <span className="inline-flex items-center gap-1.5">

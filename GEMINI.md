@@ -18,12 +18,13 @@
    - **Talathi / Saralseva TCS PDFs (`reference_pdfs/talathi/`):**
      - #1 Talathi 2023 (`17 Aug 2023 • Shift 1 • TCS`, General Intelligence 25 Qs = 50 Marks + 2 Venn SVGs + `06 Dec 2023` Objections Redressal PDF verified) — **LIVE & VERIFIED (`c0dc5c4`)**
    - **MPSC Combine Prelims PDFs (`reference_pdfs/mpsc/`):**
-     - #1 MPSC Combine Group B & C Prelims 2023 (`30 Apr 2023 • Set A`, Q.81–Q.100 = 20 Qs / 20 Marks + 3 SVGs + `7 Jun 2023` Official Final Key verified) — **LIVE & VERIFIED**
+     - #1 MPSC Combine Group B & C Prelims 2023 (`30 Apr 2023 • Set A`, Q.81–Q.100 = 20 Qs / 20 Marks + 3 SVGs + `7 Jun 2023` Official Final Key verified) — **LIVE & VERIFIED (`9a2ee17`)**
    - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS Shift #2+) or MPSC Combine Prelims #2 (`2024/2022`).
-2. **Phase B — Interactive Chapters & 3D/Visual Labs (AFTER Papers):**
+2. **Phase B — Interactive Chapters & 3D/Visual Labs (In Progress):**
    - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
-   - Already Live Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).
-   - High-priority interactive chapters to build next in Phase B: `clock-calendar`, `speed-trains`, `time-work`, `percentage`, `profit-loss`, `interest`, `direction-sense`, `counting-mirror`, `venn-syllogism`.
+   - Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).
+   - **#1 `clock-calendar` (`Clock3DStage` Angle & Mirror/Water 3D + MPSC Odd-Days Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - Next Phase B chapters: `speed-trains`, `time-work`, `percentage`, `profit-loss`, `interest`, `direction-sense`, `counting-mirror`, `venn-syllogism`.
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
