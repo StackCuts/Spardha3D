@@ -132,15 +132,15 @@ export default function LandingPage() {
               </Card>
             </Link>
 
-            <Link href="/books/pyqs/police-2024-sample" className="block">
+            <Link href="/books/pyqs/police-2026-pune" className="block">
               <Card className="h-full border-amber-200 hover:shadow-md transition">
                 <CardContent className="p-4 space-y-2">
                   <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                    FREE • PYQ Demo
+                    FREE • 50 Qs Official
                   </span>
-                  <h3 className="text-sm font-extrabold">पोलीस भरती डेमो</h3>
+                  <h3 className="text-sm font-extrabold">पुणे पोलीस भरती २०२६</h3>
                   <p className="text-xs text-slate-600">
-                    शेकडेवारी, रेल्वे व घड्याळाचे प्रश्न बेसिक + ट्रिकसह सोडवा.
+                    २२ मार्च २०२६ च्या अधिकृत पेपरमधील ५० गणित + बुद्धिमत्ता प्रश्न ट्रिकसह.
                   </p>
                 </CardContent>
               </Card>

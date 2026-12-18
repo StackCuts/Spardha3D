@@ -1,8 +1,10 @@
 import type { PyqPaper } from "@/lib/pyqs/types";
 import { MPSC_2024_SAMPLE } from "@/lib/pyqs/papers/mpsc-2024-sample";
 import { POLICE_2024_SAMPLE } from "@/lib/pyqs/papers/police-2024-sample";
+import { POLICE_2026_PUNE } from "@/lib/pyqs/papers/police-2026-pune";
 
 export const LIVE_PYQ_PAPERS: PyqPaper[] = [
+  POLICE_2026_PUNE,
   POLICE_2024_SAMPLE,
   MPSC_2024_SAMPLE,
 ];

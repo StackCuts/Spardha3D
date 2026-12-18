@@ -3,8 +3,12 @@ import type { UserStage } from "@/lib/demo-state";
 /** Chapters permanently free for all aspirants (Ankganit Ch. 1 & Buddhimatta 3D Cubes/Dice). */
 export const FREE_CHAPTER_IDS = ["foundation-math", "cubes-dice"] as const;
 
-/** Sample Competitive PYQ papers permanently free to test Police Bharti & MPSC Vault. */
-export const FREE_PYQ_IDS = ["police-2024-sample", "mpsc-2024-sample"] as const;
+/** Sample & 1st Official District PYQ paper permanently free to test the Exam Vault. */
+export const FREE_PYQ_IDS = [
+  "police-2026-pune",
+  "police-2024-sample",
+  "mpsc-2024-sample",
+] as const;
 
 export function isProUser(stage: UserStage): boolean {
   return stage === "paid_pro";

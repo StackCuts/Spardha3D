@@ -519,9 +519,9 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
                   {t({
-                    mr: "तुमचा बोर्ड पेपर स्कोरकार्ड",
-                    semi: "Your SSC Board Score Summary",
-                    en: "Your SSC Board Score Summary",
+                    mr: "तुमचा परीक्षा पेपर स्कोरकार्ड",
+                    semi: "Your Exam Score Summary",
+                    en: "Your Exam Score Summary",
                   })}
                 </p>
                 <p className="text-xl font-extrabold text-slate-900 tabular-nums">

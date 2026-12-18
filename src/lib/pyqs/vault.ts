@@ -14,23 +14,51 @@ export interface PyqPaperScoreMeta {
   sections: PyqSectionScoreMeta[];
 }
 
+const PUNE_2026_ANKGANIT_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `pune26-q${26 + i}`,
+);
+const PUNE_2026_BUDDHIMATTA_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `pune26-q${51 + i}`,
+);
+
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
+  {
+    id: "police-2026-pune",
+    year: 2026,
+    subject: "police",
+    session: {
+      mr: "पुणे शहर पोलीस भरती (२२ मार्च २०२६ • संच B)",
+      semi: "Pune City Police Bharti (22 Mar 2026 • Set B)",
+      en: "Pune City Police Bharti 2024–25 (Held 22 Mar 2026 • Set B)",
+    },
+    paperCode: "Official Q.26–Q.75 • 50 Marks (Basic + 15s Trick)",
+    maxMarks: 50,
+    durationMinutes: 45,
+    highlights: {
+      mr: "अधिकृत पुणे शहर पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • संच B उत्तरतालिकेसह १००% पडताळणी",
+      semi: "All 50 Arithmetic & Reasoning Qs from Pune City Paper • 100% Set B Verified",
+      en: "Full 50 Qs (25 Maths + 25 Reasoning) with Dual Basic + Shortcut Solutions",
+    },
+    isLive: true,
+  },
   {
     id: "police-2024-sample",
     year: 2024,
     subject: "police",
     session: {
-      mr: "महाराष्ट्र पोलीस भरती (फ्री डेमो सेट)",
-      semi: "Maharashtra Police Bharti (Starter Set)",
-      en: "Maharashtra Police Bharti (Starter Demo)",
+      mr: "पोलीस भरती मिनी सॅम्पल (४ प्रश्न)",
+      semi: "Police Bharti Mini Starter (4 Qs)",
+      en: "Police Bharti Mini Starter (4 Qs)",
     },
-    paperCode: "Police Pattern • Basic + 15s Shortcut",
+    paperCode: "Quick Demo • Basic + 15s Shortcut",
     maxMarks: 4,
     durationMinutes: 10,
     highlights: {
       mr: "शेकडेवारी, रेल्वे वेग, घड्याळ व मानक फासा — शून्य पाया + शॉर्टकट ट्रिकसह",
       semi: "Percentage, Trains, Clock & Standard Dice with Basic + 15s Trick",
-      en: "Core Police Bharti questions with Dual Solutions (Zero Base + Trick)",
+      en: "Quick 4-question starter with Dual Solutions (Zero Base + Trick)",
     },
     isLive: true,
   },
@@ -86,6 +114,24 @@ export const LIVE_PYQ_PAPER_IDS = SPARDHA_PYQ_VAULT.filter((p) => p.isLive).map(
 );
 
 export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
+  "police-2026-pune": {
+    id: "police-2026-pune",
+    maxMarks: 50,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: PUNE_2026_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: PUNE_2026_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
   "police-2024-sample": {
     id: "police-2024-sample",
     maxMarks: 4,
