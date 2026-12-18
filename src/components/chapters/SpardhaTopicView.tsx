@@ -14,6 +14,7 @@ import {
 import { AppShell } from "@/components/shell/AppShell";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
+import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -130,13 +131,14 @@ export function SpardhaTopicView({
   const isFoundation = chapter.id === "foundation-math";
   const isCubesDice = chapter.id === "cubes-dice";
   const isClockCalendar = chapter.id === "clock-calendar";
+  const isSpeedTrains = chapter.id === "speed-trains";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isClockCalendar && (
+        {!isClockCalendar && !isSpeedTrains && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -169,6 +171,8 @@ export function SpardhaTopicView({
 
         {isClockCalendar ? (
           <ClockCalendarLab chapter={chapter} />
+        ) : isSpeedTrains ? (
+          <SpeedTrainsLab chapter={chapter} />
         ) : (
           <>
             {/* Interactive Lab */}

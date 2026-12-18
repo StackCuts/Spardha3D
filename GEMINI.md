@@ -23,8 +23,9 @@
 2. **Phase B — Interactive Chapters & 3D/Visual Labs (In Progress):**
    - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
    - Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).
-   - **#1 `clock-calendar` (`Clock3DStage` Angle & Mirror/Water 3D + MPSC Odd-Days Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
-   - Next Phase B chapters: `speed-trains`, `time-work`, `percentage`, `profit-loss`, `interest`, `direction-sense`, `counting-mirror`, `venn-syllogism`.
+   - **#1 `clock-calendar` (`Clock3DStage` Angle & Mirror/Water 3D + MPSC Odd-Days Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`4b7d34f`)**
+   - **#2 `speed-trains` (`Train3DStage` Train+Bridge & 2-Trains Relative 3D + Boat & Stream Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - Next Phase B chapters: `direction-sense`, `time-work`, `percentage`, `profit-loss`, `interest`, `counting-mirror`, `venn-syllogism`.
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
