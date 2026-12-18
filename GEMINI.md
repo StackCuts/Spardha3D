@@ -33,8 +33,9 @@
    - **#7 `interest` (`Interest3DStage` 3D SI vs CI Growth Towers & 2:1/3:3:1 Pascal Tree Lab + Difference/Doubling Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`80faf57`)**
    - **#8 `ratio-partnership` (`RatioMixture3DStage` 3D Milk-Water Mixture Beakers & Partnership Capital×Time Pillars + A:B:C & Coin Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`86be338`)**
    - **#9 `averages` (`Average3DStage` 3D Equal Leveling Towers & Replacement Gift Lab + Speed 2xy/(x+y) Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`c7512df`)**
-   - **#10 `ages` (`Ages3DStage` 3D Constant Age Gap-Lock & Past-Now-Future Timeline + (S±D)/2 Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
-   - Next Phase B chapters: `counting-mirror`, `venn-syllogism`, `coding-series`.
+   - **#10 `ages` (`Ages3DStage` 3D Constant Age Gap-Lock & Past-Now-Future Timeline + (S±D)/2 Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`b76674e`)**
+   - **#11 `counting-mirror` (`CountingMirror3DStage` 3D Triangle Base-Sum × Floors & Mirror/Water Flip + R×C Grid & Word Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - Next Phase B chapters: `venn-syllogism`, `coding-decoding`, `series`.
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).

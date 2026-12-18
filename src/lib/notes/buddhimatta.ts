@@ -509,4 +509,134 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
     ],
     chapterHubHref: "/books/buddhimatta/cubes-dice/",
   },
+  {
+    chapterId: "counting-mirror",
+    bookId: "buddhimatta",
+    chapterNumber: 8,
+    title: {
+      mr: "आकृत्या मोजणे, आरसा, जलप्रतिमा व कागद घडी काप",
+      semi: "Counting Figures, Mirror/Water Reflection & Paper Folding",
+      en: "Counting Triangles/Grids, Mirror/Water Images & Paper Cutting",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी व MPSC Combine मध्ये प्रत्येक वर्षी येणारे व्हिज्युअल प्रश्न",
+      semi: "Repeated in Police Bharti, Talathi TCS & MPSC Prelims every cycle",
+      en: "High-yield visual reasoning topic across all Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "त्रिकोण = तळाची बेरीज × मजले; क्रॉस चौरस = 2n; R×C चौरस उतरता गुणाकार; आणि उभ्या आरशात डावी↔उजवी तर जलप्रतिमेत वर↔खाली बदलते.",
+      semi: "Memorize Base-Sum × Floors for triangles, 2n for crossed boxes, R×C descending products for squares, and Near-to-Near flips for mirror/water.",
+      en: "Combine n(n+1)/2 × H triangles, 2n crossed squares, R×C grid totals, and Near-Stays-Near mirror/water flips.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "cm-triangle",
+        title: {
+          mr: "त्रिकोण मोजणे व क्रॉस चौरस सूत्र",
+          semi: "Triangle Base-Sum × Floors & Crossed Square Rule",
+          en: "Triangle Splits & Crossed Box Rule",
+        },
+        latex: "\\triangle = H \\times \\frac{n(n+1)}{2} \\quad|\\quad \\text{Crossed Box} = 2n",
+        note: {
+          mr: "२ आडव्या रेषा असल्यास ३ मजले (H = 3) असतात! दोन क्रॉस चौरस जोडल्यास मध्यभागी +2 लपलेले त्रिकोण मिळतात.",
+          semi: "2 interior cuts = 3 floors (H=3). Two joined 4-part crossed squares = 8 + 8 + 2 = 18 triangles.",
+          en: "2 interior horizontal cuts create 3 layers; joined 4-part squares add 2 center triangles.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "cm-grid",
+        title: {
+          mr: "R×C ग्रिडमध्ये चौरस व आयत (Only Rectangles सह)",
+          semi: "Squares, Total Rectangles & Only-Rectangles in R×C Grid",
+          en: "Grid Square vs Rectangle Formulas",
+        },
+        latex: "\\text{Sq} = \\sum_{k=0}(R-k)(C-k),\\quad \\text{Rect} = \\frac{R(R+1)}{2} \\times \\frac{C(C+1)}{2}",
+        note: {
+          mr: "फक्त आयत (जे चौरस नाहीत) = एकूण आयत − चौरस. उदा. 3×3 मध्ये फक्त आयत = 36 − 14 = 22.",
+          semi: "Only-Rectangles = Total Rectangles − Squares (e.g., 36 − 14 = 22 in 3×3).",
+          en: "Subtract Squares from Total Rectangles whenever 'Only Rectangles' is asked.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "cm-mirror-water",
+        title: {
+          mr: "आरसा व जलप्रतिमा घड्याळ / अक्षर नियम",
+          semi: "Mirror (|) vs Water (—) Clock & Unchanged Letters",
+          en: "Mirror & Water Reflection Shortcuts",
+        },
+        latex: "\\text{Mirror} = 11{:}60 - T,\\quad \\text{Water} = 18{:}30 - T\\;(17{:}90\\text{ if }M>30)",
+        note: {
+          mr: "उभ्या आरशात 11 अक्षरे (A,H,I,M,O,T,U,V,W,X,Y) आणि जलप्रतिमेत 9 अक्षरे (B,C,D,E,H,I,K,O,X) समान राहतात.",
+          semi: "Mirror preserves 11 capitals (AHIMOTUVWXY); Water preserves 9 capitals (BCDEHIKOX).",
+          en: "11 letters stay symmetric vertically; 9 letters stay symmetric horizontally.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "cm-m1",
+        wrong: {
+          mr: "3×3 ग्रिडमध्ये 'फक्त आयत' (Only Rectangles) विचारल्यासही 36 उत्तर लिहिणे किंवा फक्त 9 मोजणे",
+          semi: "Answering 36 for 'Only Rectangles' or forgetting squares count inside rectangles",
+          en: "Confusing Total Rectangles (36) with Strictly Non-Square Rectangles (22)",
+        },
+        right: {
+          mr: "'एकूण आयत' = 36, चौरस = 14, म्हणून 'फक्त आयत' = 36 − 14 = 22! प्रश्न नीट वाचा.",
+          semi: "Always subtract Squares from Total Rectangles if the question asks 'Only Rectangles' (36 − 14 = 22).",
+          en: "Only Rectangles = Total Rectangles − Total Squares.",
+        },
+      },
+      {
+        id: "cm-m2",
+        wrong: {
+          mr: "आरशाच्या प्रश्नात शब्द वर-खाली पलटवणे किंवा शेवटचे अक्षर आधी न तपासणे",
+          semi: "Flipping top-to-bottom in a vertical mirror or failing to check the closest letter first",
+          en: "Confusing vertical mirror (L↔R) with horizontal water flip (T↔B)",
+        },
+        right: {
+          mr: "जवळ ते जवळ नियम: आरशाशेजारचे अक्षर प्रतिमेत सर्वात आधी (उलटे) दिसेल, आणि जलप्रतिमेत फक्त वर-खाली पलटेल!",
+          semi: "Near-stays-Near: Mirror reverses Left↔Right keeping Top fixed; Water reverses Top↔Bottom.",
+          en: "Start from the character closest to the mirror line and apply horizontal flip only.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "cm-ex1",
+        marksLabel: { mr: "MPSC / तलाठी टाइप", semi: "MPSC / Talathi Type", en: "MPSC / Talathi Type" },
+        question: {
+          mr: "एका 3 × 4 ग्रिडमध्ये एकूण किती चौरस आणि किती 'फक्त आयत' (जे चौरस नाहीत) आहेत?",
+          semi: "In a 3 × 4 grid, find total Squares and 'Only Rectangles'.",
+          en: "Find total squares and strictly non-square rectangles in a 3×4 grid.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पद्धत १ (चौरस): 3×4 + 2×3 + 1×2 = 12 + 6 + 2 = 20 चौरस.",
+              semi: "Step 1 (Squares): 3×4 + 2×3 + 1×2 = 12 + 6 + 2 = 20 squares.",
+              en: "Step 1 (Squares): 12 + 6 + 2 = 20.",
+            },
+          },
+          {
+            text: {
+              mr: "पद्धत २ (आयत): (1+2+3) × (1+2+3+4) = 6 × 10 = 60 एकूण आयत ⇒ फक्त आयत = 60 − 20 = 40.",
+              semi: "Step 2 (Rectangles): 6 × 10 = 60 total ⇒ Only Rectangles = 60 − 20 = 40.",
+              en: "Step 2 (Only Rectangles): 60 − 20 = 40.",
+            },
+            latex: "\\text{Only Rect} = (6 \\times 10) - (12 + 6 + 2) = 60 - 20 = 40",
+          },
+        ],
+        finalAnswer: { mr: "२० चौरस व ४० फक्त आयत", semi: "20 Squares & 40 Only-Rectangles", en: "20 Squares & 40 Only-Rectangles" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/counting-mirror/",
+  },
 ];

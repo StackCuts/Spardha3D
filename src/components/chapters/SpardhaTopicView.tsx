@@ -15,6 +15,7 @@ import { AppShell } from "@/components/shell/AppShell";
 import { AgesLab } from "@/components/chapters/AgesLab";
 import { AveragesLab } from "@/components/chapters/AveragesLab";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
+import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
@@ -141,6 +142,7 @@ export function SpardhaTopicView({
   const isAverages = chapter.id === "averages";
   const isAges = chapter.id === "ages";
   const isClockCalendar = chapter.id === "clock-calendar";
+  const isCountingMirror = chapter.id === "counting-mirror";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
@@ -154,7 +156,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCountingMirror && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -191,6 +193,8 @@ export function SpardhaTopicView({
           <AgesLab chapter={chapter} />
         ) : isClockCalendar ? (
           <ClockCalendarLab chapter={chapter} />
+        ) : isCountingMirror ? (
+          <CountingMirrorLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (
