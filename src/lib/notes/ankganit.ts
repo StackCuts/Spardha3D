@@ -331,6 +331,219 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/percentage/",
   },
   {
+    chapterId: "profit-loss",
+    bookId: "ankganit",
+    chapterNumber: 8,
+    title: {
+      mr: "नफा, तोटा व सूट — CP:MRP व खोटे वजन नोट्स",
+      semi: "Profit, Loss & Discount — Golden Formula Notes",
+      en: "Profit, Loss, Discount & False Weight Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC मध्ये दरवर्षी येणारे हमखास प्रश्न",
+      semi: "Guaranteed marks across Police Bharti, Talathi TCS & MPSC",
+      en: "High-frequency commercial arithmetic chapter in all exams",
+    },
+    blueprintSummary: {
+      mr: "नफा/तोटा% नेहमी CP वर, सूट नेहमी MRP वर, वस्तू स्वॅपमध्ये विकलेल्या संख्येवर, आणि खोट्या वजनात दिलेल्या वजनावर भाग देणे — हे ४ नियम लक्षात ठेवा.",
+      semi: "Divide Profit% by CP, Discount by MRP, Article Swaps by Sold Count, and False Weights by Actual Weight.",
+      en: "Master the exact denominator base for prices, article swaps, MRP discounts, and false weights.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "pl-base",
+        title: {
+          mr: "नफा/तोटा % व वस्तू स्वॅप (x CP = y SP)",
+          semi: "Profit % on CP & Article Swap Rule",
+          en: "CP Base & Article Swap Trick",
+        },
+        latex: "\\begin{gathered} P\\% = \\frac{\\text{SP}-\\text{CP}}{\\text{CP}}\\times 100 \\\\ x\\,\\text{CP} = y\\,\\text{SP} \\Rightarrow \\frac{x - y}{y}\\times 100 \\end{gathered}",
+        note: {
+          mr: "वस्तूंच्या संख्येत नेहमी विक्री संख्या (y) छेदात घ्या; नव्या विक्री किमतीसाठी: SP₂ = SP₁ × (100+P₂)/(100±P₁).",
+          semi: "Use sold count y in denominator for article swaps; scale SP via (100+want)/(100±old).",
+          en: "For article counts, divide difference by sold count y.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pl-same",
+        title: {
+          mr: "समान विक्री किंमत (Same SP) व समतुल्य सूट",
+          semi: "Same SP Loss & Equivalent Discount",
+          en: "Equal Selling Price & Successive Discounts",
+        },
+        latex: "\\begin{gathered} \\text{Same SP } (\\pm x\\%) \\Rightarrow -\\frac{x^2}{100}\\%\\text{ तोटा} \\\\ D_{\\text{eq}} = d_1 + d_2 - \\frac{d_1 d_2}{100} \\end{gathered}",
+        note: {
+          mr: "दोन वस्तूंची विक्री किंमत समान असल्यास नेहमी तोटाच होतो; 'Buy 3 Get 1 Free' = 1/(3+1) = 25% सूट!",
+          semi: "Same SP (±x%) always loses x²/100%; 'Buy X Get Y Free' discount = Y/(X+Y) × 100.",
+          en: "Same SP always causes a loss; free-item offers divide free count by total received.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pl-mrp",
+        title: {
+          mr: "CP : MRP सुवर्ण गुणोत्तर सूत्र",
+          semi: "Golden CP : MRP Ratio Formula",
+          en: "Direct CP to MRP Ratio",
+        },
+        latex: "\\frac{\\text{CP}}{\\text{MRP}} = \\frac{100 - D\\%}{100 + P\\%}",
+        note: {
+          mr: "D% सूट देऊनही P% नफा हवा असल्यास हे एकच गुणोत्तर ५ सेकंदांत CP किंवा MRP देते!",
+          semi: "Links CP and MRP in one line whenever Discount D% and Profit P% are given.",
+          en: "Directly find CP or MRP from Discount D% and Profit P%.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pl-weight",
+        title: {
+          mr: "खोटे वजन (Dishonest Dealer)",
+          semi: "False Weight Profit Formula",
+          en: "Dishonest Shopkeeper Profit %",
+        },
+        latex: "\\text{नफा}\\% = \\frac{\\text{ग्राहक बिल} - \\text{दिलेले वजन}}{\\text{दिलेले वजन}}\\times 100",
+        note: {
+          mr: "1 kg ऐवजी 800g दिले ⇒ 200/800 = 25% नफा (20% नाही!). अधिक भाव लावल्यास बिल 1000(1+x%) घ्या.",
+          semi: "800g for 1 kg ⇒ 200/800 = 25% (NOT 20%!). With markup +x%, set Billed = 1000(1+x%).",
+          en: "Always divide weight error by actual grams handed over.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "pl-m1",
+        wrong: {
+          mr: "'12 पेनांची खरेदी = 10 पेनांची विक्री' मध्ये नफा 2/12 = 16⅔% काढणे",
+          semi: "Dividing 2 by 12 = 16⅔% for '12 CP = 10 SP'",
+          en: "Dividing by bought count 12 instead of sold count 10",
+        },
+        right: {
+          mr: "वस्तू संख्येच्या स्वॅपमध्ये नेहमी विक्री संख्या १० ने भाग द्या ⇒ 2/10 × 100 = 20% नफा!",
+          semi: "Divide by sold article count 10 ⇒ (2/10)×100 = 20% profit!",
+          en: "Always divide by sold count y = 10 to get 20% profit.",
+        },
+      },
+      {
+        id: "pl-m2",
+        wrong: {
+          mr: "1 kg ऐवजी 800g वजन दिल्यावर नफा (200/1000) = 20% मानणे",
+          semi: "Using 1000g as denominator (200/1000 = 20%) on false weights",
+          en: "Dividing error 200g by 1000g instead of actual 800g given",
+        },
+        right: {
+          mr: "दुकानदाराच्या खिशातून फक्त 800g माल गेला ⇒ नफा = (200 ÷ 800) × 100 = 25%!",
+          semi: "Trader spends only 800g ⇒ Profit = (200 / 800) × 100 = 25%!",
+          en: "Actual cost is 800g, so true profit is 25%.",
+        },
+      },
+      {
+        id: "pl-m3",
+        wrong: {
+          mr: "दोन सलग सूट 20% व 10% ची बेरीज 30% सूट किंवा दोन वस्तूंवर समान SP (±10%) = 0% मानणे",
+          semi: "Adding discounts 20+10 = 30%, or treating Same SP (±10%) as 0%",
+          en: "Adding successive discounts linearly or canceling Same SP ±x% to 0%",
+        },
+        right: {
+          mr: "सलग सूट: 20 + 10 − 2 = 28%; तसेच समान SP वर ±10% मध्ये नेहमी 10²/100 = 1% तोटाच होतो!",
+          semi: "Discounts: 20 + 10 − 2 = 28%; Same SP ±10% ALWAYS incurs 1% loss!",
+          en: "Equivalent discount = 28%; Same SP ±10% = 1% net loss.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "pl-ex1",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "एक वस्तू ₹720 ला विकल्यास 10% तोटा होतो, तर 20% नफा मिळवण्यासाठी ती कितीला विकावी?",
+          semi: "Sold at ₹720 for 10% loss. SP required for 20% profit?",
+          en: "Selling at ₹720 gives 10% loss. Find SP needed for 20% profit.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "10% तोटा म्हणजे SP = CP च्या 90% = ₹720 ⇒ 1% = 720 ÷ 90 = ₹8.",
+              semi: "10% loss means 90% = ₹720 ⇒ 1% = ₹8.",
+              en: "90% of CP = ₹720 ⇒ 1% = ₹8.",
+            },
+          },
+          {
+            text: {
+              mr: "20% नफ्यासाठी हवी किंमत = 120% = 120 × 8 = ₹960.",
+              semi: "Target 120% = 120 × 8 = ₹960.",
+              en: "Target SP = 120 × 8 = ₹960.",
+            },
+            latex: "\\text{SP}_2 = 720\\times\\frac{120}{90} = ₹960",
+          },
+        ],
+        finalAnswer: { mr: "₹960", semi: "₹960", en: "₹960" },
+      },
+      {
+        id: "pl-ex2",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "एका वस्तूची छापील किंमत ₹1,500 असून २०% सूट देऊनही दुकानदाराला २०% नफा होतो, तर खरेदी किंमत किती?",
+          semi: "MRP ₹1,500; after 20% discount trader gains 20%. Find CP.",
+          en: "On MRP ₹1,500, 20% discount still yields 20% profit. Find CP.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "CP ÷ MRP = (100 − D%) ÷ (100 + P%) = (100 − 20) ÷ (100 + 20) = 80 / 120 = 2/3.",
+              semi: "CP / MRP = 80 / 120 = 2 / 3.",
+              en: "Apply Golden Ratio: CP / 1500 = 80 / 120 = 2 / 3.",
+            },
+          },
+          {
+            text: {
+              mr: "CP = 1,500 × (2/3) = ₹1,000.",
+              semi: "CP = 1,500 × 2/3 = ₹1,000.",
+              en: "CP = 1,500 × 2 / 3 = ₹1,000.",
+            },
+            latex: "\\text{CP} = 1500\\times\\frac{80}{120} = ₹1{,}000",
+          },
+        ],
+        finalAnswer: { mr: "₹1,000", semi: "₹1,000", en: "₹1,000" },
+      },
+      {
+        id: "pl-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "एक व्यापारी खरेदीवर 10% नफा लावून विकतो व 1 kg ऐवजी 800g वजन देतो, तर त्याचा एकूण नफा टक्के किती?",
+          semi: "Trader charges +10% markup AND gives 800g per 1 kg. Total profit %?",
+          en: "Trader marks up +10% and uses 800g instead of 1000g. Total profit %:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "1000g वर +10% ⇒ ग्राहकाचे बिल = 1100g चे पैसे; पण प्रत्यक्ष दिले फक्त 800g.",
+              semi: "Billed = 1000 + 10% = 1100g value; Actual delivered = 800g.",
+              en: "Billed = 1100g worth; Actual cost = 800g worth.",
+            },
+          },
+          {
+            text: {
+              mr: "निव्वळ नफा% = (1100 − 800) ÷ 800 × 100 = 300/8 = 37.5%.",
+              semi: "Profit% = (300 / 800) × 100 = 37.5%.",
+              en: "Net Profit % = (300 / 800) × 100 = 37.5%.",
+            },
+            latex: "\\text{नफा}\\% = \\frac{1100-800}{800}\\times 100 = 37.5\\%",
+          },
+        ],
+        finalAnswer: { mr: "37.5% नफा", semi: "37.5% Profit", en: "37.5% Profit" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/profit-loss/",
+  },
+  {
     chapterId: "time-work",
     bookId: "ankganit",
     chapterNumber: 12,
