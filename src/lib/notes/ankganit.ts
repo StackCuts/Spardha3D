@@ -118,6 +118,219 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/foundation-math/",
   },
   {
+    chapterId: "time-work",
+    bookId: "ankganit",
+    chapterNumber: 12,
+    title: {
+      mr: "काळ, काम, मजूर व नळ-टाकी — सूत्र व ट्रिक्स",
+      semi: "Time, Work, MDH & Pipes — Formula Notes",
+      en: "Time, Work, MDH & Pipes Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी व MPSC Combine मध्ये हमखास गुण देणारे प्रकरण",
+      semi: "Guaranteed weightage in Police Bharti, Talathi TCS & MPSC",
+      en: "Core high-yield arithmetic chapter across Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "१/x अपूर्णांकाऐवजी LCM टोटल वर्क, MDH साखळी सूत्र आणि भरणे (+)/गळती (−) ही तीन हत्यारे आत्मसात केल्यास प्रत्येक गणित १५ सेकंदांत सुटते.",
+      semi: "Replace fractions with LCM Total Work, MDH Chain Rule, and Signed Pipes (+/−) to solve in 15s.",
+      en: "Master LCM Total Work, MDH rule, and signed pipe rates (+/−) to solve every problem fast.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "tw-lcm",
+        title: {
+          mr: "LCM टोटल वर्क व कार्यक्षमता सूत्र",
+          semi: "LCM Total Work & Efficiency Formula",
+          en: "LCM Total Work & Daily Efficiency",
+        },
+        latex: "\\begin{gathered} W = \\text{LCM}(x,y),\\quad E = \\frac{W}{x} + \\frac{W}{y} \\\\ T_{\\text{एकत्र}} = \\frac{W}{E_A + E_B} \\end{gathered}",
+        note: {
+          mr: "जर (A+B) व A दिले असतील तर एकटा B = (A×AB) ÷ (A − AB) तास/दिवस!",
+          semi: "Given (A+B) & A: B alone = (A × T_both) / (A − T_both).",
+          en: "Efficiency is inversely proportional to time taken.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "tw-leave",
+        title: {
+          mr: "सोडून जाणे (आधी vs नंतर) & जोड्यांची (A+B, B+C, C+A) ट्रिक",
+          semi: "Leaving Early vs Before End & Double-Pair Rule",
+          en: "Leaving Mid-Way & Cyclic Pair Efficiency",
+        },
+        latex: "\\begin{gathered} \\text{Before End: } T = \\frac{W + E_{\\text{left}}\\cdot k}{E_A + E_B} \\\\ E_{A+B+C} = \\frac{E_{AB} + E_{BC} + E_{CA}}{2} \\end{gathered}",
+        note: {
+          mr: "काम संपण्याच्या k दिवस आधी सोडल्यास ते k दिवसांचे काम W मध्ये मिळवा; जोड्यांसाठी एकूण क्षमता २ ने भागा.",
+          semi: "Leaving k days before completion → ADD (E_left × k) to W. For pairs, halve combined sum.",
+          en: "Add work of someone leaving k days before end; halve cyclic pair sum for (A+B+C).",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+      {
+        id: "tw-mdh",
+        title: {
+          mr: "MDH साखळी सूत्र व 'पुरुष किंवा स्त्री (OR/AND)'",
+          semi: "MDH Chain Rule & OR-AND Trick",
+          en: "MDH Chain Rule & OR-AND Shortcut",
+        },
+        latex: "\\begin{gathered} \\frac{M_1 D_1 H_1}{W_1} = \\frac{M_2 D_2 H_2}{W_2} \\\\ D_{\\text{OR/AND}} = \\frac{D}{\\frac{M_2}{M_1} + \\frac{W_2}{W_1}} \\end{gathered}",
+        note: {
+          mr: "काम (W), लांबी, वस्तू किंवा मजुरी (₹) नेहमी छेदात ठेवा; OR/AND मध्ये 'पाहिजे ÷ दिलेले' जोडा.",
+          semi: "Always place Work W / Wages in denominator; use Wanted/Given sum for OR-AND.",
+          en: "Keep work done or wages in the denominator.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "tw-pipes",
+        title: {
+          mr: "नळ व पाण्याची टाकी (गळती सूत्र)",
+          semi: "Pipes, Cisterns & Leak Discovery Formula",
+          en: "Pipes & Tank Leak Shortcut",
+        },
+        latex: "\\begin{gathered} E_{\\text{net}} = E_{\\text{in}} - E_{\\text{out}} \\\\ T_{\\text{leak}} = \\frac{A\\times B}{B - A} \\end{gathered}",
+        note: {
+          mr: "एकट्या नळाला A तास व तळाच्या गळतीसह B तास लागल्यास, गळती पूर्ण टाकी AB/(B−A) तासांत रिकामी करते.",
+          semi: "If pipe takes A hrs and with leak takes B hrs, leak empties full tank in AB/(B−A) hrs.",
+          en: "Compute leak emptying time directly using AB/(B−A).",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "tw-m1",
+        wrong: {
+          mr: "A १० दिवसांत व B १५ दिवसांत काम करतो, तर दोघे मिळून (१०+१५)÷२ = १२.५ दिवसांत करतील असे मानणे",
+          semi: "Averaging days (10+15)/2 = 12.5 days for working together",
+          en: "Averaging completion days instead of adding daily rates",
+        },
+        right: {
+          mr: "दोन जण एकत्र काम केल्यास वेळ नेहमी एकट्यापेक्षा कमी लागतो ⇒ (१०×१५)÷२५ = ६ दिवस!",
+          semi: "Combined time is ALWAYS less than the fastest worker ⇒ LCM 30 ÷ (3+2) = 6 days!",
+          en: "Rates add, so combined time is 30 / (3+2) = 6 days.",
+        },
+      },
+      {
+        id: "tw-m2",
+        wrong: {
+          mr: "'संपण्याच्या ३ दिवस आधी सोडला' आणि 'सुरुवातीपासून ३ दिवसांनी सोडला' या दोन्हीत काम वजा करणे",
+          semi: "Subtracting work in both 'after 3 days' and '3 days before end'",
+          en: "Treating 'before completion' the same as 'after starting'",
+        },
+        right: {
+          mr: "सुरुवातीपासून k दिवसांनी सोडल्यास वजा करा; पण संपण्याच्या k दिवस आधी सोडल्यास ते काम W मध्ये मिळवा!",
+          semi: "After k days → subtract done work. Before k days → ADD their k-day work to Total W!",
+          en: "Subtract done work for 'after k days'; add missed work for 'k days before end'.",
+        },
+      },
+      {
+        id: "tw-m3",
+        wrong: {
+          mr: "MDH गणितात काम (W) अंशात (Numerator) गुणणे किंवा अर्ध्या टाकीचा हिशेब विसरणे",
+          semi: "Multiplying Work W in numerator or missing half-tank condition",
+          en: "Placing Work in numerator of MDH or ignoring partial tank prompts",
+        },
+        right: {
+          mr: "M₁, D₁, H₁ अंशात व W₁ (काम/मजुरी) नेहमी छेदात ठेवा; टाकी अर्धी/३-चतुर्थांश असल्यास वेळेला त्या अपूर्णांकाने गुणा.",
+          semi: "Work W always goes in denominator; multiply full tank time by starting fill fraction.",
+          en: "Always keep Work in denominator; scale time by initial fill fraction.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "tw-ex1",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "A+B एक काम १० दिवसांत, B+C १२ दिवसांत व C+A १५ दिवसांत करतात, तर तिघे मिळून ते काम किती दिवसांत करतील?",
+          semi: "A+B finish in 10d, B+C in 12d, C+A in 15d. All three together in?",
+          en: "A+B=10d, B+C=12d, C+A=15d. How many days for A+B+C together?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "LCM(10, 12, 15) = 60 युनिट ⇒ E(A+B)=6, E(B+C)=5, E(C+A)=4.",
+              semi: "LCM = 60 ⇒ pair rates 6, 5, 4 (sum = 15 for 2(A+B+C)).",
+              en: "LCM = 60; pair rates = 6, 5, 4 → 2(A+B+C) = 15/day.",
+            },
+          },
+          {
+            text: {
+              mr: "तिघांची एकत्र क्षमता E(A+B+C) = 15 ÷ 2 = 7.5 युनिट/दिन ⇒ 60 ÷ 7.5 = 8 दिवस.",
+              semi: "Rate(A+B+C) = 15/2 = 7.5 ⇒ Time = 60 / 7.5 = 8 days.",
+              en: "Combined rate = 7.5/day → 60 / 7.5 = 8 days.",
+            },
+            latex: "T = \\frac{60}{15 / 2} = 8\\text{ days}",
+          },
+        ],
+        finalAnswer: { mr: "८ दिवस", semi: "8 Days", en: "8 Days" },
+      },
+      {
+        id: "tw-ex2",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "३ पुरुष किंवा ६ स्त्रिया एक काम १६ दिवसांत करतात, तर ४ पुरुष व ८ स्त्रिया मिळून तेच काम किती दिवसांत पूर्ण करतील?",
+          semi: "3 Men OR 6 Women take 16 days. 4 Men AND 8 Women take?",
+          en: "3 Men or 6 Women finish in 16 days. 4 Men and 8 Women finish in:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पाहिजे ÷ दिलेले बेरीज = 4/3 + 8/6 = 4/3 + 4/3 = 8/3.",
+              semi: "Wanted/Given sum = 4/3 + 8/6 = 8/3.",
+              en: "Wanted/Given ratio sum = 4/3 + 8/6 = 8/3.",
+            },
+          },
+          {
+            text: {
+              mr: "दिवस = 16 ÷ (8/3) = 16 × (3/8) = 6 दिवस.",
+              semi: "Days = 16 / (8/3) = 6 days.",
+              en: "Days = 16 × 3 / 8 = 6 days.",
+            },
+            latex: "D = \\frac{16}{\\frac{4}{3}+\\frac{8}{6}} = 6\\text{ days}",
+          },
+        ],
+        finalAnswer: { mr: "६ दिवस", semi: "6 Days", en: "6 Days" },
+      },
+      {
+        id: "tw-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "नळ A टाकी १२ तासांत व B १५ तासांत भरतो; पण गळती नळ C टाकी २० तासांत रिकामा करतो. तिन्ही एकत्र उघडल्यास टाकी किती तासांत भरेल?",
+          semi: "Pipe A (+12h), B (+15h) fill; Leak C (−20h) drains. Opened together?",
+          en: "Pipe A (+12h) & B (+15h) fill; C (−20h) drains. Time to fill together?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "टाकी क्षमता = LCM(12, 15, 20) = 60 युनिट; ताशी दर: A = +5, B = +4, C = −3.",
+              semi: "Capacity = LCM(12,15,20) = 60; rates: +5, +4, −3.",
+              en: "LCM = 60 units; hourly rates: +5, +4, −3.",
+            },
+          },
+          {
+            text: {
+              mr: "निव्वळ भरणा = 5 + 4 − 3 = +6 युनिट/तास ⇒ वेळ = 60 ÷ 6 = 10 तास.",
+              semi: "Net = +6/hr ⇒ Time = 60 / 6 = 10 hours.",
+              en: "Net rate = +6/hr → 60 / 6 = 10 hours.",
+            },
+            latex: "T = \\frac{60}{5 + 4 - 3} = 10\\text{ hrs}",
+          },
+        ],
+        finalAnswer: { mr: "१० तास", semi: "10 Hours", en: "10 Hours" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/time-work/",
+  },
+  {
     chapterId: "speed-trains",
     bookId: "ankganit",
     chapterNumber: 13,
