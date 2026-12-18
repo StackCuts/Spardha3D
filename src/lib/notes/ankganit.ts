@@ -118,6 +118,206 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/foundation-math/",
   },
   {
+    chapterId: "averages",
+    bookId: "ankganit",
+    chapterNumber: 6,
+    title: {
+      mr: "सरासरी — समान वाटप, बदली गिफ्ट व वेग नोट्स",
+      semi: "Averages — Leveling, Replacement & Speed Notes",
+      en: "Averages, Replacement & Average Speed Notes",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी व MPSC Combine मधील सर्वात सोपा व खात्रीशीर गुण देणारा घटक",
+      semi: "Guaranteed easy-scoring arithmetic topic across all exams",
+      en: "High-frequency scoring chapter across Police Bharti, Talathi & MPSC",
+    },
+    blueprintSummary: {
+      mr: "सरासरी म्हणजे 'समान वाटप'! सलग संख्यात (पहिली+शेवटची)/2, बदलीमध्ये जुने ± (N×Δ), चुकीच्या अंकात (+बरोबर − चुकीचे)/N, क्रिकेटमध्ये Sₙ−(n−1)r आणि वेगात 2xy/(x+y) वापरा.",
+      semi: "Treat average as equal sharing! Use (First+Last)/2, Replacement N×Δ, Misread (Right−Wrong)/N, Cricket Sₙ−(n−1)r, and 2xy/(x+y).",
+      en: "Solve consecutive series, person swaps, misread errors, cricket runs & round-trip speed in seconds.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "av-base",
+        title: {
+          mr: "मूळ सरासरी व समान फरकाच्या सलग संख्या",
+          semi: "Basic Average & Consecutive / Equal-Gap Rule",
+          en: "Basic Average & Arithmetic Progression Rule",
+        },
+        latex: "\\begin{gathered} \\text{सरासरी} = \\frac{\\text{एकूण बेरीज}}{N} \\\\ \\text{समान फरक} \\Rightarrow \\frac{\\text{पहिली} + \\text{शेवटची}}{2} \\end{gathered}",
+        note: {
+          mr: "सलग नैसर्गिक, सम, विषम किंवा पाढ्यातील संख्यांत विषम संख्या असल्यास अगदी मधली संख्या म्हणजे सरासरी!",
+          semi: "For odd count of evenly spaced terms, the exact center number is the average!",
+          en: "For equal intervals, no need to add all numbers — take the midpoint.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "av-rep",
+        title: {
+          mr: "व्यक्ती येणे / बदली — 'प्रत्येकाला समान गिफ्ट' ट्रिक",
+          semi: "Person Replacement & Joining Gift Trick",
+          en: "Replacement & Joining Delta Shortcut",
+        },
+        latex: "\\text{नवीन} = \\text{जुने} \\pm (N \\times \\Delta\\text{सरासरी})",
+        note: {
+          mr: "बदलीत N समान राहते; नवीन माणूस आल्यास एकूण संख्या (N+1) घ्या. सरासरी वाढल्यास '+' व कमी झाल्यास '−'!",
+          semi: "Keep N in swaps; use (N+1) when a new person joins. Add on increase, subtract on decrease!",
+          en: "Multiply total members by the shift in average instead of big total sums.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "av-err",
+        title: {
+          mr: "चुकीचा अंक दुरुस्ती व क्रिकेट फलंदाजी सरासरी",
+          semi: "Misread Number Fix & Cricket Innings Shortcut",
+          en: "Misread Value Fix & Cricket Average",
+        },
+        latex: "\\begin{gathered} \\Delta\\text{Avg} = \\frac{\\text{बरोबर} - \\text{चुकीचे}}{N} \\\\ \\text{New}_{\\text{Bat}} = S_n - (n-1)r \\end{gathered}",
+        note: {
+          mr: "क्रिकेटमध्ये n व्या डावात सरासरी r ने वाढली तर नवीन सरासरी = Sₙ − (n−1)r; जुनी सरासरी विचारल्यास r वजा करा.",
+          semi: "Check carefully if OLD avg (before nth) or NEW avg (after nth) is asked.",
+          en: "Give prior (n−1) innings r runs each; what stays is the new average.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+      {
+        id: "av-spd",
+        title: {
+          mr: "समान अंतर सरासरी वेग व सोम–गुरुवार तापमान गट",
+          semi: "Harmonic Speed 2xy/(x+y) & Day-Overlap Rule",
+          en: "Round-Trip Speed & Overlapping Day Triplets",
+        },
+        latex: "\\begin{gathered} V_{\\text{avg}} = \\frac{2xy}{x+y} \\\\ \\text{Thu} - \\text{Mon} = 3(\\bar{T}_2 - \\bar{T}_1) \\end{gathered}",
+        note: {
+          mr: "जाणे व येणे अंतर समान असल्यास वेग कधीही (x+y)/2 नसतो; नेहमी 2xy/(x+y) वापरा!",
+          semi: "Never take simple average (x+y)/2 when distances are equal!",
+          en: "Equal-distance speed always uses harmonic mean 2xy/(x+y).",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "av-m1",
+        wrong: {
+          mr: "40 km/h ने जाऊन 60 km/h ने परत आल्यास सरासरी वेग (40+60)÷2 = 50 km/h लिहिणे",
+          semi: "Writing (40+60)/2 = 50 km/h for equal round-trip speeds",
+          en: "Taking simple arithmetic mean of two equal-distance speeds",
+        },
+        right: {
+          mr: "अंतर समान असल्याने 2×40×60 ÷ (40+60) = 4800 ÷ 100 = 48 km/h येते!",
+          semi: "Equal distances always require 2xy/(x+y) = 48 km/h!",
+          en: "Use 2xy/(x+y) to get 48 km/h.",
+        },
+      },
+      {
+        id: "av-m2",
+        wrong: {
+          mr: "क्रिकेट उदाहरणात '17 व्या डावानंतरची' विचारल्यावर जुनीच सरासरी उत्तर टिक करणे",
+          semi: "Ticking old average (34) when post-17th new average (37) is asked",
+          en: "Mixing up pre-innings old average and post-innings new average",
+        },
+        right: {
+          mr: "85 − (16 × 3) = 37 ही 17 व्या डावानंतरची नवीन सरासरी असते; जुनी 34 असते.",
+          semi: "85 − 16×3 = 37 is the NEW average after the 17th innings!",
+          en: "S_n − (n−1)r directly yields the NEW average.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "av-ex1",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "8 माणसांचे सरासरी वजन 2 kg ने वाढते, जेव्हा त्यातील 40 kg वजनाच्या माणसाऐवजी एक नवीन माणूस येतो. तर नवीन माणसाचे वजन किती?",
+          semi: "Avg of 8 men rises by 2 kg when a 40 kg man is replaced by a new man. New man's weight?",
+          en: "Replacing a 40 kg man among 8 increases average by 2 kg. New weight?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "नवीन माणसाने गेलेल्या 40 kg ची जागा तर भरलीच, शिवाय सर्व 8 जणांना प्रत्येकी +2 kg दिले.",
+              semi: "Newcomer covers 40 kg PLUS gives +2 kg extra to each of the 8 men.",
+              en: "Covers 40 kg plus 8 × 2 kg extra.",
+            },
+          },
+          {
+            text: {
+              mr: "नवीन वजन = 40 + (8 × 2) = 40 + 16 = 56 kg.",
+              semi: "New weight = 40 + 16 = 56 kg.",
+              en: "40 + 16 = 56 kg.",
+            },
+            latex: "\\text{नवीन वजन} = 40 + (8\\times 2) = 56\\text{ kg}",
+          },
+        ],
+        finalAnswer: { mr: "56 kg", semi: "56 kg", en: "56 kg" },
+      },
+      {
+        id: "av-ex2",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "एका फलंदाजाने 17 व्या डावात 85 धावा काढल्यामुळे त्याची सरासरी 3 ने वाढली, तर 17 व्या डावानंतरची त्याची सरासरी किती?",
+          semi: "Batsman scores 85 in 17th innings, raising average by 3. Average after 17th?",
+          en: "Batsman scores 85 in 17th innings (+3 avg). Average after 17th:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "जुन्या 16 डावांची सरासरी 3 ने वाढवण्यासाठी 16 × 3 = 48 धावा लागल्या.",
+              semi: "Prior 16 innings needed 16 × 3 = 48 runs to raise their average by 3.",
+              en: "16 × 3 = 48 runs went to lift past innings.",
+            },
+          },
+          {
+            text: {
+              mr: "म्हणून नवीन सरासरी = 85 − 48 = 37 धावा.",
+              semi: "Remaining for new average = 85 − 48 = 37 runs.",
+              en: "New average = 85 − 48 = 37.",
+            },
+            latex: "\\text{New}_{\\text{Avg}} = 85 - (16\\times 3) = 37",
+          },
+        ],
+        finalAnswer: { mr: "37 धावा", semi: "37 Runs", en: "37 Runs" },
+      },
+      {
+        id: "av-ex3",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "सोम, मंगळ व बुध यांचे सरासरी तापमान 36°C आणि मंगळ, बुध व गुरु यांचे 38°C आहे. सोमवारचे तापमान 35°C असेल, तर गुरुवारचे तापमान किती?",
+          semi: "Mon-Wed avg is 36°C; Tue-Thu avg is 38°C. If Mon = 35°C, find Thu temp.",
+          en: "Mon-Wed 36°C, Tue-Thu 38°C; Mon = 35°C ⇒ Thu:",
+        },
+        steps: [
+          {
+            text: {
+              mr: "मंगळ व बुध दोन्ही गटांत समान असल्याने (गुरु − सोम) = 3 × (38 − 36) = +6°C.",
+              semi: "Tue & Wed cancel out ⇒ Thu − Mon = 3 × (38 − 36) = +6°C.",
+              en: "Thu − Mon = 3 × 2 = +6°C.",
+            },
+          },
+          {
+            text: {
+              mr: "गुरुवार = सोमवार + 6 = 35 + 6 = 41°C.",
+              semi: "Thu = 35 + 6 = 41°C.",
+              en: "Thu = 41°C.",
+            },
+            latex: "\\text{गुरुवार} = 35 + 3(38-36) = 41^{\\circ}\\text{C}",
+          },
+        ],
+        finalAnswer: { mr: "41°C", semi: "41°C", en: "41°C" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/averages/",
+  },
+  {
     chapterId: "percentage",
     bookId: "ankganit",
     chapterNumber: 7,

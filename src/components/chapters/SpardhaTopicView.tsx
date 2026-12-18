@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
+import { AveragesLab } from "@/components/chapters/AveragesLab";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
@@ -136,6 +137,7 @@ export function SpardhaTopicView({
   const isAnkganit = bookId === "ankganit";
   const isFoundation = chapter.id === "foundation-math";
   const isCubesDice = chapter.id === "cubes-dice";
+  const isAverages = chapter.id === "averages";
   const isClockCalendar = chapter.id === "clock-calendar";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
@@ -150,7 +152,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isClockCalendar && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -181,7 +183,9 @@ export function SpardhaTopicView({
           </p>
         </div>
 
-        {isClockCalendar ? (
+        {isAverages ? (
+          <AveragesLab chapter={chapter} />
+        ) : isClockCalendar ? (
           <ClockCalendarLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />

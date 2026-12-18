@@ -5,6 +5,7 @@
 - Never run `git push` unless explicitly instructed by the user.
 - Work strictly **milestone-by-milestone / paper-by-paper / chapter-by-chapter**:
   - **MANDATORY CROSS-CHECK RULE:** Before building Paper/Chapter `N+1`, ALWAYS audit & cross-check Paper/Chapter `N` against its official PDF & Answer Key first!
+  - **BEGINNER CLARITY RULE (POST-COMPLETION AUDIT):** Keep every explanation simple, step-by-step, and intuitive for rural/beginner students (`शून्य पाया` + concrete everyday examples). After completing all chapters, run a dedicated student-clarity audit across all modules & notes!
 - Never claim the app "works offline" (Spardha3D requires internet).
 
 ## 2. Master Build Sequence (DO NOT FORGET)
@@ -30,8 +31,9 @@
    - **#5 `percentage` (`Percentage3DStage` 3D 10×10 Grid & Successive % Pillars Lab + AB Reverse Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`f6eea11`)**
    - **#6 `profit-loss` (`ProfitLoss3DStage` 3D CP-SP-MRP Towers & False Weight Balance Scale + Golden CP:MRP Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`ef03d74`)**
    - **#7 `interest` (`Interest3DStage` 3D SI vs CI Growth Towers & 2:1/3:3:1 Pascal Tree Lab + Difference/Doubling Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`80faf57`)**
-   - **#8 `ratio-partnership` (`RatioMixture3DStage` 3D Milk-Water Mixture Beakers & Partnership Capital×Time Pillars + A:B:C & Coin Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
-   - Next Phase B chapters: `averages`, `ages`, `counting-mirror`, `venn-syllogism`.
+   - **#8 `ratio-partnership` (`RatioMixture3DStage` 3D Milk-Water Mixture Beakers & Partnership Capital×Time Pillars + A:B:C & Coin Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`86be338`)**
+   - **#9 `averages` (`Average3DStage` 3D Equal Leveling Towers & Replacement Gift Lab + Speed 2xy/(x+y) Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - Next Phase B chapters: `ages`, `counting-mirror`, `venn-syllogism`.
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
