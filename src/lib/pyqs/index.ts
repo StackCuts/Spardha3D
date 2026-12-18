@@ -1,0 +1,20 @@
+import type { PyqPaper } from "@/lib/pyqs/types";
+import { MPSC_2024_SAMPLE } from "@/lib/pyqs/papers/mpsc-2024-sample";
+import { POLICE_2024_SAMPLE } from "@/lib/pyqs/papers/police-2024-sample";
+
+export const LIVE_PYQ_PAPERS: PyqPaper[] = [
+  POLICE_2024_SAMPLE,
+  MPSC_2024_SAMPLE,
+];
+
+export function getPyqPaperById(id: string): PyqPaper | undefined {
+  return LIVE_PYQ_PAPERS.find((p) => p.id === id);
+}
+
+export {
+  LIVE_PYQ_PAPER_IDS,
+  PYQ_SCORE_META,
+  SPARDHA_PYQ_VAULT,
+  SSC_PYQ_VAULT,
+} from "@/lib/pyqs/vault";
+export type { PyqPaperScoreMeta, PyqSectionScoreMeta } from "@/lib/pyqs/vault";
