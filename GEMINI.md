@@ -28,8 +28,9 @@
    - **#3 `direction-sense` (`Direction3DStage` 3D Compass Route & Sun/Shadow Lab + N-S/E-W Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`c90b21d`)**
    - **#4 `time-work` (`TankWork3DStage` 3D Water Tank & LCM Work Blocks Lab + MDH Chain Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`201658b`)**
    - **#5 `percentage` (`Percentage3DStage` 3D 10×10 Grid & Successive % Pillars Lab + AB Reverse Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`f6eea11`)**
-   - **#6 `profit-loss` (`ProfitLoss3DStage` 3D CP-SP-MRP Towers & False Weight Balance Scale + Golden CP:MRP Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
-   - Next Phase B chapters: `interest`, `counting-mirror`, `venn-syllogism`.
+   - **#6 `profit-loss` (`ProfitLoss3DStage` 3D CP-SP-MRP Towers & False Weight Balance Scale + Golden CP:MRP Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`ef03d74`)**
+   - **#7 `interest` (`Interest3DStage` 3D SI vs CI Growth Towers & 2:1/3:3:1 Pascal Tree Lab + Difference/Doubling Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - Next Phase B chapters: `ratio-partnership`, `averages`, `counting-mirror`, `venn-syllogism`.
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).

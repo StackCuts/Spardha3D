@@ -544,6 +544,219 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/profit-loss/",
   },
   {
+    chapterId: "interest",
+    bookId: "ankganit",
+    chapterNumber: 11,
+    title: {
+      mr: "सरळव्याज व चक्रवाढ व्याज — पास्कल ट्री व फरक नोट्स",
+      semi: "Simple & Compound Interest — Formula & Tree Notes",
+      en: "Simple & Compound Interest Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मधील हमखास मार्क देणारा घटक",
+      semi: "High-scoring core chapter across Police Bharti, Talathi & MPSC",
+      en: "Frequently tested topic across all Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "SI मध्ये फक्त मुद्दलावर व्याज (R×T = 100(n−1)), तर CI मध्ये २:१ व ३:३:१ पास्कल ट्री आणि P(R/100)² फरक सूत्र वापरल्यास कोणतेही गणित १५ सेकंदांत सुटते.",
+      semi: "Master R×T = 100(n−1) for SI, 2:1 / 3:3:1 Pascal Tree for CI, and P(R/100)² for CI−SI difference.",
+      en: "Solve SI, CI, differences, and half-yearly compounding fast without heavy powers.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "in-si",
+        title: {
+          mr: "सरळव्याज (SI) व दामदुप्पट / तिप्पट सूत्र",
+          semi: "Simple Interest & n-Times Doubling Rule",
+          en: "SI Formula & Doubling Shortcut",
+        },
+        latex: "\\begin{gathered} \\text{SI} = \\frac{P\\cdot R\\cdot T}{100} \\\\ R\\cdot T = 100(n - 1) \\end{gathered}",
+        note: {
+          mr: "५ वर्षांत दुप्पट ⇒ ४ पट होण्यास [(4−1)÷(2−1)] × 5 = 15 वर्षे! दिवस ÷ 365, महिने ÷ 12 घ्या.",
+          semi: "SI times ratio: T₂ = [(n₂−1)/(n₁−1)] × T₁. Divide days by 365 or months by 12.",
+          en: "Scale time linearly on (n−1) in SI doubling questions.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "in-ci-tree",
+        title: {
+          mr: "चक्रवाढ व्याज (CI): २:१ / ३:३:१ ट्री व घात नियम",
+          semi: "CI Pascal Tree (2:1, 3:3:1) & CI Power Rule",
+          en: "CI Pascal Tree & Exponential Doubling",
+        },
+        latex: "\\begin{gathered} \\text{CI}_{2} = 2a + b,\\quad \\text{CI}_{3} = 3a + 3b + c \\\\ 2^k\\text{ पट} \\Rightarrow k\\cdot T\\text{ वर्षे} \\end{gathered}",
+        note: {
+          mr: "येथे a = P×R%, b = a×R%, c = b×R%. CI मध्ये 4 वर्षांत दुप्पट ⇒ 8 (2³) पट होण्यास 4 × 3 = 12 वर्षे!",
+          semi: "Here a = P×R%, b = a×R%, c = b×R%. In CI doubling, multiply base years by exponent k!",
+          en: "Compute a, b, c recursively by R% and multiply by 2:1 or 3:3:1.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "in-diff",
+        title: {
+          mr: "२ व ३ वर्षांच्या CI व SI मधील फरक",
+          semi: "2-Yr & 3-Yr CI − SI Difference Formulas",
+          en: "CI − SI Difference Shortcuts",
+        },
+        latex: "\\begin{gathered} D_2 = P\\left(\\frac{R}{100}\\right)^2 \\\\ D_3 = D_2\\cdot\\frac{300+R}{100} \\end{gathered}",
+        note: {
+          mr: "१०% ने २ वर्षे फरक ₹50 ⇒ 50 = P/100 ⇒ मुद्दल P = ₹5,000! (१ वर्षाचा वार्षिक फरक = ₹0).",
+          semi: "D₃ / D₂ = (300+R)/100. For 1 yr annual compounding, CI − SI = 0!",
+          en: "Directly invert P(R/100)² to recover Principal from difference.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "in-half",
+        title: {
+          mr: "सहामाही (Half-Yearly) व तिमाही आकारणी",
+          semi: "Half-Yearly & Quarterly Rate Scaling",
+          en: "Half-Yearly & Quarterly Compounding",
+        },
+        latex: "\\text{सहामाही: } \\frac{R}{2},\\; 2T \\quad|\\quad \\text{तिमाही: } \\frac{R}{4},\\; 4T",
+        note: {
+          mr: "२०% दराने १ वर्षाचे सहामाही = १०% दराने २ टप्पे = २१% चक्रवाढ व्याज!",
+          semi: "20% p.a. half-yearly for 1 yr becomes 10% for 2 cycles = 21% net interest.",
+          en: "Adjust rate down and cycles up before applying Pascal Tree or ratio ladder.",
+        },
+        tag: "Shortcut",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "in-m1",
+        wrong: {
+          mr: "'सरळव्याजाने 5 वर्षांत दुप्पट, तर 4 पट होण्यास 10 वर्षे' असे मानणे",
+          semi: "Saying 5 yrs to double in SI means 4x takes 10 yrs",
+          en: "Applying exponential doubling to Simple Interest instead of (n−1)",
+        },
+        right: {
+          mr: "SI मध्ये व्याज फक्त मुद्दलावर लागते: दुप्पट (+100%) = 5 वर्षे, तर 4 पट (+300%) = 5 × 3 = 15 वर्षे!",
+          semi: "In SI: +100% takes 5 yrs, so +300% (4 times) takes 5 × 3 = 15 yrs! (12 yrs only for CI).",
+          en: "SI scales linearly on (n−1), so 4x takes (3/1)×5 = 15 years.",
+        },
+      },
+      {
+        id: "in-m2",
+        wrong: {
+          mr: "२ वर्षांचे चक्रवाढ व्याज SI च्या दुप्पट अधिक ० समजून सरळ 2×SI मानणे",
+          semi: "Ignoring interest-on-interest 'b' in year 2 (treating CI = SI)",
+          en: "Forgetting the extra b = P(R/100)² term in year 2 of CI",
+        },
+        right: {
+          mr: "पहिल्या वर्षानंतर व्याजावरही R% व्याज लागते (2a + b); म्हणून 10% ने 2 वर्षांत 20% नाही तर 21% CI मिळते!",
+          semi: "Year 2 earns R% on Year-1 interest (+b), making 10% over 2 yrs = 21% (not 20%)!",
+          en: "Year-2 interest compounds on Year-1 interest, giving 21% at 10% rate.",
+        },
+      },
+      {
+        id: "in-m3",
+        wrong: {
+          mr: "सहामाही व्याजात दर R/2 करून मुदत T तशीच ठेवणे",
+          semi: "Halving rate R/2 in half-yearly compounding but forgetting to double T to 2T",
+          en: "Forgetting to double compounding periods T in half-yearly problems",
+        },
+        right: {
+          mr: "दर निम्मा (R/2) करताच टप्पे दुप्पट (2T) करा — उदा. १ वर्षात २ सहामाही टप्पे असतात.",
+          semi: "Half rate (R/2) MUST pair with double periods (2T), e.g., 1 year = 2 half-years.",
+          en: "Always pair R/2 with 2T and R/4 with 4T.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "in-ex1",
+        marksLabel: { mr: "पोलीस भरती टाइप", semi: "Police Bharti Type", en: "Police Bharti Type" },
+        question: {
+          mr: "एक रक्कम सरळव्याजाने ५ वर्षांत दुप्पट होते, तर त्याच दराने ती ४ पट होण्यास किती वर्षे लागतील?",
+          semi: "At Simple Interest, a sum doubles in 5 years. Years to become 4 times?",
+          en: "A sum doubles at SI in 5 years. How many years to become 4 times?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "SI नियम: मुद्दल + व्याज 2 पट ⇒ व्याज = 1 पट ला 5 वर्षे.",
+              semi: "SI rule: Doubling adds 1× principal as interest in 5 years.",
+              en: "Doubling earns 1P interest in 5 yrs; 4× earns 3P interest.",
+            },
+          },
+          {
+            text: {
+              mr: "T₂ = [(4 − 1) ÷ (2 − 1)] × 5 = 3 × 5 = 15 वर्षे.",
+              semi: "T₂ = (3 / 1) × 5 = 15 years.",
+              en: "T₂ = (4−1)/(2−1) × 5 = 15 years.",
+            },
+            latex: "T_2 = \\frac{4-1}{2-1}\\times 5 = 15\\text{ yrs}",
+          },
+        ],
+        finalAnswer: { mr: "१५ वर्षे", semi: "15 Years", en: "15 Years" },
+      },
+      {
+        id: "in-ex2",
+        marksLabel: { mr: "तलाठी TCS टाइप", semi: "Talathi TCS Type", en: "Talathi TCS Type" },
+        question: {
+          mr: "₹10,000 वर द.सा.द.शे. १०% दराने ३ वर्षांचे चक्रवाढ व्याज व सरळव्याज यांतील फरक काढा.",
+          semi: "Find 3-year CI − SI difference on ₹10,000 at 10% p.a.",
+          en: "Find the 3-year CI − SI difference on ₹10,000 at 10% p.a.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पास्कल ३:३:१ ट्री: a = 10,000×10% = 1,000; b = 1,000×10% = 100; c = 100×10% = 10.",
+              semi: "Tree 3:3:1 → a = 1,000, b = 100, c = 10.",
+              en: "3:3:1 values: a = 1000, b = 100, c = 10.",
+            },
+          },
+          {
+            text: {
+              mr: "फरक (CI − SI) = 3b + c = 3(100) + 10 = ₹310!",
+              semi: "CI − SI = 3b + c = 300 + 10 = ₹310!",
+              en: "CI − SI = 3b + c = 3(100) + 10 = ₹310!",
+            },
+            latex: "\\text{फरक} = 3(100) + 10 = ₹310",
+          },
+        ],
+        finalAnswer: { mr: "₹३१०", semi: "₹310", en: "₹310" },
+      },
+      {
+        id: "in-ex3",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "कोणत्या मुद्दलाचे १०% दराने २ वर्षांच्या चक्रवाढ व सरळव्याजातील फरक ₹५० येईल?",
+          semi: "Find Principal if 2-year CI − SI difference at 10% p.a. is ₹50.",
+          en: "What Principal yields a 2-year CI − SI difference of ₹50 at 10% p.a.?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "२ वर्षांचे फरक सूत्र: D₂ = P × (R/100)² ⇒ 50 = P × (10/100)².",
+              semi: "Use 2-yr difference formula: 50 = P × (10/100)².",
+              en: "Apply D₂ = P(R/100)²: 50 = P(10/100)².",
+            },
+          },
+          {
+            text: {
+              mr: "50 = P × (1/100) ⇒ P = 50 × 100 = ₹5,000.",
+              semi: "P = 50 × 100 = ₹5,000.",
+              en: "P = 50 × 100 = ₹5,000.",
+            },
+            latex: "P = 50\\times\\left(\\frac{100}{10}\\right)^2 = ₹5{,}000",
+          },
+        ],
+        finalAnswer: { mr: "₹५,०००", semi: "₹5,000", en: "₹5,000" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/interest/",
+  },
+  {
     chapterId: "time-work",
     bookId: "ankganit",
     chapterNumber: 12,
