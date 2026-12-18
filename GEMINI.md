@@ -1,21 +1,31 @@
-# Spardha3D PWA — Project Architecture & Agent Workflow
+# Spardha3D PWA — Project Architecture, Roadmap & Agent Workflow
 
 ## 1. Core Project & Communication Rules
 - Respond concisely in **Hindi** with clickable forward-slash `file:///` links.
 - Never run `git push` unless explicitly instructed by the user.
-- Work strictly **milestone-by-milestone / chapter-by-chapter** and verify math/answers carefully before claiming completion.
+- Work strictly **milestone-by-milestone / paper-by-paper / chapter-by-chapter**:
+  - **MANDATORY CROSS-CHECK RULE:** Before building Paper/Chapter `N+1`, ALWAYS audit & cross-check Paper/Chapter `N` against its official PDF & Answer Key first!
 - Never claim the app "works offline" (Spardha3D requires internet).
 
-## 2. Product Positioning & Curriculum
-- **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
-- **Subjects (24 Topics Total):**
-  - **Part I — अंकगणित (`ankganit`, 14 Chapters):** `foundation-math` (Free Demo) through `mensuration-area`.
-  - **Part II — बुद्धिमत्ता चाचणी (`buddhimatta`, 10 Chapters):** `series` through `puzzles` (`cubes-dice` 3D Lab Free Demo).
-  - **Exam-Wise PYQ Vault (`/books/pyqs`):** Police Bharti, Talathi/TCS, MPSC Combine with Method 1 (Zero Base) + Method 2 (15s Shortcut).
-  - **Shortcut Formula & Trick Notes (`/books/notes`):** 1-page revision cheat sheets and common traps.
-- **Pricing (`src/lib/site-config.ts`):** `₹799` regular → `₹299` Launch Offer (365-day All-Exam Pass), `₹50` coupon discount (`₹249`, default code `SPARDHA50`), `₹50` manual ambassador commission.
+## 2. Master Build Sequence (DO NOT FORGET)
+1. **Phase A — Official PYQ Papers First (1-by-1 with Answer-Key Verification):**
+   - **Police Bharti PDFs (`reference_pdfs/police/`):**
+     - #1 Pune City (`22 Mar 2026`, Set B, Q.26–Q.75) — **LIVE & VERIFIED (`d87fc0c`)**
+     - #2 Akola (`2024–25`, Set C, Q.1–Q.50, Revised Final Key) — **LIVE & VERIFIED**
+     - #3 Navi Mumbai (`2024–25`) — Next (after Akola cross-check)
+     - #4 Thane (`2024–25`) — Pending
+     - #5 Amravati Rural (`2024–25`) — Pending
+   - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS) & MPSC Combine (Group B & C Prelims).
+2. **Phase B — Interactive Chapters & 3D/Visual Labs (AFTER Papers):**
+   - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
+   - Already Live Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).
+   - High-priority interactive chapters to build next in Phase B: `clock-calendar`, `speed-trains`, `time-work`, `percentage`, `profit-loss`, `interest`, `direction-sense`, `counting-mirror`, `venn-syllogism`.
 
-## 3. Auth, Firebase & Razorpay Isolation
+## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
+- **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
+- **Pricing:** `₹799` regular → `₹299` Launch Offer (365-day All-Exam Pass), `₹50` coupon discount (`₹249`, default code `SPARDHA50`), `₹50` manual ambassador commission.
+
+## 4. Auth, Firebase & Razorpay Isolation
 - Completely isolated from `c:\PWA` (`Abhyas3D`).
 - Requires dedicated `NEXT_PUBLIC_FIREBASE_*`, `FIREBASE_SERVICE_ACCOUNT_JSON`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET` in `.env.local` / Vercel for Spardha3D's own Firebase + Razorpay webhook.
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).

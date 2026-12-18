@@ -22,6 +22,14 @@ const PUNE_2026_BUDDHIMATTA_IDS = Array.from(
   { length: 25 },
   (_, i) => `pune26-q${51 + i}`,
 );
+const AKOLA_2026_ANKGANIT_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `akola26-q${1 + i}`,
+);
+const AKOLA_2026_BUDDHIMATTA_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `akola26-q${26 + i}`,
+);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -40,6 +48,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "अधिकृत पुणे शहर पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • संच B उत्तरतालिकेसह १००% पडताळणी",
       semi: "All 50 Arithmetic & Reasoning Qs from Pune City Paper • 100% Set B Verified",
       en: "Full 50 Qs (25 Maths + 25 Reasoning) with Dual Basic + Shortcut Solutions",
+    },
+    isLive: true,
+  },
+  {
+    id: "police-2026-akola",
+    year: 2026,
+    subject: "police",
+    session: {
+      mr: "अकोला पोलीस भरती २०२४–२५ (संच C)",
+      semi: "Akola Police Bharti 2024–25 (Set C)",
+      en: "Akola Police Bharti 2024–25 (Set C)",
+    },
+    paperCode: "Official Q.1–Q.50 • 50 Marks (Revised Key + Dual Trick)",
+    maxMarks: 50,
+    durationMinutes: 45,
+    highlights: {
+      mr: "अधिकृत अकोला पोलीस पेपरमधील सर्व ५० अंकगणित + बुद्धिमत्ता प्रश्न • सुधारित संच C उत्तरतालिकेसह १००% पडताळणी",
+      semi: "All 50 Arithmetic & Reasoning Qs from Akola Police • 100% Set C Revised Key Verified",
+      en: "Full 50 Qs (Q.1–Q.50) verified against Akola Revised Answer Key with Dual Solutions",
     },
     isLive: true,
   },
@@ -129,6 +156,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 25,
         attemptRule: "25/25",
         questionIds: PUNE_2026_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "police-2026-akola": {
+    id: "police-2026-akola",
+    maxMarks: 50,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: AKOLA_2026_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: AKOLA_2026_BUDDHIMATTA_IDS,
       },
     ],
   },
