@@ -13,8 +13,8 @@
      - #1 Pune City (`22 Mar 2026`, Set B, Q.26–Q.75) — **LIVE & VERIFIED (`d87fc0c`)**
      - #2 Akola (`2024–25`, Set C, Q.1–Q.50, Revised Final Key) — **LIVE & VERIFIED (`b55aaea`)**
      - #3 Amravati Rural (`15 Mar 2026`, Set A, Q.26–Q.50 & Q.76–Q.100) — **LIVE & VERIFIED (`1a053d7`)**
-     - #4 Thane (`29 Mar 2026`, Set D, 40 Qs available — Page 9/Q.77–Q.88 omitted in scan) — **LIVE & VERIFIED**
-     - #5 Navi Mumbai (`2024–25`) — Pending (downloaded `navimumbai-2026-anskey.pdf` is Driver 16/04/2026 vs Constable `navimumbai-2026-paper.pdf`; verify/solve Constable Qs or replace key PDF)
+     - #4 Thane (`29 Mar 2026`, Set D, 40 Qs available — Page 9/Q.77–Q.88 omitted in scan) — **LIVE & VERIFIED (`8a06436`)**
+     - #5 Navi Mumbai (`2026`, Constable PDF, Q.1–Q.25 & Q.77–Q.100, 49 Qs + 7 SVGs) — **LIVE & VERIFIED**
    - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS) & MPSC Combine (Group B & C Prelims).
 2. **Phase B — Interactive Chapters & 3D/Visual Labs (AFTER Papers):**
    - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).

@@ -636,6 +636,276 @@ export function PyqDiagram({ id }: { id: PyqDiagramId }) {
     );
   }
 
+  if (id === "navi-2026-q4-circles") {
+    const circles = [
+      { top: "D", bl: "A", br: "F", isQ: false },
+      { top: "G", bl: "D", br: "I", isQ: false },
+      { top: "?", bl: "H", br: "A", isQ: true },
+    ];
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 330 110" className="h-28 w-[330px] max-w-full" role="img" aria-label="Three circles with 3 sectors each">
+          {circles.map((c, idx) => {
+            const cx = 55 + idx * 110;
+            const cy = 55;
+            const r = 42;
+            const dx = Math.round(r * Math.cos(Math.PI / 6));
+            const dy = Math.round(r * Math.sin(Math.PI / 6));
+            return (
+              <g key={idx}>
+                <circle cx={cx} cy={cy} r={r} fill={c.isQ ? "#fffbeb" : "#ffffff"} stroke="#0f172a" strokeWidth="2" />
+                <line x1={cx} y1={cy} x2={cx - dx} y2={cy - dy} stroke="#0f172a" strokeWidth="1.8" />
+                <line x1={cx} y1={cy} x2={cx + dx} y2={cy - dy} stroke="#0f172a" strokeWidth="1.8" />
+                <line x1={cx} y1={cy} x2={cx} y2={cy + r} stroke="#0f172a" strokeWidth="1.8" />
+                <text x={cx} y={cy - 18} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="800" fill={c.isQ ? "#b45309" : "#0f172a"}>
+                  {c.top}
+                </text>
+                <text x={cx - 17} y={cy + 14} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="700" fill="#0f172a">
+                  {c.bl}
+                </text>
+                <text x={cx + 17} y={cy + 14} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="700" fill="#0f172a">
+                  {c.br}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q8-boxes") {
+    const boxes = [
+      { tl: "8", tr: "7", bl: "6", br: "11", center: "2", isQ: false },
+      { tl: "3", tr: "2", bl: "4", br: "7", center: "6", isQ: false },
+      { tl: "8", tr: "1", bl: "9", br: "5", center: "?", isQ: true },
+    ];
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 360 110" className="h-28 w-[360px] max-w-full" role="img" aria-label="Three number boxes with corner values">
+          {boxes.map((b, idx) => {
+            const x = 32 + idx * 118;
+            const y = 26;
+            const w = 64;
+            const h = 48;
+            return (
+              <g key={idx}>
+                <rect x={x} y={y} width={w} height={h} fill={b.isQ ? "#fffbeb" : "#ffffff"} stroke="#0f172a" strokeWidth="2" />
+                <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" fill={b.isQ ? "#b45309" : "#0f172a"}>
+                  {b.center}
+                </text>
+                <text x={x - 10} y={y - 8} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{b.tl}</text>
+                <text x={x + w + 10} y={y - 8} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{b.tr}</text>
+                <text x={x - 10} y={y + h + 10} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{b.bl}</text>
+                <text x={x + w + 12} y={y + h + 10} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#0f172a">{b.br}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q11-venn") {
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 360 150" className="h-36 w-[360px] max-w-full" role="img" aria-label="Venn diagram options A, B, C, D">
+          <g>
+            <text x="12" y="22" fontSize="13" fontWeight="800" fill="#0f172a">A</text>
+            <circle cx="62" cy="40" r="24" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="62" cy="40" r="10" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="106" cy="40" r="10" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          </g>
+          <g>
+            <text x="195" y="22" fontSize="13" fontWeight="800" fill="#0f172a">B</text>
+            <circle cx="258" cy="40" r="24" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="247" cy="40" r="8" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="269" cy="40" r="8" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          </g>
+          <g>
+            <text x="12" y="96" fontSize="13" fontWeight="800" fill="#0f172a">C</text>
+            <circle cx="68" cy="114" r="24" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="61" cy="114" r="9" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="75" cy="114" r="9" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          </g>
+          <g>
+            <text x="195" y="96" fontSize="13" fontWeight="800" fill="#0f172a">D</text>
+            <circle cx="238" cy="114" r="18" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="264" cy="114" r="18" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="290" cy="114" r="18" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q12-dice") {
+    const dice = [
+      { top: "2", left: "3", right: "4" },
+      { top: "1", left: "3", right: "2" },
+      { top: "6", left: "2", right: "4" },
+    ];
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 330 112" className="h-28 w-[330px] max-w-full" role="img" aria-label="Three positions of a dice">
+          {dice.map((d, idx) => {
+            const ox = 55 + idx * 110;
+            const oy = 56;
+            const topPts = `${ox},${oy - 36} ${ox + 34},${oy - 18} ${ox},${oy} ${ox - 34},${oy - 18}`;
+            const leftPts = `${ox - 34},${oy - 18} ${ox},${oy} ${ox},${oy + 36} ${ox - 34},${oy + 18}`;
+            const rightPts = `${ox},${oy} ${ox + 34},${oy - 18} ${ox + 34},${oy + 18} ${ox},${oy + 36}`;
+            return (
+              <g key={idx}>
+                <polygon points={topPts} fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+                <polygon points={leftPts} fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+                <polygon points={rightPts} fill="#f1f5f9" stroke="#0f172a" strokeWidth="1.8" />
+                <text x={ox} y={oy - 17} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="800" fill="#0f172a">{d.top}</text>
+                <text x={ox - 17} y={oy + 9} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="800" fill="#0f172a">{d.left}</text>
+                <text x={ox + 17} y={oy + 9} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="800" fill="#0f172a">{d.right}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q13-grid") {
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 120 120" className="h-28 w-28" role="img" aria-label="3 by 3 square grid">
+          {[0, 1, 2, 3].map((i) => (
+            <g key={i}>
+              <line x1={12} y1={12 + i * 32} x2={108} y2={12 + i * 32} stroke="#0f172a" strokeWidth="2" />
+              <line x1={12 + i * 32} y1={12} x2={12 + i * 32} y2={108} stroke="#0f172a" strokeWidth="2" />
+            </g>
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q22-arrows") {
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 360 112" className="h-28 w-[360px] max-w-full" role="img" aria-label="Four arrow pinwheel figures">
+          {[1, 2, 3, 4].map((num, idx) => {
+            const x = 10 + idx * 85;
+            const cx = x + 42.5;
+            const cy = 62;
+            return (
+              <g key={num}>
+                <text x={cx} y={14} textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f172a">{num}</text>
+                <rect x={x} y={22} width="85" height="80" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+                {num === 1 && (
+                  <g stroke="#0f172a" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1={cx} y1={cy + 24} x2={cx} y2={cy - 26} />
+                    <polyline points={`${cx - 5},${cy - 19} ${cx},${cy - 27} ${cx + 5},${cy - 19}`} />
+                    <line x1={cx} y1={cy + 24} x2={cx - 18} y2={cy + 24} />
+                    <polyline points={`${cx - 22},${cy - 16} ${cx - 22},${cy} ${cx + 22},${cy} ${cx + 22},${cy + 16}`} />
+                  </g>
+                )}
+                {num === 2 && (
+                  <g stroke="#0f172a" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1={cx - 22} y1={cy} x2={cx + 26} y2={cy} />
+                    <polyline points={`${cx + 19},${cy - 5} ${cx + 27},${cy} ${cx + 19},${cy + 5}`} />
+                    <line x1={cx - 22} y1={cy} x2={cx - 22} y2={cy - 18} />
+                    <polyline points={`${cx + 18},${cy - 22} ${cx},${cy - 22} ${cx},${cy + 22} ${cx - 18},${cy + 22}`} />
+                  </g>
+                )}
+                {num === 3 && (
+                  <g stroke="#0f172a" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1={cx} y1={cy - 24} x2={cx} y2={cy + 26} />
+                    <polyline points={`${cx - 5},${cy + 19} ${cx},${cy + 27} ${cx + 5},${cy + 19}`} />
+                    <line x1={cx} y1={cy - 24} x2={cx - 18} y2={cy - 24} />
+                    <polyline points={`${cx - 22},${cy + 16} ${cx - 22},${cy} ${cx + 22},${cy} ${cx + 22},${cy - 16}`} />
+                  </g>
+                )}
+                {num === 4 && (
+                  <g stroke="#0f172a" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1={cx + 22} y1={cy} x2={cx - 26} y2={cy} />
+                    <polyline points={`${cx - 19},${cy - 5} ${cx - 27},${cy} ${cx - 19},${cy + 5}`} />
+                    <line x1={cx + 22} y1={cy} x2={cx + 22} y2={cy + 18} />
+                    <polyline points={`${cx + 18},${cy - 22} ${cx},${cy - 22} ${cx},${cy + 22} ${cx - 18},${cy + 22}`} />
+                  </g>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
+  if (id === "navi-2026-q23-mirror") {
+    const opts = [
+      {
+        label: "A",
+        glyphs: [
+          { ch: "S", sx: -1, sy: 1 },
+          { ch: "U", sx: 1, sy: -1 },
+          { ch: "N", sx: 1, sy: 1 },
+        ],
+      },
+      {
+        label: "B",
+        glyphs: [
+          { ch: "S", sx: 1, sy: 1 },
+          { ch: "U", sx: 1, sy: -1 },
+          { ch: "N", sx: -1, sy: 1 },
+        ],
+      },
+      {
+        label: "C",
+        glyphs: [
+          { ch: "N", sx: -1, sy: 1 },
+          { ch: "U", sx: 1, sy: 1 },
+          { ch: "S", sx: -1, sy: 1 },
+        ],
+      },
+      {
+        label: "D",
+        glyphs: [
+          { ch: "S", sx: -1, sy: 1 },
+          { ch: "U", sx: 1, sy: -1 },
+          { ch: "N", sx: -1, sy: 1 },
+        ],
+      },
+    ];
+    return (
+      <div className="my-2 inline-block max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white p-2.5 shadow-2xs">
+        <svg viewBox="0 0 360 148" className="h-36 w-[360px] max-w-full" role="img" aria-label="Mirror image of SUN with options A, B, C, D">
+          <rect x="112" y="8" width="96" height="36" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+          <text x="160" y="27" textAnchor="middle" dominantBaseline="central" fontSize="22" fontWeight="800" letterSpacing="4" fill="#0f172a">SUN</text>
+          <line x1="222" y1="4" x2="222" y2="48" stroke="#64748b" strokeWidth="2" strokeDasharray="4 3" />
+          {opts.map((opt, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = 16 + col * 176;
+            const y = 60 + row * 44;
+            return (
+              <g key={opt.label}>
+                <text x={x} y={y + 18} dominantBaseline="central" fontSize="14" fontWeight="800" fill="#0f172a">{opt.label}</text>
+                <rect x={x + 24} y={y} width="96" height="34" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+                {opt.glyphs.map((g, gi) => {
+                  const gx = x + 46 + gi * 26;
+                  const gy = y + 17;
+                  return (
+                    <g key={gi} transform={`translate(${gx}, ${gy}) scale(${g.sx}, ${g.sy})`}>
+                      <text x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="21" fontWeight="800" fill="#0f172a">
+                        {g.ch}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div className="my-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-500">
       Visual Reference ({id})

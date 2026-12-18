@@ -44,6 +44,14 @@ const THANE_2026_ANKGANIT_IDS = [
 const THANE_2026_BUDDHIMATTA_IDS = [
   8, 9, 10, 11, 12, 13, 14, 15, 16, 49, 53, 58, 63, 64, 68, 89, 94, 98,
 ].map((n) => `thane26-q${n}`);
+const NAVI_2026_ANKGANIT_IDS = Array.from(
+  { length: 24 },
+  (_, i) => `navi26-q${77 + i}`,
+);
+const NAVI_2026_BUDDHIMATTA_IDS = Array.from(
+  { length: 25 },
+  (_, i) => `navi26-q${1 + i}`,
+);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -119,6 +127,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "ठाणे आयुक्तालय पेपरमधील सर्व ४० उपलब्ध अंकगणित + बुद्धिमत्ता प्रश्न • संच D उत्तरतालिकेसह पडताळणी",
       semi: "All 40 available Maths & Reasoning Qs from Thane City • Set D Verified",
       en: "40 Verified Maths & Reasoning Qs (Q.5 Bonus included; Page 9 omitted in source PDF)",
+    },
+    isLive: true,
+  },
+  {
+    id: "police-2026-navimumbai",
+    year: 2026,
+    subject: "police",
+    session: {
+      mr: "नवी मुंबई पोलीस भरती (२०२६ • संच)",
+      semi: "Navi Mumbai Police Bharti (2026)",
+      en: "Navi Mumbai Police Bharti (2026)",
+    },
+    paperCode: "Official Paper • 49 Qs (49 Marks • Dual Trick)",
+    maxMarks: 49,
+    durationMinutes: 49,
+    highlights: {
+      mr: "नवी मुंबई पेपरमधील सर्व ४९ अंकगणित + बुद्धिमत्ता प्रश्न • ७ SVG आकृत्या व बेसिक-ट्रिक सोल्यूशन्ससह",
+      semi: "All 49 Maths & Reasoning Qs from Navi Mumbai 2026 • 7 SVGs Verified",
+      en: "49 Mathematically Verified Maths & Reasoning Qs with 7 custom SVGs",
     },
     isLive: true,
   },
@@ -262,6 +289,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 18,
         attemptRule: "18/18",
         questionIds: THANE_2026_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "police-2026-navimumbai": {
+    id: "police-2026-navimumbai",
+    maxMarks: 49,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 24,
+        attemptRule: "24/24",
+        questionIds: NAVI_2026_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 25,
+        attemptRule: "25/25",
+        questionIds: NAVI_2026_BUDDHIMATTA_IDS,
       },
     ],
   },
