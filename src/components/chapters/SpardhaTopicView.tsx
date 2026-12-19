@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  Calculator,
   CheckCircle2,
   FileCheck2,
   Sparkles,
@@ -20,6 +19,7 @@ import { CodingDecodingLab } from "@/components/chapters/CodingDecodingLab";
 import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
 import { CubesDiceLab } from "@/components/chapters/CubesDiceLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
+import { FoundationMathLab } from "@/components/chapters/FoundationMathLab";
 import { FractionsDecimalsLab } from "@/components/chapters/FractionsDecimalsLab";
 import { IndicesSurdsLab } from "@/components/chapters/IndicesSurdsLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
@@ -36,106 +36,12 @@ import { SeriesLab } from "@/components/chapters/SeriesLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { VennSyllogismLab } from "@/components/chapters/VennSyllogismLab";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { BookId, ChapterMeta } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
 import { getChapterNote } from "@/lib/notes";
 import type { LiveModuleId } from "@/lib/progress-store";
-
-function FoundationDivisibilityMiniLab() {
-  const { t } = useLanguage();
-  const [rawNum, setRawNum] = useState("4572");
-  const cleanDigits = rawNum.replace(/\D/g, "").slice(0, 8) || "0";
-  const num = Number(cleanDigits);
-  const digitSum = cleanDigits
-    .split("")
-    .reduce((acc, ch) => acc + Number(ch), 0);
-
-  let altOdd = 0;
-  let altEven = 0;
-  cleanDigits.split("").forEach((ch, idx) => {
-    if (idx % 2 === 0) altOdd += Number(ch);
-    else altEven += Number(ch);
-  });
-  const diff11 = Math.abs(altOdd - altEven);
-
-  const checks = [
-    { d: 2, ok: num % 2 === 0, reason: "शेवटचा अंक सम (0,2,4,6,8)" },
-    { d: 3, ok: digitSum % 3 === 0, reason: `अंकांची बेरीज = ${digitSum} (÷ 3)` },
-    { d: 4, ok: num % 4 === 0, reason: `शेवटचे २ अंक = ${cleanDigits.slice(-2)} (÷ 4)` },
-    { d: 5, ok: num % 5 === 0, reason: "शेवटचा अंक 0 किंवा 5" },
-    { d: 9, ok: digitSum % 9 === 0, reason: `अंकांची बेरीज = ${digitSum} (÷ 9)` },
-    { d: 11, ok: diff11 % 11 === 0, reason: `पर्यायी अंकांचा फरक = ${diff11}` },
-  ];
-
-  return (
-    <Card className="border-indigo-200 bg-white shadow-xs">
-      <CardContent className="p-4 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Calculator className="h-4 w-4 text-indigo-700" />
-            <h2 className="text-sm font-extrabold text-slate-900">
-              {t({
-                mr: "इंटरअ‍ॅक्टिव्ह विभाज्यता कसोटी लॅब",
-                semi: "Interactive Divisibility Tester",
-                en: "Interactive Divisibility Checker",
-              })}
-            </h2>
-          </div>
-          <Badge variant="outline" className="text-[10px]">
-            2-sec Check
-          </Badge>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            inputMode="numeric"
-            value={rawNum}
-            onChange={(e) => setRawNum(e.target.value)}
-            placeholder="उदा. 4572"
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:border-indigo-600 focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => setRawNum("1331")}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-          >
-            1331
-          </button>
-          <button
-            type="button"
-            onClick={() => setRawNum("4572")}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-          >
-            4572
-          </button>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {checks.map((item) => (
-            <div
-              key={item.d}
-              className={`rounded-xl border p-2.5 text-xs ${
-                item.ok
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-                  : "border-slate-200 bg-slate-50 text-slate-500"
-              }`}
-            >
-              <div className="flex items-center justify-between font-extrabold">
-                <span>÷ {item.d}</span>
-                <span>{item.ok ? "✓ भाग जातो" : "✗ नाही"}</span>
-              </div>
-              <p className="mt-0.5 text-[10px] leading-snug">{item.reason}</p>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
 
 export function SpardhaTopicView({
   bookId,
@@ -178,7 +84,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isLcmHcf && !isIndicesSurds && !isMensurationArea && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isFoundation && !isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isLcmHcf && !isIndicesSurds && !isMensurationArea && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -255,10 +161,10 @@ export function SpardhaTopicView({
           <IndicesSurdsLab chapter={chapter} />
         ) : isMensurationArea ? (
           <MensurationAreaLab chapter={chapter} />
+        ) : isFoundation ? (
+          <FoundationMathLab chapter={chapter} />
         ) : (
           <>
-            {isFoundation && <FoundationDivisibilityMiniLab />}
-
             {/* Dual Solution Demo Card (Basic vs 15-sec Shortcut) */}
             <Card className="border-slate-200 bg-white shadow-xs">
               <CardContent className="p-4 space-y-3">

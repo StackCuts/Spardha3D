@@ -21,9 +21,8 @@
    - **MPSC Combine Prelims PDFs (`reference_pdfs/mpsc/`):**
      - #1 MPSC Combine Group B & C Prelims 2023 (`30 Apr 2023 • Set A`, Q.81–Q.100 = 20 Qs / 20 Marks + 3 SVGs + `7 Jun 2023` Official Final Key verified) — **LIVE & VERIFIED (`9a2ee17`)**
    - **Next Exam PDFs:** Talathi / Saralseva (TCS–IBPS Shift #2+) or MPSC Combine Prelims #2 (`2024/2022`).
-2. **Phase B — Interactive Chapters & 3D/Visual Labs (In Progress):**
-   - Build full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
-   - Starter Demos: `cubes-dice` (`DiceCubeStage`) & `foundation-math` (Divisibility Tester).
+2. **Phase B — Interactive Chapters & 3D/Visual Labs (24/24 = 100% COMPLETE!):**
+   - Built full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills (`10` Sprint + `8` Match) for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
    - **#1 `clock-calendar` (`Clock3DStage` Angle & Mirror/Water 3D + MPSC Odd-Days Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`4b7d34f`)**
    - **#2 `speed-trains` (`Train3DStage` Train+Bridge & 2-Trains Relative 3D + Boat & Stream Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`bdb1a53`)**
    - **#3 `direction-sense` (`Direction3DStage` 3D Compass Route & Sun/Shadow Lab + N-S/E-W Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`c90b21d`)**
@@ -46,10 +45,11 @@
    - **#20 `fractions-decimals` (`FractionsDecimals3DStage` 3D Fraction Comparison Bars & Recurring 9/90 Blocks + Cross-Multiply & 0.ab̅ Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`708926f`)**
    - **#21 `lcm-hcf` (`LcmHcf3DStage` 3D Bell/Track Sync Rings & HCF Square Tiles + Product Balance + Live LCM/HCF/Remainder/Fraction Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`87da800`)**
    - **#22 `indices-surds` (`IndicesSurds3DStage` 3D Exponent Laws/Zero Power & Infinite Surds/LCM Ranking + Live Nested Surd & Comparator Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`60aad66`)**
-   - **#23 `mensuration-area` (`Mensuration3DStage` 3D Circular Ring/Garden Path & Cylinder:Cone 3:1/Sphere/Cube + Live 2D/3D Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
-   - **Remaining Chapters Queue:**
+   - **#23 `mensuration-area` (`Mensuration3DStage` 3D Circular Ring/Garden Path & Cylinder:Cone 3:1/Sphere/Cube + Live 2D/3D Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`90802f9`)**
+   - **#24 `foundation-math` (`FoundationMath3DStage` 3D 9-Cancel/11 Towers & VBODMAS Pyramid + 3² vs 3³ Cubes + Live Divisibility & Squares/VBODMAS Lab + 4 Modules + 60s Sprint/Match + Upgraded Notes)** — **LIVE & VERIFIED (All 24/24 Phase B Chapters 100% COMPLETE!)**
+   - **Phase B Coverage Summary:**
      - **Buddhimatta Part-2 (10/10):** **100% COMPLETE!**
-     - **Ankganit Part-1 (`0` new remaining + `1` starter upgrade):** `foundation-math` full 4-module + 3D + Sprint/Match upgrade (Next Recommended Option A to hit 24/24 Phase B completion!).
+     - **Ankganit Part-1 (14/14):** **100% COMPLETE!**
 3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
    - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
    - Add Talathi Shift #2+ & MPSC Combine #2 (`2024/2022`) official PYQ PDFs.
@@ -66,7 +66,7 @@
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).
 
 ## 5. Active Email-Switch Resume Checkpoint
-- **Last Completed & Verified Chapter:** `mensuration-area` (Ankganit Ch. 14 — **23/24 Chapters Complete!**).
-- **Mandatory Next Cross-Check Target:** Cross-check `mensuration-area` (`src/lib/chapters/mensuration-area.ts`, `src/lib/notes/ankganit.ts`, `src/components/chapters/SpardhaTopicView.tsx`, `src/lib/access.ts` Pro lock `["foundation-math", "cubes-dice"]`) BEFORE starting Option A/B.
-- **Recommended Next Option (`Option A`):** Upgrade **Ankganit Ch. 1 (`foundation-math` — मूळ गणित, विभाज्यतेच्या कसोट्या व BODMAS)** to full 3D/Visual + 4 Modules + 10 Sprint + 8 Match + upgraded Notes (completing **24/24 Phase B**!).
-- **Remaining Queue After `foundation-math`:** Extra Official PYQ PDFs (Talathi Shift #2+ & MPSC Combine #2) -> Full Beginner Clarity Audit -> `.env.local` & Production Deploy.
+- **Last Completed & Verified Chapter:** `foundation-math` (Ankganit Ch. 1 Full Upgrade — **24/24 Phase B Chapters 100% Complete!**).
+- **Mandatory Next Cross-Check Target:** Cross-check `foundation-math` (`src/lib/chapters/foundation-math.ts`, `src/lib/notes/ankganit.ts`, `src/components/chapters/SpardhaTopicView.tsx`, `src/lib/access.ts` Pro lock `["foundation-math", "cubes-dice"]`) BEFORE starting Phase C Option A/B.
+- **Recommended Next Option (`Phase C — Option A`):** Download & verify **Extra Official PYQ PDFs (Talathi Shift #2+ TCS–IBPS or MPSC Combine #2 `2024/2022`)** with official Answer Keys!
+- **Next Option B (Zero Skipped Items):** Full **Beginner Clarity Audit** (`शून्य पाया` + crystal-clear step-by-step explanations) across all 24 chapters & 1-page notes -> `.env.local` (`Firebase + Razorpay`) & Production Deploy.
