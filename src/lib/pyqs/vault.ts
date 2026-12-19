@@ -64,6 +64,12 @@ const TALATHI_2023_A17_S2_ANKGANIT_IDS = [
 const TALATHI_2023_A17_S2_BUDDHIMATTA_IDS = [
   3, 8, 9, 10, 11, 13, 15, 17, 18, 19, 21, 22, 23,
 ].map((n) => `t23a17s2-q${n}`);
+const TALATHI_2023_A17_S3_ANKGANIT_IDS = [
+  1, 3, 4, 5, 8, 11, 12, 17, 18, 19, 20, 25,
+].map((n) => `t23a17s3-q${n}`);
+const TALATHI_2023_A17_S3_BUDDHIMATTA_IDS = [
+  2, 6, 7, 9, 10, 13, 14, 15, 16, 21, 22, 23, 24,
+].map((n) => `t23a17s3-q${n}`);
 const MPSC_2023_COMBINE_ANKGANIT_IDS = [
   81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 94,
 ].map((n) => `mpsc23-q${n}`);
@@ -287,6 +293,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
     },
     isLive: true,
   },
+  {
+    id: "talathi-2023-aug17-s3",
+    year: 2023,
+    subject: "talathi",
+    session: {
+      mr: "तलाठी भरती २०२३ (१७ ऑगस्ट • शिफ्ट ३ • TCS)",
+      semi: "Talathi Bharti 2023 (17 Aug • Shift 3 • TCS)",
+      en: "Maharashtra Talathi Bharti 2023 (17 Aug • Shift 3 • TCS)",
+    },
+    paperCode: "TCS Shift 3 • General Intelligence 25 Qs (50 Marks)",
+    maxMarks: 50,
+    durationMinutes: 30,
+    highlights: {
+      mr: "तलाठी २०२३ च्या तिसऱ्या शिफ्टमधील (१७ ऑगस्ट • शिफ्ट ३) सर्व २५ अंकगणित व बुद्धिमत्ता चाचणी प्रश्न (५० गुण) • अंतिम आक्षेप तालिकेसह १००% पडताळलेले",
+      semi: "All 25 Arithmetic & Reasoning Qs (50 Marks) from 17 Aug 2023 Shift 3 • Verified with Final Objections Key",
+      en: "Official 17 Aug 2023 Shift 3 (General Intelligence) • 25 Qs (50 Marks) verified with Objections PDF",
+    },
+    isLive: true,
+  },
 ];
 
 export const SSC_PYQ_VAULT = SPARDHA_PYQ_VAULT;
@@ -419,6 +444,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 26,
         attemptRule: "13/13",
         questionIds: TALATHI_2023_A17_S2_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "talathi-2023-aug17-s3": {
+    id: "talathi-2023-aug17-s3",
+    maxMarks: 50,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 24,
+        attemptRule: "12/12",
+        questionIds: TALATHI_2023_A17_S3_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 26,
+        attemptRule: "13/13",
+        questionIds: TALATHI_2023_A17_S3_BUDDHIMATTA_IDS,
       },
     ],
   },

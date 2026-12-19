@@ -10,6 +10,7 @@ import { POLICE_2026_PUNE } from "@/lib/pyqs/papers/police-2026-pune";
 import { POLICE_2026_THANE } from "@/lib/pyqs/papers/police-2026-thane";
 import { TALATHI_2023_AUG17_S1 } from "@/lib/pyqs/papers/talathi-2023-aug17-s1";
 import { TALATHI_2023_AUG17_S2 } from "@/lib/pyqs/papers/talathi-2023-aug17-s2";
+import { TALATHI_2023_AUG17_S3 } from "@/lib/pyqs/papers/talathi-2023-aug17-s3";
 
 export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   POLICE_2026_PUNE,
@@ -19,6 +20,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   POLICE_2026_NAVIMUMBAI,
   TALATHI_2023_AUG17_S1,
   TALATHI_2023_AUG17_S2,
+  TALATHI_2023_AUG17_S3,
   MPSC_2023_COMBINE_PRELIMS,
   MPSC_2022_GROUPC_PRELIMS,
   POLICE_2024_SAMPLE,
