@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
@@ -7,6 +8,27 @@ import { AuthProvider } from "@/lib/auth-context";
 import { ProgressProvider } from "@/lib/progress-store";
 import { ProgressSyncProvider } from "@/lib/progress-sync";
 import { PwaProvider } from "@/components/pwa/PwaRegistrar";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-latin",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Spardha3D — Interactive 3D Ankganit & Buddhimatta for MPSC & Bharti",
@@ -40,9 +62,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mr" className="h-full antialiased" suppressHydrationWarning>
+    <html
+      lang="mr"
+      className={`${plusJakarta.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body
-        className="min-h-full bg-slate-50 text-slate-900 font-sans"
+        className="min-h-full bg-paper text-ink font-sans"
         suppressHydrationWarning
       >
         <LanguageProvider>

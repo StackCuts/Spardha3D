@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Box, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { SpardhaLogo } from "@/components/ui/SpardhaLogo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
@@ -114,9 +115,7 @@ export default function LoginPage() {
 
       <Card className="w-full max-w-sm shadow-md">
         <CardContent className="p-6 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-blue-600 text-white shadow-sm">
-            <Box className="h-7 w-7" />
-          </div>
+          <SpardhaLogo className="mx-auto mb-4 h-14 w-14 shadow-sm rounded-2xl" />
 
           <h1 className="text-xl font-extrabold text-slate-900">
             {t({

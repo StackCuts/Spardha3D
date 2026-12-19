@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
-  Box,
   ChevronLeft,
   ClipboardCheck,
   Crown,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/shell/LanguageSwitcher";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
+import { SpardhaLogo } from "@/components/ui/SpardhaLogo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getRouteLockStatus } from "@/lib/access";
@@ -111,10 +111,8 @@ export function AppShell({
                 <span>Back</span>
               </Link>
             ) : (
-              <Link href="/home" className="flex items-center gap-2 shrink-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white shadow-xs">
-                  <Box className="h-4 w-4" />
-                </div>
+              <Link href="/home" className="flex items-center gap-2 shrink-0" aria-label="Spardha3D Home">
+                <SpardhaLogo className="h-8 w-8" />
               </Link>
             )}
             <span className="truncate text-sm font-extrabold tracking-tight text-slate-900 notranslate" translate="no">

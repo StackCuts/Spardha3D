@@ -320,7 +320,7 @@ export default function UpgradePage() {
                     setCouponError("");
                   }}
                   placeholder="e.g. SPARDHA50"
-                  className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:border-blue-600 focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm uppercase focus:border-blue-600 focus:outline-none"
                 />
                 <Button
                   type="button"

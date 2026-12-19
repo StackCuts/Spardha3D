@@ -153,7 +153,7 @@ export default function OnboardingPage() {
                 required
                 value={name}
                 onChange={(e) => setNameInput(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:border-blue-600 focus:outline-none"
                 placeholder="e.g. Rahul Patil"
               />
               <p className="mt-1 text-[11px] text-slate-500">
@@ -182,7 +182,7 @@ export default function OnboardingPage() {
                   setPhoneInput(e.target.value);
                   setSaveError(null);
                 }}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:border-blue-600 focus:outline-none"
                 placeholder="e.g. 9876543210"
               />
             </div>
@@ -199,7 +199,7 @@ export default function OnboardingPage() {
                 required
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-blue-600 focus:outline-none"
               >
                 <option value="" disabled>
                   {t({

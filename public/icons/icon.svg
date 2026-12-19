@@ -1,16 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+    <linearGradient id="spardhaBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1E3A8A"/>
-      <stop offset="100%" stop-color="#2563EB"/>
+      <stop offset="60%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="facetTop" x1="128" y1="96" x2="384" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#BFDBFE" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="facetRight" x1="256" y1="184" x2="394" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="saffronCore" x1="210" y1="138" x2="302" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="45%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- Isometric 3D Cube / Cone geometric badge -->
-  <polygon points="256,96 392,174 392,338 256,416 120,338 120,174" fill="#EFF6FF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
-  <polyline points="120,174 256,252 392,174" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="256" y1="252" x2="256" y2="416" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-  <!-- Accent Orange Cone Peak -->
-  <circle cx="256" cy="96" r="20" fill="#F97316"/>
-  <circle cx="256" cy="252" r="14" fill="#F97316"/>
+
+  <!-- Brand Rounded Tile -->
+  <rect width="512" height="512" rx="116" fill="url(#spardhaBg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="106" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="4"/>
+
+  <!-- 3D Isometric Volume Facets -->
+  <polygon points="256,96 394,176 256,256 118,176" fill="url(#facetTop)"/>
+  <polygon points="118,176 256,256 256,416 118,336" fill="#FFFFFF" fill-opacity="0.06"/>
+  <polygon points="256,256 394,176 394,336 256,416" fill="url(#facetRight)"/>
+
+  <!-- Saffron Isometric Diamond Highlight Inside Top Face -->
+  <polygon points="256,136 320,173 256,210 192,173" fill="url(#saffronCore)"/>
+
+  <!-- Crisp Outer Hexagon & Inner Y-Edges -->
+  <polygon points="256,96 394,176 394,336 256,416 118,336 118,176" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+  <polyline points="118,176 256,256 394,176" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="256" y1="256" x2="256" y2="416" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Clean Saffron Focal Vertex -->
+  <circle cx="256" cy="96" r="22" fill="#F97316" stroke="#FFFFFF" stroke-width="8"/>
 </svg>
