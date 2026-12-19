@@ -1,4 +1,5 @@
 import type { PyqPaper } from "@/lib/pyqs/types";
+import { MPSC_2022_GROUPC_PRELIMS } from "@/lib/pyqs/papers/mpsc-2022-groupc-prelims";
 import { MPSC_2023_COMBINE_PRELIMS } from "@/lib/pyqs/papers/mpsc-2023-combine-prelims";
 import { MPSC_2024_SAMPLE } from "@/lib/pyqs/papers/mpsc-2024-sample";
 import { POLICE_2024_SAMPLE } from "@/lib/pyqs/papers/police-2024-sample";
@@ -19,6 +20,7 @@ export const LIVE_PYQ_PAPERS: PyqPaper[] = [
   TALATHI_2023_AUG17_S1,
   TALATHI_2023_AUG17_S2,
   MPSC_2023_COMBINE_PRELIMS,
+  MPSC_2022_GROUPC_PRELIMS,
   POLICE_2024_SAMPLE,
   MPSC_2024_SAMPLE,
 ];

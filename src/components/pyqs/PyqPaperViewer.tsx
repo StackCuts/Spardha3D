@@ -281,7 +281,17 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
                 <Clock className="h-3.5 w-3.5" />
                 {paper.durationMinutes === 135
                   ? t({ mr: "वेळ: २ तास १५ मि.", semi: "Time: 2h 15m", en: "Time: 2h 15m" })
-                  : t({ mr: "वेळ: २ तास", semi: "Time: 2 Hours", en: "Time: 2 Hours" })}
+                  : paper.durationMinutes >= 60 && paper.durationMinutes % 60 === 0
+                    ? t({
+                        mr: `वेळ: ${paper.durationMinutes / 60} तास`,
+                        semi: `Time: ${paper.durationMinutes / 60} Hours`,
+                        en: `Time: ${paper.durationMinutes / 60} Hours`,
+                      })
+                    : t({
+                        mr: `वेळ: ${paper.durationMinutes} मि.`,
+                        semi: `Time: ${paper.durationMinutes} min`,
+                        en: `Time: ${paper.durationMinutes} min`,
+                      })}
               </span>
               <span>• {paper.examDate}</span>
               {paper.totalPages && <span>• {paper.totalPages} Pages</span>}
@@ -292,9 +302,9 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
               <PenTool className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
               <span>
                 {t({
-                  mr: "वही-पेन सोबत ठेवा: प्रश्न वहीत सोडवा, येथे अंतिम उत्तर तपासा आणि ४० पैकी गुण नोंदवा!",
-                  semi: "Pen & Paper Tip: प्रश्न वहीत सोडवा, येथे final answer तपासा आणि 40 पैकी स्वतःचे गुण नोंदवा!",
-                  en: "Pen & Paper Hybrid: Solve in your notebook, check final answers here, and track your live 40-mark score!",
+                  mr: `वही-पेन सोबत ठेवा: प्रश्न वहीत सोडवा, येथे अंतिम उत्तर तपासा आणि ${paper.maxMarks} पैकी गुण नोंदवा!`,
+                  semi: `Pen & Paper Tip: प्रश्न वहीत सोडवा, येथे final answer तपासा आणि ${paper.maxMarks} पैकी स्वतःचे गुण नोंदवा!`,
+                  en: `Pen & Paper Hybrid: Solve in your notebook, check final answers here, and track your live ${paper.maxMarks}-mark score!`,
                 })}
               </span>
             </div>
@@ -726,45 +736,51 @@ function QuestionCard({
         {question.diagram && <PyqDiagram id={question.diagram} />}
 
         {/* MCQ Options */}
-        {question.type === "mcq" && question.options && (
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            {question.options.map((opt) => {
-              const isPicked = selectedMcq === opt.label;
-              const isCorrect = question.correctOption === opt.label;
-              let btnStyle =
-                "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-blue-300 hover:bg-blue-50/50";
-              if (selectedMcq) {
-                if (isCorrect) {
-                  btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
-                } else if (isPicked) {
-                  btnStyle = "border-rose-400 bg-rose-50 text-rose-900";
+        {question.type === "mcq" && question.options && (() => {
+          const hasLongOption = question.options.some((o) => t(o.text).length > 18);
+          return (
+            <div className={`grid gap-2 pt-1 ${hasLongOption ? "grid-cols-1" : "grid-cols-2"}`}>
+              {question.options.map((opt) => {
+                const isPicked = selectedMcq === opt.label;
+                const isCorrect = question.correctOption === opt.label;
+                let btnStyle =
+                  "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-blue-300 hover:bg-blue-50/50";
+                if (selectedMcq) {
+                  if (isCorrect) {
+                    btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+                  } else if (isPicked) {
+                    btnStyle = "border-rose-400 bg-rose-50 text-rose-900";
+                  }
                 }
-              }
 
-              return (
-                <button
-                  key={opt.label}
-                  type="button"
-                  onClick={() => onSelectMcq(opt.label)}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${btnStyle}`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-slate-900 shadow-2xs">
-                      {opt.label}
-                    </span>
-                    <RichMathText text={t(opt.text)} className="truncate" />
-                  </div>
-                  {selectedMcq && isCorrect && (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                  )}
-                  {selectedMcq && isPicked && !isCorrect && (
-                    <XCircle className="h-4 w-4 shrink-0 text-rose-600" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
+                return (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => onSelectMcq(opt.label)}
+                    className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors ${btnStyle}`}
+                  >
+                    <div className="flex flex-1 items-start gap-2 min-w-0">
+                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-slate-900 shadow-2xs">
+                        {opt.label}
+                      </span>
+                      <RichMathText
+                        text={t(opt.text)}
+                        className="min-w-0 flex-1 break-words leading-snug"
+                      />
+                    </div>
+                    {selectedMcq && isCorrect && (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    )}
+                    {selectedMcq && isPicked && !isCorrect && (
+                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })()}
 
         {/* Activity Box Sheet + Interactive Quick Chip Picker */}
         {question.type === "activity" &&

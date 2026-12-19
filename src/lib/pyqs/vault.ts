@@ -70,6 +70,12 @@ const MPSC_2023_COMBINE_ANKGANIT_IDS = [
 const MPSC_2023_COMBINE_BUDDHIMATTA_IDS = [
   91, 92, 93, 95, 96, 97, 98, 99, 100,
 ].map((n) => `mpsc23-q${n}`);
+const MPSC_2022_GROUPC_ANKGANIT_IDS = [
+  87, 91, 94, 95, 96, 97, 99, 100,
+].map((n) => `mpsc22c-q${n}`);
+const MPSC_2022_GROUPC_BUDDHIMATTA_IDS = [
+  86, 88, 89, 90, 92, 93, 98,
+].map((n) => `mpsc22c-q${n}`);
 
 export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
   {
@@ -183,6 +189,25 @@ export const SPARDHA_PYQ_VAULT: PyqVaultEntry[] = [
       mr: "३० एप्रिल २०२३ संयुक्त पूर्व परीक्षा (संच A) मधील सर्व २० अंकगणित व बुद्धिमत्ता प्रश्न • ७ जून २०२३ अंतिम उत्तरतालिकेसह १००% पडताळलेले",
       semi: "All 20 Math & Reasoning Qs (Q.81–Q.100, Set A) from 30 Apr 2023 Combine Prelims • 100% Final Key Verified",
       en: "Official 30 Apr 2023 Combine Group B & C Prelims (Q.81–Q.100) with Zero Base + 15s Tricks & 3 custom SVGs",
+    },
+    isLive: true,
+  },
+  {
+    id: "mpsc-2022-groupc-prelims",
+    year: 2022,
+    subject: "mpsc",
+    session: {
+      mr: "MPSC गट-क सेवा संयुक्त पूर्व परीक्षा २०२२ (संच A)",
+      semi: "MPSC Group C Services Combine Prelims 2022 (Set A)",
+      en: "MPSC Maharashtra Group C Services Combined Prelims 2022 (Set A)",
+    },
+    paperCode: "Set A • Q.86–Q.100 (15 Marks • Final Key Verified)",
+    maxMarks: 15,
+    durationMinutes: 20,
+    highlights: {
+      mr: "५ नोव्हेंबर २०२२ गट-क संयुक्त पूर्व परीक्षा (संच A) मधील सर्व १५ अंकगणित व बुद्धिमत्ता प्रश्न (प्र. ८६–१००) • ५ डिसेंबर २०२२ अंतिम उत्तरतालिकेसह १००% पडताळलेले",
+      semi: "All 15 Math & Reasoning Qs (Q.86–Q.100, Set A) from 05 Nov 2022 Group C Prelims • 100% Final Key Verified",
+      en: "Official 05 Nov 2022 Group C Combine Prelims (Q.86–Q.100) with Zero Base + 15s Tricks",
     },
     isLive: true,
   },
@@ -412,6 +437,24 @@ export const PYQ_SCORE_META: Record<string, PyqPaperScoreMeta> = {
         totalMarks: 9,
         attemptRule: "9/9",
         questionIds: MPSC_2023_COMBINE_BUDDHIMATTA_IDS,
+      },
+    ],
+  },
+  "mpsc-2022-groupc-prelims": {
+    id: "mpsc-2022-groupc-prelims",
+    maxMarks: 15,
+    sections: [
+      {
+        id: "sec-ankganit",
+        totalMarks: 8,
+        attemptRule: "8/8",
+        questionIds: MPSC_2022_GROUPC_ANKGANIT_IDS,
+      },
+      {
+        id: "sec-buddhimatta",
+        totalMarks: 7,
+        attemptRule: "7/7",
+        questionIds: MPSC_2022_GROUPC_BUDDHIMATTA_IDS,
       },
     ],
   },

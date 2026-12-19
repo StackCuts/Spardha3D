@@ -18,10 +18,11 @@
      - #5 Navi Mumbai (`2026`, Constable PDF, Q.1–Q.25 & Q.77–Q.100, 49 Qs + 7 SVGs) — **LIVE & VERIFIED (`80580a3`)**
    - **Talathi / Saralseva TCS PDFs (`reference_pdfs/talathi/`):**
      - #1 Talathi 2023 (`17 Aug 2023 • Shift 1 • TCS`, General Intelligence 25 Qs = 50 Marks + 2 Venn SVGs + `06 Dec 2023` Objections Redressal PDF verified) — **LIVE & VERIFIED (`c0dc5c4`)**
-     - #2 Talathi 2023 (`17 Aug 2023 • Shift 2 • TCS`, General Intelligence 25 Qs = 50 Marks + `06 Dec 2023` Objections Redressal Q.8 `LOCO` Full Marks note verified) — **LIVE & VERIFIED**
+     - #2 Talathi 2023 (`17 Aug 2023 • Shift 2 • TCS`, General Intelligence 25 Qs = 50 Marks + `06 Dec 2023` Objections Redressal Q.8 `LOCO` Full Marks note verified) — **LIVE & VERIFIED (`008eaab`)**
    - **MPSC Combine Prelims PDFs (`reference_pdfs/mpsc/`):**
      - #1 MPSC Combine Group B & C Prelims 2023 (`30 Apr 2023 • Set A`, Q.81–Q.100 = 20 Qs / 20 Marks + 3 SVGs + `7 Jun 2023` Official Final Key verified) — **LIVE & VERIFIED (`9a2ee17`)**
-   - **Next Exam PDFs:** Talathi Shift #3 (`17 Aug 2023 Shift 3`) or MPSC Combine Prelims #2 (`2024/2022`).
+     - #2 MPSC Group C Services Combine Prelims 2022 (`05 Nov 2022 • Set A`, Q.86–Q.100 = 15 Qs / 15 Marks + `05 Dec 2022` Official Final Key verified + `PyqPaperViewer.tsx` long-option wrap & dynamic marks fix) — **LIVE & VERIFIED**
+   - **Next Exam PDFs:** Talathi Shift #3 (`17 Aug 2023 Shift 3`) or **Phase C Clarity Audit**.
 2. **Phase B — Interactive Chapters & 3D/Visual Labs (24/24 = 100% COMPLETE!):**
    - Built full interactive 3D/Visual modules, Dual Solutions (`पद्धत १: शून्य पाया` + `पद्धत २: १५-सेकंद ट्रिक`), 1-Page Trick Notes, and Chapter Speed Drills (`10` Sprint + `8` Match) for **all 24 Topics** (`14 अंकगणित` + `10 बुद्धिमत्ता चाचणी`).
    - **#1 `clock-calendar` (`Clock3DStage` Angle & Mirror/Water 3D + MPSC Odd-Days Lab + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`4b7d34f`)**
@@ -67,7 +68,7 @@
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).
 
 ## 5. Active Email-Switch Resume Checkpoint
-- **Last Completed & Verified Milestone:** `talathi-2023-aug17-s2` (Talathi Bharti `17 Aug 2023 • Shift 2 • TCS`, `25` Qs / `50` Marks, verified with `06 Dec 2023` Official Objections PDF — `Phase C #1` complete!).
-- **Mandatory Next Cross-Check Target:** Cross-check `talathi-2023-aug17-s2` (`src/lib/pyqs/papers/talathi-2023-aug17-s2.ts`, `src/lib/pyqs/index.ts`, `src/lib/pyqs/vault.ts`, `src/lib/access.ts` Pro lock) BEFORE starting next Phase C Option A/B.
-- **Recommended Next Option (`Phase C — Option A`):** Download & verify **MPSC Combine Group B & C Prelims #2 (`2024/2022`)** or **Talathi Shift #3 (`17 Aug 2023 Shift 3`)** official PYQ PDF + Final Answer Key!
+- **Last Completed & Verified Milestone:** `mpsc-2022-groupc-prelims` (MPSC Group C Services Prelims `05 Nov 2022 • Set A`, `15` Qs / `15` Marks, verified with `05 Dec 2022` Final Key + `PyqPaperViewer.tsx` 1-col option wrap fix — `Phase C #2` complete!).
+- **Mandatory Next Cross-Check Target:** Cross-check `mpsc-2022-groupc-prelims` (`src/lib/pyqs/papers/mpsc-2022-groupc-prelims.ts`, `src/lib/pyqs/index.ts`, `src/lib/pyqs/vault.ts`, `src/components/pyqs/PyqPaperViewer.tsx`, `src/lib/access.ts` Pro lock) BEFORE starting next Phase C Option A/B.
+- **Recommended Next Option (`Phase C — Option A`):** Download & verify **Talathi Bharti Shift #3 (`17 Aug 2023 Shift 3`)** official PYQ PDF with `06 Dec 2023` Objections PDF (completing all 3 shifts of Day 1 TCS)!
 - **Next Option B (Zero Skipped Items):** Full **Beginner Clarity Audit** (`शून्य पाया` + crystal-clear step-by-step explanations) across all 24 chapters & 1-page notes -> `.env.local` (`Firebase + Razorpay`) & Production Deploy.
