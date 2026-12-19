@@ -1,6 +1,52 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { X } from "lucide-react";
+
+function subscribeOnline(onStoreChange: () => void) {
+  window.addEventListener("online", onStoreChange);
+  window.addEventListener("offline", onStoreChange);
+  return () => {
+    window.removeEventListener("online", onStoreChange);
+    window.removeEventListener("offline", onStoreChange);
+  };
+}
+
+function getOnlineSnapshot() {
+  return navigator.onLine;
+}
+
+function getOnlineServerSnapshot() {
+  return true;
+}
+
+function subscribeDisplayMode(onStoreChange: () => void) {
+  const mql = window.matchMedia("(display-mode: standalone)");
+  mql.addEventListener("change", onStoreChange);
+  window.addEventListener("appinstalled", onStoreChange);
+  return () => {
+    mql.removeEventListener("change", onStoreChange);
+    window.removeEventListener("appinstalled", onStoreChange);
+  };
+}
+
+function getStandaloneSnapshot() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone ===
+      true
+  );
+}
+
+function getStandaloneServerSnapshot() {
+  return false;
+}
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -21,30 +67,28 @@ const PwaContext = createContext<PwaContextValue | null>(null);
 export function PwaProvider({ children }: { children: React.ReactNode }) {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
-  const [isStandalone, setIsStandalone] = useState(false);
-  const [isOnline, setIsOnline] = useState(true);
+  const [installedOverride, setInstalledOverride] = useState(false);
+  const isOnline = useSyncExternalStore(
+    subscribeOnline,
+    getOnlineSnapshot,
+    getOnlineServerSnapshot
+  );
+  const detectedStandalone = useSyncExternalStore(
+    subscribeDisplayMode,
+    getStandaloneSnapshot,
+    getStandaloneServerSnapshot
+  );
+  const isStandalone = detectedStandalone || installedOverride;
   const [showManualGuide, setShowManualGuide] = useState(false);
 
   useEffect(() => {
-    setIsOnline(navigator.onLine);
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone ===
-        true;
-    setIsStandalone(standalone);
-
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
     const onInstalled = () => {
       setDeferredPrompt(null);
-      setIsStandalone(true);
+      setInstalledOverride(true);
     };
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
@@ -59,12 +103,21 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
     }
 
     return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
+
+  useEffect(() => {
+    if (!showManualGuide) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowManualGuide(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showManualGuide]);
 
   const promptInstall = async (): Promise<"accepted" | "dismissed" | "manual"> => {
     if (!deferredPrompt) {
@@ -95,25 +148,41 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
           onClick={() => setShowManualGuide(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pwa-install-guide-title"
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-bold text-slate-900">
-              फोनवर ॲप इन्स्टॉल कसे करावे? / How to Install
-            </h3>
-            <ol className="mt-3 space-y-2 text-sm text-slate-600 list-decimal pl-5">
+            <div className="flex items-start justify-between gap-3">
+              <h3
+                id="pwa-install-guide-title"
+                className="text-base font-extrabold leading-snug text-slate-900"
+              >
+                फोनवर ॲप इन्स्टॉल कसे करावे? / How to Install
+              </h3>
+              <button
+                type="button"
+                aria-label="Close install guide"
+                onClick={() => setShowManualGuide(false)}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-[background-color,color,transform] duration-150 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.97] cursor-pointer touch-manipulation"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600 list-decimal pl-5">
               <li>
-                <strong>Android (Chrome):</strong> उजव्या कोपऱ्यातील{" "}
+                <strong className="text-slate-900">Android (Chrome):</strong> उजव्या कोपऱ्यातील{" "}
                 <span className="font-semibold text-slate-900">⋮ (Menu)</span>{" "}
                 दाबा आणि{" "}
-                <span className="font-semibold text-blue-700">
+                <span className="font-semibold text-brand-action">
                   &ldquo;Install app&rdquo; / &ldquo;Add to Home screen&rdquo;
                 </span>{" "}
                 निवडा.
               </li>
               <li>
-                <strong>iPhone (Safari):</strong> Share आयकॉन दाबा आणि{" "}
-                <span className="font-semibold text-blue-700">
+                <strong className="text-slate-900">iPhone (Safari):</strong> Share आयकॉन दाबा आणि{" "}
+                <span className="font-semibold text-brand-action">
                   &ldquo;Add to Home Screen&rdquo;
                 </span>{" "}
                 निवडा.
@@ -122,7 +191,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setShowManualGuide(false)}
-              className="mt-4 w-full rounded-xl bg-blue-700 py-2.5 text-sm font-semibold text-white cursor-pointer"
+              className="mt-4 min-h-11 w-full rounded-xl bg-brand-action py-2.5 text-sm font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-brand active:scale-[0.97] cursor-pointer touch-manipulation"
             >
               समजले / Got it
             </button>

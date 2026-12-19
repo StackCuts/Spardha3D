@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   CheckCircle2,
   Cloud,
   CloudOff,
@@ -11,6 +12,7 @@ import {
   Edit3,
   Flame,
   Info,
+  Loader2,
   LogIn,
   LogOut,
   MapPin,
@@ -50,6 +52,13 @@ const DISTRICTS = [
   "Other Maharashtra",
 ];
 
+function getAsciiInitial(name: string): string | null {
+  const trimmed = name.trim();
+  if (!trimmed) return null;
+  const ch = trimmed[0];
+  return /^[A-Za-z]$/.test(ch) ? ch.toUpperCase() : null;
+}
+
 export default function ProfilePage() {
   const { t, lang } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
@@ -71,23 +80,41 @@ export default function ProfilePage() {
   const [draftPhone, setDraftPhone] = useState(profile.phone ?? "");
   const [draftDistrict, setDraftDistrict] = useState(profile.district || "Maharashtra");
   const [editError, setEditError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [cloudError, setCloudError] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const proActive = stage === "paid_pro" || isAdmin;
+  const avatarSeed = profile.name.trim() || user?.displayName?.trim() || "";
+  const avatarInitial = getAsciiInitial(avatarSeed);
   const displayName =
-    profile.name.trim() || user?.displayName || t({ mr: "स्पर्धक मित्र", semi: "Aspirant", en: "Aspirant" });
+    avatarSeed || t({ mr: "स्पर्धक मित्र", semi: "Aspirant", en: "Aspirant" });
+  const districtLabel =
+    !profile.district || profile.district === "Maharashtra"
+      ? t({ mr: "महाराष्ट्र", semi: "Maharashtra", en: "Maharashtra" })
+      : profile.district;
 
   const openEditor = () => {
     setDraftName(profile.name);
     setDraftPhone(profile.phone ?? "");
     setDraftDistrict(profile.district || "Maharashtra");
     setEditError(null);
+    setCloudError(false);
     setEditing(true);
+  };
+
+  const closeEditor = () => {
+    if (saving) return;
+    setEditError(null);
+    setEditing(false);
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving) return;
+
     const trimmedName = draftName.trim();
     if (!trimmedName) {
       setEditError(
@@ -117,6 +144,8 @@ export default function ProfilePage() {
     }
 
     setEditError(null);
+    setCloudError(false);
+    setSaving(true);
     const next = {
       ...profile,
       name: trimmedName,
@@ -124,69 +153,88 @@ export default function ProfilePage() {
       district: draftDistrict || "Maharashtra",
     };
     setProfile(next);
-    setCloudError(false);
-    if (user) {
-      try {
+
+    try {
+      if (user) {
         await saveProfile({ ...next, lang });
-      } catch {
-        setCloudError(true);
       }
+      setEditing(false);
+    } catch {
+      setCloudError(true);
+      setEditing(false);
+    } finally {
+      setSaving(false);
     }
-    setEditing(false);
   };
 
   const handleSignOut = async () => {
+    setSignOutError(false);
     setSigningOut(true);
     try {
       await signOut();
+    } catch {
+      setSignOutError(true);
     } finally {
       setSigningOut(false);
     }
   };
 
   return (
-    <AppShell title="Profile">
+    <AppShell
+      title={t({ mr: "प्रोफाइल", semi: "Profile", en: "Profile" })}
+    >
       <div className="space-y-4 p-4 pb-8">
-        <Card className="border-slate-200/90 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
+        {/* Account & Profile Card */}
+        <Card className="border-slate-200 bg-white">
+          <CardContent className="space-y-3 p-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-blue-700 text-white shadow-xs">
-                  {profile.name.trim() ? (
-                    <span className="text-lg font-extrabold">
-                      {profile.name.trim().charAt(0).toUpperCase()}
-                    </span>
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#1D4ED8] text-white">
+                  {avatarInitial ? (
+                    <span className="text-lg font-extrabold">{avatarInitial}</span>
                   ) : (
                     <UserCircle2 className="h-7 w-7" />
                   )}
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <h1 className="truncate text-base font-extrabold text-slate-900">
+                    <h1 className="truncate text-base font-extrabold text-ink">
                       {displayName}
                     </h1>
-                    {isAdmin ? (
-                      <Badge variant="success" className="text-[10px]">
-                        Admin
-                      </Badge>
-                    ) : stage === "paid_pro" ? (
-                      <Badge variant="success" className="text-[10px]">
-                        Pro Active
-                      </Badge>
-                    ) : (
-                      <Badge
-                        variant="outline"
-                        className="border-blue-200 bg-blue-50 text-blue-700 text-[10px]"
-                      >
-                        Free Starter
-                      </Badge>
-                    )}
+                    {authReady &&
+                      (isAdmin ? (
+                        <Badge variant="success" className="text-[10px]">
+                          {t({ mr: "अ‍ॅडमिन", semi: "Admin", en: "Admin" })}
+                        </Badge>
+                      ) : stage === "paid_pro" ? (
+                        <Badge variant="success" className="text-[10px]">
+                          {t({ mr: "PRO सक्रिय", semi: "PRO Active", en: "PRO Active" })}
+                        </Badge>
+                      ) : user ? (
+                        <Badge
+                          variant="outline"
+                          className="border-blue-200 bg-brand-soft text-[10px] text-brand"
+                        >
+                          {t({ mr: "मोफत स्टार्टर", semi: "Free Starter", en: "Free Starter" })}
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline" className="text-[10px] text-slate-600">
+                          {t({ mr: "गेस्ट", semi: "Guest", en: "Guest" })}
+                        </Badge>
+                      ))}
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-600">
                     <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                     <span className="truncate">
-                      {profile.district || "Maharashtra"} • Police / Talathi / MPSC
-                      {profile.phone ? ` • ${profile.phone}` : ""}
+                      {districtLabel} •{" "}
+                      {t({
+                        mr: "पोलीस / तलाठी / MPSC",
+                        semi: "Police / Talathi / MPSC",
+                        en: "Police / Talathi / MPSC",
+                      })}
+                      {profile.phone ? (
+                        <span className="tabular-nums"> • {profile.phone}</span>
+                      ) : null}
                     </span>
                   </p>
                 </div>
@@ -196,136 +244,243 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={openEditor}
-                  className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  aria-label={t({
+                    mr: "प्रोफाइल माहिती बदला",
+                    semi: "Edit profile",
+                    en: "Edit profile",
+                  })}
+                  className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-100 touch-manipulation"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
-                  Edit
+                  {t({ mr: "बदला", semi: "Edit", en: "Edit" })}
                 </button>
               )}
             </div>
 
+            {cloudError && !editing && (
+              <p
+                role="status"
+                className="flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                {t({
+                  mr: "डिव्हाइसवर सेव्ह झाले; क्लाउड सिंक प्रलंबित आहे.",
+                  semi: "Device वर save झाले; cloud sync pending आहे.",
+                  en: "Saved on this device; cloud sync is pending.",
+                })}
+              </p>
+            )}
+
             {editing && (
-              <form onSubmit={handleSaveProfile} className="space-y-2.5 rounded-xl bg-slate-50 p-3">
-                <input
-                  type="text"
-                  value={draftName}
-                  onChange={(e) => setDraftName(e.target.value)}
-                  placeholder="तुमचे पूर्ण नाव"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
-                />
-                <input
-                  type="tel"
-                  value={draftPhone}
-                  onChange={(e) => setDraftPhone(e.target.value)}
-                  placeholder="10-digit Mobile Number"
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
-                />
-                <select
-                  value={draftDistrict}
-                  onChange={(e) => setDraftDistrict(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
-                >
-                  {DISTRICTS.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-                {editError && <p className="text-[11px] font-semibold text-red-600">{editError}</p>}
-                {cloudError && (
-                  <p className="text-[11px] text-amber-700">
-                    Saved locally; cloud sync pending.
+              <form
+                onSubmit={handleSaveProfile}
+                className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
+              >
+                <div className="space-y-1">
+                  <label
+                    htmlFor="profile-name"
+                    className="block text-xs font-bold text-slate-700"
+                  >
+                    {t({ mr: "पूर्ण नाव", semi: "Full Name", en: "Full Name" })}
+                  </label>
+                  <input
+                    id="profile-name"
+                    type="text"
+                    value={draftName}
+                    onChange={(e) => setDraftName(e.target.value)}
+                    placeholder={t({
+                      mr: "उदा. राहुल पाटील",
+                      semi: "तुमचे Full Name",
+                      en: "Your full name",
+                    })}
+                    disabled={saving}
+                    className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-ink focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-blue-700/20 sm:text-sm"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label
+                    htmlFor="profile-phone"
+                    className="block text-xs font-bold text-slate-700"
+                  >
+                    {t({
+                      mr: "मोबाईल नंबर (ऐच्छिक)",
+                      semi: "Mobile Number (Optional)",
+                      en: "Mobile Number (Optional)",
+                    })}
+                  </label>
+                  <input
+                    id="profile-phone"
+                    type="tel"
+                    inputMode="numeric"
+                    value={draftPhone}
+                    onChange={(e) => setDraftPhone(e.target.value)}
+                    placeholder={t({
+                      mr: "१० अंकी मोबाईल नंबर",
+                      semi: "10-digit Mobile Number",
+                      en: "10-digit mobile number",
+                    })}
+                    disabled={saving}
+                    className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base tabular-nums text-ink focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-blue-700/20 sm:text-sm"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label
+                    htmlFor="profile-district"
+                    className="block text-xs font-bold text-slate-700"
+                  >
+                    {t({ mr: "जिल्हा", semi: "District", en: "District" })}
+                  </label>
+                  <select
+                    id="profile-district"
+                    value={draftDistrict}
+                    onChange={(e) => setDraftDistrict(e.target.value)}
+                    disabled={saving}
+                    className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-ink focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-blue-700/20 sm:text-sm"
+                  >
+                    {DISTRICTS.map((d) => (
+                      <option key={d} value={d}>
+                        {d === "Maharashtra"
+                          ? t({ mr: "महाराष्ट्र", semi: "Maharashtra", en: "Maharashtra" })
+                          : d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {editError && (
+                  <p role="alert" className="text-xs font-semibold text-red-700">
+                    {editError}
                   </p>
                 )}
-                <div className="flex gap-2">
-                  <Button type="submit" size="sm">
-                    Save
+
+                <div className="flex gap-2 pt-0.5">
+                  <Button type="submit" size="sm" disabled={saving}>
+                    {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    {saving
+                      ? t({ mr: "सेव्ह होत आहे…", semi: "Saving…", en: "Saving…" })
+                      : t({ mr: "सेव्ह करा", semi: "Save", en: "Save" })}
                   </Button>
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
-                    onClick={() => setEditing(false)}
+                    disabled={saving}
+                    onClick={closeEditor}
                   >
-                    Cancel
+                    {t({ mr: "रद्द करा", semi: "Cancel", en: "Cancel" })}
                   </Button>
                 </div>
               </form>
             )}
 
             {authReady && (
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
-                <p className="min-w-0 truncate text-[11px] font-medium text-slate-600">
-                  {user
-                    ? user.email ?? "Google account"
-                    : t({
-                        mr: "गेस्ट मोड — लॉगिन करून प्रगती सुरक्षित ठेवा",
-                        semi: "Guest mode — Sign in to save progress",
-                        en: "Guest mode — sign in to save your progress",
-                      })}
-                </p>
-                {user ? (
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    disabled={signingOut}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-                  >
-                    <LogOut className="h-3.5 w-3.5" />
-                    Sign out
-                  </button>
-                ) : (
-                  <Link
-                    href="/login"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-blue-800"
-                  >
-                    <LogIn className="h-3.5 w-3.5" />
-                    Sign In
-                  </Link>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+                  <p className="min-w-0 truncate text-xs font-medium text-slate-600">
+                    {user
+                      ? user.email ??
+                        t({ mr: "Google खाते", semi: "Google account", en: "Google account" })
+                      : t({
+                          mr: "गेस्ट मोड — लॉगिन करून प्रगती सुरक्षित ठेवा",
+                          semi: "Guest mode — Sign in करून प्रगती सुरक्षित ठेवा",
+                          en: "Guest mode — sign in to save your progress",
+                        })}
+                  </p>
+                  {user ? (
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      disabled={signingOut}
+                      className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-60 touch-manipulation"
+                    >
+                      {signingOut ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <LogOut className="h-3.5 w-3.5" />
+                      )}
+                      {signingOut
+                        ? t({ mr: "साइन आउट…", semi: "Signing out…", en: "Signing out…" })
+                        : t({ mr: "साइन आउट", semi: "Sign out", en: "Sign out" })}
+                    </button>
+                  ) : (
+                    <Link
+                      href="/login"
+                      className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl bg-brand-action px-3 text-xs font-bold text-white transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-brand touch-manipulation"
+                    >
+                      <LogIn className="h-3.5 w-3.5" />
+                      {t({ mr: "लॉगिन", semi: "Sign In", en: "Sign In" })}
+                    </Link>
+                  )}
+                </div>
+                {signOutError && (
+                  <p role="alert" className="px-1 text-xs font-semibold text-red-700">
+                    {t({
+                      mr: "साइन आउट होऊ शकले नाही. पुन्हा प्रयत्न करा.",
+                      semi: "Sign out झाले नाही. पुन्हा प्रयत्न करा.",
+                      en: "Could not sign out. Please try again.",
+                    })}
+                  </p>
                 )}
               </div>
             )}
 
             {isAdmin && (
-              <Link href="/admin" className="block">
-                <Button size="sm" variant="outline" className="w-full">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                  Open Spardha3D Admin Console
-                </Button>
+              <Link
+                href="/admin"
+                className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-ink transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50 touch-manipulation"
+              >
+                <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                {t({
+                  mr: "Spardha3D अ‍ॅडमिन कन्सोल उघडा",
+                  semi: "Open Spardha3D Admin Console",
+                  en: "Open Spardha3D Admin Console",
+                })}
               </Link>
             )}
           </CardContent>
         </Card>
 
-        {/* Stats Card */}
-        <Card className="border-slate-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-amber-500" />
-                <span className="text-xs font-extrabold text-slate-900">
-                  Level {rank.level} • {t(rank.title)}
+        {/* Stats & Badges Card */}
+        <Card className="border-slate-200 bg-white">
+          <CardContent className="space-y-3 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <Trophy className="h-4 w-4 shrink-0 text-amber-600" />
+                <span className="truncate text-xs font-extrabold text-ink">
+                  {t({ mr: "लेव्हल", semi: "Level", en: "Level" })}{" "}
+                  <span className="tabular-nums">{rank.level}</span> • {t(rank.title)}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">
-                <Flame className="h-3 w-3" /> {streakCount}d
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold tabular-nums text-amber-900">
+                <Flame className="h-3 w-3" /> {streakCount}
+                {t({ mr: " दि.", semi: "d", en: "d" })}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-slate-50 p-2.5">
-                <p className="text-base font-extrabold text-slate-900">{totalXP}</p>
-                <p className="text-[10px] text-slate-500">Total XP</p>
+                <p className="text-base font-extrabold tabular-nums text-ink">{totalXP}</p>
+                <p className="text-[11px] text-slate-600">
+                  {t({ mr: "एकूण XP", semi: "Total XP", en: "Total XP" })}
+                </p>
               </div>
               <div className="rounded-xl bg-slate-50 p-2.5">
-                <p className="text-base font-extrabold text-slate-900">
+                <p className="text-base font-extrabold tabular-nums text-ink">
                   {completedTotal}/{LIVE_MODULES_TOTAL}
                 </p>
-                <p className="text-[10px] text-slate-500">Modules</p>
+                <p className="text-[11px] text-slate-600">
+                  {t({ mr: "मॉड्यूल्स", semi: "Modules", en: "Modules" })}
+                </p>
               </div>
               <div className="rounded-xl bg-slate-50 p-2.5">
-                <p className="text-base font-extrabold text-slate-900">{quizCorrectTotal}</p>
-                <p className="text-[10px] text-slate-500">MCQs Solved</p>
+                <p className="text-base font-extrabold tabular-nums text-ink">
+                  {quizCorrectTotal}
+                </p>
+                <p className="text-[11px] text-slate-600">
+                  {t({ mr: "बरोबर MCQs", semi: "MCQs Solved", en: "MCQs Solved" })}
+                </p>
               </div>
             </div>
 
@@ -333,23 +488,23 @@ export default function ProfilePage() {
               {badges.map((b) => (
                 <div
                   key={b.id}
-                  className={`rounded-xl border p-2 text-center text-[10px] ${
+                  className={`rounded-xl border p-2 text-center text-[11px] leading-tight ${
                     b.unlocked
                       ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                      : "border-slate-200 bg-slate-50 text-slate-400"
+                      : "border-slate-200 bg-slate-50 text-slate-500"
                   }`}
                 >
                   <div className="text-base">{b.emoji}</div>
-                  <p className="font-bold truncate">{t(b.title)}</p>
+                  <p className="mt-0.5 line-clamp-2 break-words font-bold">{t(b.title)}</p>
                 </div>
               ))}
             </div>
           </CardContent>
         </Card>
 
-        {/* Language, Sync & Install */}
-        <Card className="border-slate-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
+        {/* Language, Install, Cloud Sync & Reset */}
+        <Card className="border-slate-200 bg-white">
+          <CardContent className="space-y-3 p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-700">
                 {t({ mr: "भाषा निवडा", semi: "App Language", en: "App Language" })}
@@ -362,137 +517,295 @@ export default function ProfilePage() {
                 size="sm"
                 variant="outline"
                 onClick={() => void promptInstall()}
-                className="w-full"
+                className="min-h-10 w-full"
               >
                 <Download className="h-4 w-4" />
-                Install Spardha3D App
+                {t({
+                  mr: "स्पर्धा 3D अ‍ॅप इन्स्टॉल करा",
+                  semi: "Spardha3D App Install करा",
+                  en: "Install Spardha3D App",
+                })}
               </Button>
             )}
 
-            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs">
-              <div className="flex items-center gap-2 font-semibold text-slate-700 min-w-0">
+            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs">
+              <div className="flex min-w-0 items-center gap-2 font-semibold text-slate-700">
                 {syncStatus === "synced" ? (
-                  <Cloud className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <Cloud className="h-4 w-4 shrink-0 text-emerald-700" />
+                ) : syncStatus === "error" ? (
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-700" />
                 ) : (
-                  <CloudOff className="h-4 w-4 text-slate-400 shrink-0" />
+                  <CloudOff className="h-4 w-4 shrink-0 text-slate-400" />
                 )}
                 <div className="min-w-0">
-                  <span className="block truncate">Cloud Progress Sync</span>
+                  <span className="block truncate">
+                    {t({
+                      mr: "क्लाउड प्रगती सिंक",
+                      semi: "Cloud Progress Sync",
+                      en: "Cloud Progress Sync",
+                    })}
+                  </span>
                   {syncStatus === "synced" && lastSyncedAt && (
-                    <span className="block text-[10px] text-slate-400">
-                      Auto-saved to Firestore
+                    <span className="block text-[11px] font-normal text-slate-500">
+                      {t({
+                        mr: "Firestore मध्ये ऑटो-सेव्ह",
+                        semi: "Firestore वर auto-saved",
+                        en: "Auto-saved to Firestore",
+                      })}
+                    </span>
+                  )}
+                  {syncStatus === "offline" && (
+                    <span className="block text-[11px] font-normal text-amber-700">
+                      {t({
+                        mr: "इंटरनेट जोडताच सिंक होईल",
+                        semi: "Online आल्यावर sync होईल",
+                        en: "Will sync when back online",
+                      })}
+                    </span>
+                  )}
+                  {syncStatus === "error" && (
+                    <span className="block text-[11px] font-normal text-red-700">
+                      {t({
+                        mr: "सिंक अयशस्वी झाले",
+                        semi: "Sync failed झाले",
+                        en: "Sync failed — try again",
+                      })}
                     </span>
                   )}
                 </div>
               </div>
+
               {syncStatus === "guest" ? (
-                <Link href="/login">
-                  <Badge variant="outline" className="text-[10px] border-blue-200 bg-blue-50 text-blue-700">
-                    Sign in to Sync
+                <Link href="/login" className="shrink-0">
+                  <Badge
+                    variant="outline"
+                    className="min-h-8 border-blue-200 bg-brand-soft px-3 text-[11px] text-brand"
+                  >
+                    {t({
+                      mr: "लॉगिन करून सिंक करा",
+                      semi: "Sign in to Sync",
+                      en: "Sign in to Sync",
+                    })}
                   </Badge>
                 </Link>
+              ) : syncStatus === "syncing" ? (
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-blue-200 bg-brand-soft px-3 text-[11px] font-bold text-brand opacity-80"
+                >
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                  {t({ mr: "सिंक होत आहे…", semi: "Syncing…", en: "Syncing…" })}
+                </button>
               ) : syncStatus === "synced" ? (
                 <button
                   type="button"
                   onClick={() => void syncNow()}
-                  className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 cursor-pointer"
+                  className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-[11px] font-bold text-emerald-700 transition-transform duration-150 ease-out active:scale-[0.97] touch-manipulation"
                 >
-                  <CheckCircle2 className="h-3 w-3" /> Synced
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {t({ mr: "सिंक झाले", semi: "Synced", en: "Synced" })}
+                </button>
+              ) : syncStatus === "offline" ? (
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-3 text-[11px] font-bold text-amber-800"
+                >
+                  <CloudOff className="h-3.5 w-3.5" />
+                  {t({ mr: "ऑफलाइन", semi: "Offline", en: "Offline" })}
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => void syncNow()}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold text-slate-700 cursor-pointer"
+                  className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 text-[11px] font-bold text-red-700 transition-transform duration-150 ease-out active:scale-[0.97] touch-manipulation"
                 >
-                  <RefreshCw className="h-3 w-3" /> Sync
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  {t({ mr: "पुन्हा सिंक", semi: "Retry", en: "Retry" })}
                 </button>
               )}
             </div>
 
-            <div className="border-t border-slate-100 pt-2.5 flex items-center justify-between">
-              <span className="text-xs text-slate-500">Local Progress</span>
-              {confirmReset ? (
-                <div className="flex gap-1.5">
-                  <Button
-                    size="sm"
-                    variant="default"
-                    className="bg-red-600 text-white hover:bg-red-700"
-                    onClick={() => {
-                      resetProgress();
-                      setConfirmReset(false);
-                    }}
-                  >
-                    Confirm Reset
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setConfirmReset(false)}
-                  >
-                    Cancel
-                  </Button>
+            <div className="border-t border-slate-100 pt-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <span className="block text-xs font-medium text-slate-600">
+                    {user
+                      ? t({
+                          mr: "स्थानिक व क्लाउड प्रगती",
+                          semi: "Device & Cloud Progress",
+                          en: "Device & Cloud Progress",
+                        })
+                      : t({
+                          mr: "स्थानिक प्रगती",
+                          semi: "Local Progress",
+                          en: "Local Progress",
+                        })}
+                  </span>
+                  {confirmReset && (
+                    <span className="mt-0.5 block text-[11px] text-red-700">
+                      {user
+                        ? t({
+                            mr: "डिव्हाइस व Firestore वरील तुमची सर्व प्रगती कायमची रीसेट होईल.",
+                            semi: "डिव्हाइस आणि Firestore वरील सर्व progress कायमचे reset होईल.",
+                            en: "This permanently clears your progress on this device and in the cloud.",
+                          })
+                        : t({
+                            mr: "या डिव्हाइसवरील तुमची सर्व प्रगती कायमची रीसेट होईल.",
+                            semi: "या डिव्हाइसवरील सर्व progress कायमचे reset होईल.",
+                            en: "This permanently clears your progress on this device.",
+                          })}
+                    </span>
+                  )}
                 </div>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(true)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-red-600 cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" /> Reset
-                </button>
-              )}
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Course Plan Card */}
-        <Card className="border-slate-200/80 bg-slate-50/70">
-          <CardContent className="flex items-center justify-between gap-3 p-3.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Crown className="h-5 w-5 shrink-0 text-amber-500" />
-              <div className="min-w-0">
-                <p className="truncate text-xs font-extrabold text-slate-900">
-                  Spardha3D 1-Year Pass • ₹{PRICING_CONFIG.allExamPassPrice} (Regular ₹
-                  {PRICING_CONFIG.annualRegularPrice})
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  ₹{PRICING_CONFIG.couponDiscount} off with Ambassador coupon (₹
-                  {PRICING_CONFIG.allExamDiscountedPrice}) • {PRICING_CONFIG.validityDays} Days
-                </p>
+                {confirmReset ? (
+                  <div className="flex shrink-0 gap-2">
+                    <Button
+                      size="sm"
+                      variant="default"
+                      className="bg-red-700 text-white hover:bg-red-800"
+                      onClick={() => {
+                        resetProgress();
+                        setConfirmReset(false);
+                      }}
+                    >
+                      {t({
+                        mr: "रीसेट नक्की करा",
+                        semi: "Confirm Reset",
+                        en: "Confirm Reset",
+                      })}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setConfirmReset(false)}
+                    >
+                      {t({ mr: "रद्द करा", semi: "Cancel", en: "Cancel" })}
+                    </Button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(true)}
+                    className="inline-flex min-h-9 w-fit cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-red-50 hover:text-red-700 touch-manipulation"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    {t({ mr: "रीसेट", semi: "Reset", en: "Reset" })}
+                  </button>
+                )}
               </div>
             </div>
-            <Link href="/pricing" className="shrink-0">
-              <Button size="sm" variant="outline" className="h-8 text-xs">
-                Pricing
-              </Button>
-            </Link>
           </CardContent>
         </Card>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-2 pt-1 text-[11px] font-semibold text-slate-500">
-          <Link href="/about" className="inline-flex items-center gap-1 hover:text-blue-700">
+        {/* Plan Status Card */}
+        {proActive ? (
+          <Card className="border-emerald-200 bg-emerald-50/70">
+            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-2.5">
+                {isAdmin ? (
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                ) : (
+                  <Crown className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                )}
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-emerald-950">
+                    {isAdmin
+                      ? t({
+                          mr: "अ‍ॅडमिन अ‍ॅक्सेस सक्रिय",
+                          semi: "Admin Access Active",
+                          en: "Admin Access Active",
+                        })
+                      : t({
+                          mr: "Spardha3D Pass सक्रिय",
+                          semi: "Spardha3D Pass Active",
+                          en: "Spardha3D Pass Active",
+                        })}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-emerald-800">
+                    {isAdmin
+                      ? t({
+                          mr: "सर्व २४ प्रकरणे व १२ PYQ पेपर्स अनलॉक आहेत.",
+                          semi: "सर्व 24 chapters व 12 PYQ papers unlocked आहेत.",
+                          en: "All 24 chapters and 12 PYQ papers are unlocked.",
+                        })
+                      : t({
+                          mr: `${PRICING_CONFIG.validityDays} दिवस अनलिमिटेड अ‍ॅक्सेस • सर्व २४ प्रकरणे व १२ PYQs`,
+                          semi: `${PRICING_CONFIG.validityDays} Days Unlimited Access • सर्व 24 chapters व 12 PYQs`,
+                          en: `${PRICING_CONFIG.validityDays} days unlimited access • all 24 chapters & 12 PYQs`,
+                        })}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/books"
+                className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-emerald-300 bg-white px-3.5 text-xs font-bold text-emerald-800 transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-emerald-50 touch-manipulation"
+              >
+                {t({ mr: "पुस्तके उघडा", semi: "Open Books", en: "Open Books" })}
+              </Link>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-blue-200/80 bg-brand-soft/60">
+            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <Crown className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold tabular-nums text-ink">
+                    {t({
+                      mr: `Spardha3D १-वर्ष पास • ₹${PRICING_CONFIG.allExamPassPrice} (मूळ ₹${PRICING_CONFIG.annualRegularPrice})`,
+                      semi: `Spardha3D 1-Year Pass • ₹${PRICING_CONFIG.allExamPassPrice} (Regular ₹${PRICING_CONFIG.annualRegularPrice})`,
+                      en: `Spardha3D 1-Year Pass • ₹${PRICING_CONFIG.allExamPassPrice} (Regular ₹${PRICING_CONFIG.annualRegularPrice})`,
+                    })}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug tabular-nums text-slate-600">
+                    {t({
+                      mr: `अ‍ॅम्बेसेडर कूपनने ₹${PRICING_CONFIG.couponDiscount} सूट (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} दिवस`,
+                      semi: `Ambassador coupon ने ₹${PRICING_CONFIG.couponDiscount} off (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} Days`,
+                      en: `₹${PRICING_CONFIG.couponDiscount} off with Ambassador coupon (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} Days`,
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/pricing"
+                className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-ink transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50 touch-manipulation"
+              >
+                {t({ mr: "किंमत पहा", semi: "Pricing", en: "Pricing" })}
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Legal Footer Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-2 pt-1 text-[11px] font-semibold text-slate-600">
+          <Link href="/about" className="inline-flex items-center gap-1 py-1.5 hover:text-brand">
             <Info className="h-3 w-3" />
-            About
+            {t({ mr: "आमच्याबद्दल", semi: "About", en: "About" })}
           </Link>
-          <Link href="/contact" className="hover:text-blue-700">
-            Contact
+          <Link href="/contact" className="py-1.5 hover:text-brand">
+            {t({ mr: "संपर्क", semi: "Contact", en: "Contact" })}
           </Link>
-          <Link href="/pricing" className="hover:text-blue-700">
-            Pricing
+          <Link href="/pricing" className="py-1.5 hover:text-brand">
+            {t({ mr: "किंमत", semi: "Pricing", en: "Pricing" })}
           </Link>
-          <Link href="/privacy" className="inline-flex items-center gap-1 hover:text-blue-700">
+          <Link
+            href="/privacy"
+            className="inline-flex items-center gap-1 py-1.5 hover:text-brand"
+          >
             <ShieldCheck className="h-3 w-3" />
-            Privacy
+            {t({ mr: "गोपनीयता", semi: "Privacy", en: "Privacy" })}
           </Link>
-          <Link href="/terms" className="hover:text-blue-700">
-            Terms
+          <Link href="/terms" className="py-1.5 hover:text-brand">
+            {t({ mr: "अटी व शर्ती", semi: "Terms", en: "Terms" })}
           </Link>
-          <Link href="/refund" className="hover:text-blue-700">
-            Refund Policy
+          <Link href="/refund" className="py-1.5 hover:text-brand">
+            {t({ mr: "परतावा धोरण", semi: "Refund Policy", en: "Refund Policy" })}
           </Link>
-          <Link href="/shipping" className="hover:text-blue-700">
-            Delivery
+          <Link href="/shipping" className="py-1.5 hover:text-brand">
+            {t({ mr: "डिलिव्हरी", semi: "Delivery", en: "Delivery" })}
           </Link>
         </div>
       </div>
