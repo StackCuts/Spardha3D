@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2, LockOpen, RefreshCw, Tag } from "lucide-react";
+import {
+  CheckCircle2,
+  Loader2,
+  LockOpen,
+  RefreshCw,
+  ShieldCheck,
+  Tag,
+  WifiOff,
+} from "lucide-react";
+import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -53,7 +62,8 @@ function loadRazorpayCheckoutScript(): Promise<boolean> {
 export default function UpgradePage() {
   const { t } = useLanguage();
   const { stage, profile } = useDemoState();
-  const { user, getIdToken, refreshUserState } = useAuth();
+  const { user, authReady, isAdmin, getIdToken, refreshUserState } = useAuth();
+  const { isOnline } = usePwaInstall();
 
   const [couponInput, setCouponInput] = useState<string | null>(null);
   const [appliedCode, setAppliedCode] = useState("");
@@ -71,11 +81,22 @@ export default function UpgradePage() {
   const regularPrice = PRICING_CONFIG.annualRegularPrice;
   const basePrice = PRICING_CONFIG.allExamPassPrice;
   const finalPrice = Math.max(1, basePrice - appliedDiscount);
-  const isProUnlocked = stage === "paid_pro" || paidPreview;
+  const isProUnlocked = stage === "paid_pro" || isAdmin || paidPreview;
+  const isAdminView = isAdmin && !paidPreview;
 
   const handleApplyCoupon = async (overrideCode?: string) => {
     const code = (overrideCode ?? coupon).trim().toUpperCase();
     if (!code) return;
+    if (!isOnline) {
+      setCouponError(
+        t({
+          mr: "कूपन तपासण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.",
+          semi: "Coupon check करण्यासाठी internet connection आवश्यक आहे.",
+          en: "An internet connection is required to verify a coupon.",
+        }),
+      );
+      return;
+    }
     if (overrideCode !== undefined) {
       setCouponInput(code);
     }
@@ -99,7 +120,15 @@ export default function UpgradePage() {
       if (!res.ok || !json.valid) {
         setAppliedCode("");
         setAppliedDiscount(0);
-        setCouponError(json.reason ?? json.error ?? "Invalid coupon code.");
+        setCouponError(
+          json.reason ??
+            json.error ??
+            t({
+              mr: "अवैध कूपन कोड. कृपया पुन्हा तपासा.",
+              semi: "Invalid coupon code. कृपया पुन्हा तपासा.",
+              en: "Invalid coupon code.",
+            }),
+        );
         return;
       }
       const discount = Number(json.discountRupees ?? PRICING_CONFIG.couponDiscount);
@@ -114,7 +143,13 @@ export default function UpgradePage() {
         }),
       );
     } catch {
-      setCouponError("Unable to verify coupon right now. Check your internet connection.");
+      setCouponError(
+        t({
+          mr: "सध्या कूपन तपासता आले नाही. इंटरनेट कनेक्शन तपासा.",
+          semi: "आत्ता coupon verify करता आले नाही. Internet connection तपासा.",
+          en: "Unable to verify coupon right now. Check your internet connection.",
+        }),
+      );
     } finally {
       setCheckingCoupon(false);
     }
@@ -122,11 +157,27 @@ export default function UpgradePage() {
 
   const handleRazorpayPay = async () => {
     setPayError(null);
+    if (!isOnline) {
+      setPayError(
+        t({
+          mr: "पेमेंट सुरू करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.",
+          semi: "Payment सुरू करण्यासाठी internet connection आवश्यक आहे.",
+          en: "An internet connection is required to start checkout.",
+        }),
+      );
+      return;
+    }
     setPayBusy(true);
     try {
       const token = await getIdToken();
       if (!token || !user) {
-        setPayError("Please sign in with Google before purchasing.");
+        setPayError(
+          t({
+            mr: "खरेदी करण्यापूर्वी कृपया Google अकाउंटने लॉगिन करा.",
+            semi: "खरेदी करण्यापूर्वी कृपया Google ने sign in करा.",
+            en: "Please sign in with Google before purchasing.",
+          }),
+        );
         setPayBusy(false);
         return;
       }
@@ -152,12 +203,23 @@ export default function UpgradePage() {
       };
 
       if (!orderRes.ok || !orderJson.orderId || !orderJson.keyId) {
-        throw new Error(orderJson.error ?? "Failed to initiate Razorpay order.");
+        throw new Error(
+          orderJson.error ??
+            t({
+              mr: "Razorpay ऑर्डर सुरू करता आली नाही.",
+              semi: "Razorpay order सुरू करता आली नाही.",
+              en: "Failed to initiate Razorpay order.",
+            }),
+        );
       }
 
       if (!loaded || !window.Razorpay) {
         throw new Error(
-          "Could not load Razorpay Checkout. Check your internet connection and try again.",
+          t({
+            mr: "Razorpay Checkout लोड झाले नाही. इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.",
+            semi: "Razorpay Checkout load झाले नाही. Internet तपासून पुन्हा try करा.",
+            en: "Could not load Razorpay Checkout. Check your internet connection and try again.",
+          }),
         );
       }
 
@@ -195,7 +257,11 @@ export default function UpgradePage() {
             if (!verifyRes.ok || !verifyJson.ok) {
               throw new Error(
                 verifyJson.error ??
-                  "Payment captured — verification pending. Please reopen Profile in 10 seconds.",
+                  t({
+                    mr: "पेमेंट पूर्ण झाले — पडताळणी प्रलंबित आहे. कृपया १० सेकंदांनी प्रोफाइल पुन्हा उघडा.",
+                    semi: "Payment captured झाले — verification pending आहे. कृपया १० सेकंदांनी Profile पुन्हा उघडा.",
+                    en: "Payment captured — verification pending. Please reopen Profile in 10 seconds.",
+                  }),
               );
             }
             await refreshUserState();
@@ -204,7 +270,11 @@ export default function UpgradePage() {
             setPayError(
               err instanceof Error
                 ? err.message
-                : "Payment confirmation delayed. Check Profile in a moment.",
+                : t({
+                    mr: "पेमेंट पडताळणीस उशीर होत आहे. थोड्या वेळाने प्रोफाइल तपासा.",
+                    semi: "Payment confirmation ला उशीर होत आहे. थोड्या वेळाने Profile तपासा.",
+                    en: "Payment confirmation delayed. Check Profile in a moment.",
+                  }),
             );
           } finally {
             setPayBusy(false);
@@ -215,14 +285,27 @@ export default function UpgradePage() {
       rzp.on("payment.failed", (evt) => {
         setPayBusy(false);
         setPayError(
-          evt.error?.description ?? "Payment was not completed. No charges were confirmed.",
+          evt.error?.description ??
+            t({
+              mr: "पेमेंट पूर्ण झाले नाही. कोणतेही पैसे कापल्याची नोंद नाही.",
+              semi: "Payment पूर्ण झाले नाही. कोणतेही charge confirm झाले नाही.",
+              en: "Payment was not completed. No charges were confirmed.",
+            }),
         );
       });
 
       rzp.open();
     } catch (err) {
       setPayBusy(false);
-      setPayError(err instanceof Error ? err.message : "Could not start checkout.");
+      setPayError(
+        err instanceof Error
+          ? err.message
+          : t({
+              mr: "चेकआउट सुरू करता आले नाही.",
+              semi: "Checkout सुरू करता आले नाही.",
+              en: "Could not start checkout.",
+            }),
+      );
     }
   };
 
@@ -236,28 +319,66 @@ export default function UpgradePage() {
       })}
     >
       <div className="space-y-4 p-4">
-        <Card className="border-blue-200 bg-white">
-          <CardContent className="p-5 space-y-4">
+        <Card
+          className={`bg-white shadow-none ${
+            authReady && isProUnlocked ? "border-emerald-200" : "border-blue-200"
+          }`}
+        >
+          <CardContent className="space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge variant="default">Spardha3D 1-Year All-Exam Pass</Badge>
-              <span className="text-xs font-semibold text-slate-500">
-                {PRICING_CONFIG.allExamPassValidity}
+              {authReady && isProUnlocked ? (
+                <Badge variant="success">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  {isAdminView
+                    ? t({
+                        mr: "अ‍ॅडमिन अ‍ॅक्सेस सक्रिय",
+                        semi: "Admin Access Active",
+                        en: "Admin Access Active",
+                      })
+                    : t({
+                        mr: "स्पर्धा पास सक्रिय",
+                        semi: "1-Year Pass Active",
+                        en: "1-Year Pass Active",
+                      })}
+                </Badge>
+              ) : (
+                <Badge variant="default">
+                  {t({
+                    mr: "स्पर्धा 3D १-वर्ष ऑल-एक्झाम पास",
+                    semi: "Spardha3D 1-Year All-Exam Pass",
+                    en: "Spardha3D 1-Year All-Exam Pass",
+                  })}
+                </Badge>
+              )}
+              <span className="text-xs font-semibold text-slate-600 tabular-nums">
+                {t({
+                  mr: `सक्रिय झाल्यापासून ${PRICING_CONFIG.validityDays} दिवस अमर्याद प्रवेश`,
+                  semi: `${PRICING_CONFIG.validityDays} Days (1 Year) Unlimited Access`,
+                  en: PRICING_CONFIG.allExamPassValidity,
+                })}
               </span>
             </div>
 
-            <div className="flex items-baseline gap-2">
-              <span className="text-base font-bold text-slate-400 line-through">
+            <div className="flex items-baseline gap-2 tabular-nums">
+              <span className="text-base font-bold text-slate-500 line-through">
                 ₹{regularPrice}
               </span>
               {appliedDiscount > 0 && (
-                <span className="text-sm font-semibold text-slate-400 line-through">
+                <span className="text-sm font-semibold text-slate-500 line-through">
                   ₹{basePrice}
                 </span>
               )}
               <span className="text-3xl font-extrabold text-slate-900">
                 ₹{finalPrice}
               </span>
-              <span className="text-xs text-slate-500">/ {PRICING_CONFIG.validityDays} Days</span>
+              <span className="text-xs font-medium text-slate-600">
+                /{" "}
+                {t({
+                  mr: `${PRICING_CONFIG.validityDays} दिवस`,
+                  semi: `${PRICING_CONFIG.validityDays} Days`,
+                  en: `${PRICING_CONFIG.validityDays} Days`,
+                })}
+              </span>
             </div>
 
             <ul className="space-y-1.5 text-xs text-slate-600">
@@ -295,72 +416,127 @@ export default function UpgradePage() {
               </li>
             </ul>
 
-            {/* Ambassador Coupon Code */}
-            <div className="pt-2">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                <Tag className="h-3.5 w-3.5 text-orange-500" />
-                {t({
-                  mr: `अँबेसेडर कूपन कोड टाका (₹${PRICING_CONFIG.couponDiscount} सूट — उदा. SPARDHA50)`,
-                  semi: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
-                  en: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
-                })}
-              </label>
-              <div className="mt-1.5 flex gap-2">
-                <input
-                  type="text"
-                  value={coupon}
-                  onChange={(e) => {
-                    const next = e.target.value.toUpperCase();
-                    setCouponInput(next);
-                    if (appliedCode && next.trim() !== appliedCode) {
-                      setAppliedCode("");
-                      setAppliedDiscount(0);
-                      setCouponMsg("");
-                    }
-                    setCouponError("");
-                  }}
-                  placeholder="e.g. SPARDHA50"
-                  className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm uppercase focus:border-blue-600 focus:outline-none"
-                />
-                <Button
-                  type="button"
-                  variant="secondary"
-                  disabled={checkingCoupon || !coupon.trim()}
-                  onClick={() => void handleApplyCoupon()}
-                >
-                  {checkingCoupon ? "..." : "Apply"}
-                </Button>
+            {!isOnline && !isProUnlocked && (
+              <div
+                role="status"
+                className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900"
+              >
+                <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                <span>
+                  {t({
+                    mr: "तुम्ही सध्या ऑफलाइन आहात. कूपन तपासण्यासाठी व पेमेंट पूर्ण करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.",
+                    semi: "तुम्ही सध्या offline आहात. Coupon verify व payment करण्यासाठी internet connection आवश्यक आहे.",
+                    en: "You are offline. An internet connection is required to verify coupons and complete payment.",
+                  })}
+                </span>
               </div>
-              {!appliedCode && coupon.trim().toUpperCase() !== "SPARDHA50" && (
-                <div className="mt-2 flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={checkingCoupon}
-                    onClick={() => void handleApplyCoupon("SPARDHA50")}
-                    className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-orange-800 hover:bg-orange-100 cursor-pointer disabled:opacity-60"
-                  >
-                    <Tag className="h-3 w-3" />
-                    {t({
-                      mr: `१-टॅप: SPARDHA50 वापरा (₹${PRICING_CONFIG.couponDiscount} सूट)`,
-                      semi: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
-                      en: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
-                    })}
-                  </button>
-                </div>
-              )}
-              {couponMsg && (
-                <p className="mt-1.5 text-xs font-semibold text-emerald-700">
-                  {couponMsg}
-                </p>
-              )}
-              {couponError && (
-                <p className="mt-1.5 text-xs font-semibold text-red-600">
-                  {couponError}
-                </p>
-              )}
-            </div>
+            )}
 
-            {!user ? (
+            {/* Ambassador Coupon Code — hidden for Pro/Admin accounts */}
+            {authReady && !isProUnlocked && (
+              <div className="pt-2">
+                <label
+                  htmlFor="upgrade-coupon-input"
+                  className="flex items-center gap-1.5 text-xs font-bold text-slate-700 tabular-nums"
+                >
+                  <Tag className="h-3.5 w-3.5 text-saffron-cta" />
+                  {t({
+                    mr: `अँबेसेडर कूपन कोड टाका (₹${PRICING_CONFIG.couponDiscount} सूट — उदा. SPARDHA50)`,
+                    semi: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
+                    en: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
+                  })}
+                </label>
+                <div className="mt-1.5 flex gap-2">
+                  <input
+                    id="upgrade-coupon-input"
+                    type="text"
+                    value={coupon}
+                    disabled={checkingCoupon || payBusy || !isOnline}
+                    autoComplete="off"
+                    spellCheck={false}
+                    onChange={(e) => {
+                      const next = e.target.value.toUpperCase();
+                      setCouponInput(next);
+                      if (appliedCode && next.trim() !== appliedCode) {
+                        setAppliedCode("");
+                        setAppliedDiscount(0);
+                        setCouponMsg("");
+                      }
+                      setCouponError("");
+                    }}
+                    placeholder="SPARDHA50"
+                    className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base uppercase text-slate-900 placeholder:text-slate-400 focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-action/20 disabled:bg-slate-50 disabled:text-slate-500 sm:text-sm"
+                  />
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={checkingCoupon || payBusy || !isOnline || !coupon.trim()}
+                    onClick={() => void handleApplyCoupon()}
+                  >
+                    {checkingCoupon ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        {t({
+                          mr: "तपासत आहे…",
+                          semi: "Checking…",
+                          en: "Checking…",
+                        })}
+                      </>
+                    ) : (
+                      t({
+                        mr: "लागू करा",
+                        semi: "Apply",
+                        en: "Apply",
+                      })
+                    )}
+                  </Button>
+                </div>
+                {!appliedCode && coupon.trim().toUpperCase() !== "SPARDHA50" && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={checkingCoupon || payBusy || !isOnline}
+                      onClick={() => void handleApplyCoupon("SPARDHA50")}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-orange-200 bg-saffron-soft px-3 py-1.5 text-xs font-bold text-saffron-hover tabular-nums transition-[background-color,transform] duration-150 ease-out hover:bg-orange-100 active:scale-[0.97] cursor-pointer touch-manipulation disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <Tag className="h-3.5 w-3.5 shrink-0" />
+                      {t({
+                        mr: `१-टॅप: SPARDHA50 वापरा (₹${PRICING_CONFIG.couponDiscount} सूट)`,
+                        semi: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
+                        en: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
+                      })}
+                    </button>
+                  </div>
+                )}
+                {couponMsg && (
+                  <p
+                    role="status"
+                    className="mt-1.5 text-xs font-semibold text-emerald-700 tabular-nums"
+                  >
+                    {couponMsg}
+                  </p>
+                )}
+                {couponError && (
+                  <p role="alert" className="mt-1.5 text-xs font-semibold text-red-700">
+                    {couponError}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {!authReady ? (
+              <div
+                role="status"
+                className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-slate-600"
+              >
+                <Loader2 className="h-4 w-4 animate-spin text-brand-action" />
+                {t({
+                  mr: "अकाउंट स्टेटस तपासत आहे…",
+                  semi: "Account status check करत आहे…",
+                  en: "Checking account status…",
+                })}
+              </div>
+            ) : !user ? (
               <div className="space-y-2.5 pt-1">
                 <p className="text-xs font-medium text-slate-600">
                   {t({
@@ -376,30 +552,56 @@ export default function UpgradePage() {
                       window.sessionStorage.setItem("spardha3d_post_login_next", "/upgrade");
                     }
                   }}
-                  className="block"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-saffron-cta px-6 text-base font-semibold text-white tabular-nums transition-[background-color,transform] duration-150 ease-out hover:bg-saffron-hover active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 touch-manipulation"
                 >
-                  <Button size="lg" variant="accent" className="w-full">
-                    <LockOpen className="h-4 w-4" />
-                    {t({
-                      mr: "लॉगिन करा व ₹" + finalPrice + " भरा",
-                      semi: "Login to Pay ₹" + finalPrice,
-                      en: "Login to Pay ₹" + finalPrice,
-                    })}
-                  </Button>
+                  <LockOpen className="h-4 w-4 shrink-0" />
+                  {t({
+                    mr: `लॉगिन करा व ₹${finalPrice} भरा`,
+                    semi: `Login to Pay ₹${finalPrice}`,
+                    en: `Login to Pay ₹${finalPrice}`,
+                  })}
                 </Link>
               </div>
             ) : isProUnlocked ? (
-              <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
-                <p className="text-xs font-bold text-emerald-900">
-                  Pro Unlocked!
+              <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
+                  <p className="text-sm font-bold text-emerald-900">
+                    {isAdminView
+                      ? t({
+                          mr: "अ‍ॅडमिन अ‍ॅक्सेस सक्रिय!",
+                          semi: "Admin Access Active!",
+                          en: "Admin Access Active!",
+                        })
+                      : t({
+                          mr: "स्पर्धा पास अनलॉक झाला!",
+                          semi: "Pro Pass Unlocked!",
+                          en: "Pro Unlocked!",
+                        })}
+                  </p>
+                </div>
+                <p className="text-xs leading-relaxed text-emerald-800">
+                  {isAdminView
+                    ? t({
+                        mr: "तुम्ही अ‍ॅडमिन खात्याने लॉगिन केले आहे. सर्व २४ प्रकरणे, शॉर्टकट नोट्स आणि PYQ पेपर्स पूर्ण अनलॉक आहेत — पेमेंट करण्याची आवश्यकता नाही.",
+                        semi: "तुम्ही Admin account ने लॉगिन आहात. सर्व २४ प्रकरणे, शॉर्टकट नोट्स आणि PYQ पेपर्स पूर्ण अनलॉक आहेत — payment करण्याची गरज नाही.",
+                        en: "You are signed in with an Admin account. All 24 chapters, shortcut notes, and PYQ papers are unlocked — no payment needed.",
+                      })
+                    : t({
+                        mr: "तुमचा Spardha3D १-वर्ष ऑल-एक्झाम पास सक्रिय झाला आहे. सर्व २४ प्रकरणे, नोट्स आणि PYQ पेपर्स अनलॉक आहेत!",
+                        semi: "तुमचा Spardha3D 1-Year Pass सक्रिय झाला आहे. सर्व २४ प्रकरणे, Notes आणि PYQ पेपर्स अनलॉक आहेत!",
+                        en: "Your Spardha3D 1-Year All-Exam Pass is active. All 24 chapters, shortcut notes, and PYQ papers are unlocked!",
+                      })}
                 </p>
-                <p className="text-xs text-emerald-800">
-                  तुमचा Spardha3D 1-Year Pass सक्रिय झाला आहे. सर्व २४ प्रकरणे आणि PYQ पेपर्स अनलॉक आहेत!
-                </p>
-                <Link href="/home" className="block">
-                  <Button size="default" variant="default" className="w-full">
-                    Go to Pro Home Screen →
-                  </Button>
+                <Link
+                  href="/home"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-action px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-brand active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 touch-manipulation"
+                >
+                  {t({
+                    mr: "होम स्क्रीनवर जा →",
+                    semi: "Go to Pro Home Screen →",
+                    en: "Go to Pro Home Screen →",
+                  })}
                 </Link>
               </div>
             ) : (
@@ -415,23 +617,27 @@ export default function UpgradePage() {
                     </span>
                     <button
                       type="button"
-                      disabled={syncingAccount}
+                      disabled={syncingAccount || !isOnline}
                       onClick={() => {
                         setSyncingAccount(true);
                         void refreshUserState().finally(() => setSyncingAccount(false));
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2 py-1 font-bold text-amber-900 hover:bg-amber-100 cursor-pointer disabled:opacity-60"
+                      className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer touch-manipulation disabled:opacity-60"
                     >
-                      <RefreshCw className={`h-3 w-3 ${syncingAccount ? "animate-spin" : ""}`} />
-                      Retry
+                      <RefreshCw className={`h-3.5 w-3.5 ${syncingAccount ? "animate-spin" : ""}`} />
+                      {t({
+                        mr: "पुन्हा तपासा",
+                        semi: "Retry",
+                        en: "Retry",
+                      })}
                     </button>
                   </div>
                 )}
                 <Button
                   size="lg"
                   variant="accent"
-                  className="w-full"
-                  disabled={payBusy}
+                  className="w-full tabular-nums"
+                  disabled={payBusy || !isOnline}
                   onClick={() => void handleRazorpayPay()}
                 >
                   {payBusy ? (
@@ -440,8 +646,16 @@ export default function UpgradePage() {
                     <LockOpen className="h-4 w-4" />
                   )}
                   {payBusy
-                    ? "Opening Razorpay…"
-                    : `Pay ₹${finalPrice} via UPI / Card`}
+                    ? t({
+                        mr: "Razorpay उघडत आहे…",
+                        semi: "Razorpay उघडत आहे…",
+                        en: "Opening Razorpay…",
+                      })
+                    : t({
+                        mr: `UPI / कार्डने ₹${finalPrice} भरा`,
+                        semi: `Pay ₹${finalPrice} via UPI / Card`,
+                        en: `Pay ₹${finalPrice} via UPI / Card`,
+                      })}
                 </Button>
               </div>
             )}
@@ -455,8 +669,12 @@ export default function UpgradePage() {
               </p>
             )}
 
-            <p className="text-center text-[11px] text-slate-500">
-              1-Time Payment • Zero Auto-Renewal • Instant Digital Activation
+            <p className="text-center text-[11px] font-medium text-slate-600">
+              {t({
+                mr: "एकदाच पेमेंट • ऑटो-रिन्यूअल नाही • तात्काळ डिजिटल सक्रियता",
+                semi: "1-Time Payment • Zero Auto-Renewal • तात्काळ सक्रिय",
+                en: "1-Time Payment • Zero Auto-Renewal • Instant Digital Activation",
+              })}
             </p>
           </CardContent>
         </Card>
