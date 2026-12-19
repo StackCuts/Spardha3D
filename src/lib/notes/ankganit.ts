@@ -528,6 +528,139 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/lcm-hcf/",
   },
   {
+    chapterId: "indices-surds",
+    bookId: "ankganit",
+    chapterNumber: 5,
+    title: {
+      mr: "घातांक व करणी — ८ नियम, अनंत करणी, परिमेयीकरण व तुलना नोट्स",
+      semi: "Indices & Surds — Index Laws, Infinite Surds & Ranking Notes",
+      en: "Indices & Surds Quick-Revision Exam Notes",
+    },
+    weightageMarks: "2–4 Marks High-Scoring",
+    examProbabilityLabel: {
+      mr: "MPSC Combine, पोलीस भरती व TCS मध्ये अनंत करणी, पाया समान समीकरणे व करणी तुलना हमखास विचारतात",
+      semi: "2–4 marks in MPSC Combine & TCS via Nested Roots, Base Matching & Surd Ranking",
+      en: "High-frequency MPSC and TCS exam questions",
+    },
+    blueprintSummary: {
+      mr: "पाया समान असल्यास गुणाकारात घात जोडा व भागाकारात वजा करा; अनंत √(n(n+1)±...) मध्ये '+' ला मोठा व '−' ला लहान अवयव घ्या; करणी तुलनेसाठी मुळांचा LCM गुणून पूर्ण संख्या बनवा.",
+      semi: "Equalize bases for exponent laws; factor k = n(n+1) for infinite +/− surds; multiply root powers by LCM to rank radicals cleanly.",
+      en: "Match bases, factor infinite +/− surds, and use LCM power scaling to rank radicals.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "is-laws",
+        title: {
+          mr: "घातांकाचे मुख्य नियम व कंस सापळा",
+          semi: "Core Index Laws & Bracket Trap",
+          en: "Exponent Laws & Parentheses Rule",
+        },
+        latex:
+          "\\begin{gathered} a^m\\cdot a^n=a^{m+n},\\; a^0=1,\\; \\left(\\tfrac{a}{b}\\right)^{-n}=\\left(\\tfrac{b}{a}\\right)^n \\\\[4pt] (a^m)^n = a^{mn} \\;\\neq\\; a^{(m^n)} \\end{gathered}",
+        note: {
+          mr: "ऋण घातासाठी अंश–छेद उलटा आणि शून्य घात नेहमी 1 ठेवा. कंस (2³)² = 2⁶ ≠ 2^(3²) = 2⁹!",
+          semi: "Flip fraction for negative power; a⁰ = 1. Watch bracket trap: (2³)² = 64 vs 2^(3²) = 512!",
+          en: "Flip fraction to remove negative exponent; mind bracket precedence.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "is-inf",
+        title: {
+          mr: "अनंत करणी (+/−/×) व मर्यादित (n वेळा) नियम",
+          semi: "Infinite (+ / − / ×) & Finite Nested Surds",
+          en: "Nested Surd Shortcuts",
+        },
+        latex:
+          "\\begin{gathered} \\sqrt{n(n\\!+\\!1)\\pm\\dots} \\Rightarrow (+)\\; n\\!+\\!1,\\; (-)\\; n \\\\[4pt] \\sqrt{p\\sqrt{p\\dots\\infty}}=p \\quad|\\quad \\text{Finite } n: \\; p^{\\frac{2^n-1}{2^n}} \\end{gathered}",
+        note: {
+          mr: "लगतचे अवयव नसल्यास (√(4k+1)±1)/2 वापरा; मर्यादित प्रश्नात '∞' नसल्यास (2ⁿ−1)/2ⁿ घात लिहा!",
+          semi: "Use (√(4k+1)±1)/2 if k is not n(n+1); for finite n roots without ∞, always use (2ⁿ−1)/2ⁿ!",
+          en: "Distinguish infinite product roots from finite n-radical chains.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "is-comp",
+        title: {
+          mr: "परिमेयीकरण, मिश्र करणी व करणी तुलना",
+          semi: "Rationalization, Compound Root & LCM Ranking",
+          en: "Rationalization & Surd Comparison",
+        },
+        latex:
+          "\\begin{gathered} \\sqrt{(x+y)\\pm 2\\sqrt{xy}}=\\sqrt{x}\\pm\\sqrt{y}\\;(x>y) \\\\[4pt] \\sqrt[n]{a},\\sqrt[m]{b} \\xrightarrow{\\times\\mathrm{LCM}(n,m)} a^{L/n},\\; b^{L/m} \\end{gathered}",
+        note: {
+          mr: "आतल्या करणीबाहेर '2' आणून बेरीज=x+y, गुणाकार=xy शोधा; करणी तुलनेत मुळांचा LCM गुणून मोठेपणा ठरवा.",
+          semi: "Pull out '2' before inner root to split S=x+y, P=xy; scale fractional indices by LCM(roots) to compare.",
+          en: "Extract factor 2 for compound roots; scale powers by LCM to rank surds.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "is-m1",
+        wrong: {
+          mr: "(2³)² आणि 2^(3²) समान मानणे किंवा a⁰ = 0 आणि 5⁻¹ = −5 समजणे",
+          semi: "Confusing (2³)² with 2^(3²), or writing a⁰ = 0 and 5⁻¹ = −5",
+          en: "Equating (aᵐ)ⁿ with a^(mⁿ) or turning negative powers into negative numbers",
+        },
+        right: {
+          mr: "(2³)² = 2⁶ = 64, पण 2^(3²) = 2⁹ = 512! तसेच a⁰ = 1 आणि 5⁻¹ = 1/5 असते.",
+          semi: "(2³)² = 64 whereas 2^(3²) = 512; a⁰ = 1 and negative power flips reciprocal (1/5).",
+          en: "Respect brackets, use a⁰ = 1, and convert a⁻ⁿ to 1/aⁿ.",
+        },
+      },
+      {
+        id: "is-m2",
+        wrong: {
+          mr: "मर्यादित √(7√(7√7)) चे उत्तर थेट 7 लिहिणे (अनंत '∞' समजून)",
+          semi: "Answering 7 directly for finite √(7√(7√7)) as if it continued infinitely",
+          en: "Confusing finite nested radicals with infinite product chains",
+        },
+        right: {
+          mr: "'... ∞' टिंब नसल्यास मर्यादित सूत्र लावा: n=3 असल्याने 7^((2³−1)/2³) = 7^(7/8)!",
+          semi: "Without '...∞', count the n=3 radicals and write 7^((2³−1)/2³) = 7^(7/8)!",
+          en: "Use p^((2ⁿ−1)/2ⁿ) whenever the radical chain is finite.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "is-ex1",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "√2, ³√3 आणि ⁴√5 यांपैकी सर्वात मोठी करणी कोणती?",
+          semi: "Find the largest surd among √2, ³√3, and ⁴√5.",
+          en: "Determine the largest among √2, ³√3, and ⁴√5.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: मुळांची संख्या 2, 3, 4 यांचा LCM = 12 काढा आणि प्रत्येक घाताला 12 ने गुणा.",
+              semi: "Step 1: Compute LCM(2, 3, 4) = 12 and raise each surd to the 12th power.",
+              en: "Step 1: Multiply each fractional index by LCM(2,3,4) = 12.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: 2⁶ = 64, 3⁴ = 81 आणि 5³ = 125 मिळतात; यात 125 सर्वात मोठा असल्याने ⁴√5 सर्वात मोठी!",
+              semi: "Step 2: Compare 2⁶=64, 3⁴=81, 5³=125 ⇒ max 125 gives ⁴√5!",
+              en: "Step 2: 125 is greatest, so ⁴√5 is largest.",
+            },
+            latex: "2^6 = 64 < 3^4 = 81 < 5^3 = 125 \\implies \\sqrt[4]{5}\\text{ सर्वात मोठी}",
+          },
+        ],
+        finalAnswer: { mr: "⁴√५", semi: "⁴√5", en: "⁴√5" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/indices-surds/",
+  },
+  {
     chapterId: "averages",
     bookId: "ankganit",
     chapterNumber: 6,

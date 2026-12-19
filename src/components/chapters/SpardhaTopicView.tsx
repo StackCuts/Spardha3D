@@ -21,6 +21,7 @@ import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
 import { CubesDiceLab } from "@/components/chapters/CubesDiceLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { FractionsDecimalsLab } from "@/components/chapters/FractionsDecimalsLab";
+import { IndicesSurdsLab } from "@/components/chapters/IndicesSurdsLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
 import { LcmHcfLab } from "@/components/chapters/LcmHcfLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
@@ -168,13 +169,14 @@ export function SpardhaTopicView({
   const isNumberSystem = chapter.id === "number-system";
   const isFractionsDecimals = chapter.id === "fractions-decimals";
   const isLcmHcf = chapter.id === "lcm-hcf";
+  const isIndicesSurds = chapter.id === "indices-surds";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isLcmHcf && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isLcmHcf && !isIndicesSurds && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -247,6 +249,8 @@ export function SpardhaTopicView({
           <FractionsDecimalsLab chapter={chapter} />
         ) : isLcmHcf ? (
           <LcmHcfLab chapter={chapter} />
+        ) : isIndicesSurds ? (
+          <IndicesSurdsLab chapter={chapter} />
         ) : (
           <>
             {isFoundation && <FoundationDivisibilityMiniLab />}
