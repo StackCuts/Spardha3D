@@ -13,6 +13,7 @@ import {
 import { AppShell } from "@/components/shell/AppShell";
 import { Card, CardContent } from "@/components/ui/card";
 import { isChapterUnlocked, isProUser } from "@/lib/access";
+import { useAuth } from "@/lib/auth-context";
 import { type BookId, SPARDHA_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
@@ -27,7 +28,8 @@ export function BookNotesIndexView({
 }) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
-  const proActive = isProUser(stage);
+  const { isAdmin } = useAuth();
+  const proActive = isAdmin || isProUser(stage);
   const book = SPARDHA_BOOKS.find((b) => b.id === bookId) ?? SPARDHA_BOOKS[0];
   const isAnkganit = bookId === "ankganit";
 
@@ -57,7 +59,7 @@ export function BookNotesIndexView({
             isAnkganit
               ? "from-indigo-700 via-blue-700 to-sky-600"
               : "from-emerald-700 via-teal-700 to-cyan-600"
-          } p-4 text-white shadow-md`}
+          } p-4 text-white`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
@@ -96,7 +98,7 @@ export function BookNotesIndexView({
             href="/books/notes/ankganit"
             className={`rounded-xl border px-3 py-2 text-center text-xs font-extrabold transition-colors ${
               isAnkganit
-                ? "border-indigo-700 bg-indigo-700 text-white shadow-2xs"
+                ? "border-indigo-700 bg-indigo-700 text-white"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
@@ -110,7 +112,7 @@ export function BookNotesIndexView({
             href="/books/notes/buddhimatta"
             className={`rounded-xl border px-3 py-2 text-center text-xs font-extrabold transition-colors ${
               !isAnkganit
-                ? "border-emerald-700 bg-emerald-700 text-white shadow-2xs"
+                ? "border-emerald-700 bg-emerald-700 text-white"
                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             }`}
           >
@@ -125,7 +127,7 @@ export function BookNotesIndexView({
         {/* Chapter-Wise Notes Cards */}
         <div className="space-y-2.5">
           {notes.map((note) => {
-            const unlocked = isChapterUnlocked(note.chapterId, stage);
+            const unlocked = isAdmin || isChapterUnlocked(note.chapterId, stage);
             const href = unlocked
               ? `/books/notes/${bookId}/${note.chapterId}`
               : "/upgrade";
@@ -133,9 +135,9 @@ export function BookNotesIndexView({
             return (
               <Link key={note.chapterId} href={href} className="block group">
                 <Card
-                  className={`border-slate-200/90 transition-all ${
+                  className={`border-slate-200/90 transition-colors ${
                     unlocked
-                      ? "bg-white hover:border-blue-300 hover:shadow-sm"
+                      ? "bg-white hover:border-blue-300"
                       : "bg-slate-50/85 hover:border-amber-300"
                   }`}
                 >

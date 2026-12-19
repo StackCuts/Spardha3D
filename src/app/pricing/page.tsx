@@ -2,13 +2,12 @@ import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { PublicHeader } from "@/components/shell/PublicHeader";
 import { PublicFooter } from "@/components/shell/PublicFooter";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { PRICING_CONFIG } from "@/lib/site-config";
+import { PRICING_CONFIG, SITE_CONFIG } from "@/lib/site-config";
 
 export default function PricingPage() {
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50">
+    <div className="min-h-dvh flex flex-col bg-canvas">
       <PublicHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 space-y-6">
         <div className="text-center space-y-2">
@@ -27,7 +26,7 @@ export default function PricingPage() {
               <p className="text-xs font-bold uppercase text-slate-500">
                 Free Starter Access
               </p>
-              <p className="text-3xl font-extrabold text-slate-900">
+              <p className="text-3xl font-extrabold text-slate-900 tabular-nums">
                 ₹0{" "}
                 <span className="text-xs font-medium text-slate-500">
                   / forever free
@@ -47,25 +46,28 @@ export default function PricingPage() {
                   Marathi &amp; English Exam Term modes — no card required
                 </li>
               </ul>
-              <Link href="/home" className="block pt-2">
-                <Button variant="outline" className="w-full">
+              <div className="pt-2">
+                <Link
+                  href="/home"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 active:scale-[0.98]"
+                >
                   Start Learning Free
-                </Button>
-              </Link>
+                </Link>
+              </div>
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-blue-600">
+          <Card className="border-2 border-brand-action">
             <CardContent className="p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase text-blue-700">
+                <p className="text-xs font-bold uppercase text-brand-action">
                   1-Year All-Exam Pass
                 </p>
-                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-800">
+                <span className="rounded-full bg-saffron-soft px-2.5 py-0.5 text-[10px] font-bold text-saffron-hover">
                   Launch Offer
                 </span>
               </div>
-              <div className="flex items-baseline gap-2">
+              <div className="flex items-baseline gap-2 tabular-nums">
                 <span className="text-lg font-bold text-slate-400 line-through">
                   ₹{PRICING_CONFIG.annualRegularPrice}
                 </span>
@@ -102,11 +104,14 @@ export default function PricingPage() {
                   1-Page Shortcut Formula Cheat Sheets &amp; 10-Min Timed Speed Drills
                 </li>
               </ul>
-              <Link href="/upgrade" className="block pt-2">
-                <Button variant="accent" className="w-full">
+              <div className="pt-2">
+                <Link
+                  href="/upgrade"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-saffron-cta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover active:scale-[0.98] tabular-nums"
+                >
                   Unlock 1-Year Pass (₹{PRICING_CONFIG.allExamPassPrice})
-                </Button>
-              </Link>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -118,8 +123,11 @@ export default function PricingPage() {
           <p className="text-slate-500">
             All prices are in Indian Rupees (INR), inclusive of applicable taxes, with zero hidden
             fees. Need help? Write to{" "}
-            <a href="mailto:imayur1588@outlook.com" className="text-blue-700 underline">
-              imayur1588@outlook.com
+            <a
+              href={`mailto:${SITE_CONFIG.supportEmail}`}
+              className="font-semibold text-brand-action underline underline-offset-2"
+            >
+              {SITE_CONFIG.supportEmail}
             </a>
             .
           </p>

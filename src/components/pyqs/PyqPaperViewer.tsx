@@ -252,7 +252,7 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
     >
       <div className="space-y-4 p-4 pb-8">
         {/* Official Exam Header Card */}
-        <Card className="overflow-hidden border-0 shadow-md">
+        <Card className="overflow-hidden border-0 shadow-none">
           <div
             className={`p-5 text-white ${
               paper.subject === "police"

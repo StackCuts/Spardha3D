@@ -16,10 +16,10 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { isChapterUnlocked } from "@/lib/access";
+import { useAuth } from "@/lib/auth-context";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import type { ChapterExamNote, ChapterNoteNavLink } from "@/lib/notes/types";
@@ -35,6 +35,7 @@ export function ChapterNotesReader({
 }) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
+  const { isAdmin } = useAuth();
   const [onlyFormulasMode, setOnlyFormulasMode] = useState(false);
 
   const isAnkganit = note.bookId === "ankganit";
@@ -79,7 +80,7 @@ export function ChapterNotesReader({
             isAnkganit
               ? "from-indigo-700 via-blue-700 to-sky-600"
               : "from-emerald-700 via-teal-700 to-cyan-600"
-          } p-4 text-white shadow-md space-y-2.5`}
+          } p-4 text-white space-y-2.5`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
@@ -393,11 +394,12 @@ export function ChapterNotesReader({
                 })}
               </p>
             </div>
-            <Link href={note.chapterHubHref} className="shrink-0">
-              <Button size="sm" className="h-8 text-xs font-bold">
-                <Box className="h-3.5 w-3.5" />
-                {t({ mr: "3D उघडा", semi: "Open 3D", en: "Open 3D" })}
-              </Button>
+            <Link
+              href={note.chapterHubHref}
+              className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-brand-action px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand active:scale-[0.98]"
+            >
+              <Box className="h-3.5 w-3.5" />
+              {t({ mr: "3D उघडा", semi: "Open 3D", en: "Open 3D" })}
             </Link>
           </CardContent>
         </Card>
@@ -407,7 +409,7 @@ export function ChapterNotesReader({
           {prevNote ? (
             <Link
               href={
-                isChapterUnlocked(prevNote.chapterId, stage)
+                isAdmin || isChapterUnlocked(prevNote.chapterId, stage)
                   ? `/books/notes/${prevNote.bookId}/${prevNote.chapterId}`
                   : "/upgrade"
               }
@@ -422,7 +424,8 @@ export function ChapterNotesReader({
 
           {nextNote ? (
             (() => {
-              const nextUnlocked = isChapterUnlocked(nextNote.chapterId, stage);
+              const nextUnlocked =
+                isAdmin || isChapterUnlocked(nextNote.chapterId, stage);
               return (
                 <Link
                   href={

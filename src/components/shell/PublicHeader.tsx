@@ -44,10 +44,12 @@ export function PublicHeader() {
               <span className="hidden sm:inline">Install</span>
             </Button>
           )}
-          <Link href="/home" className="notranslate" translate="no">
-            <Button size="sm" className="whitespace-nowrap px-3 sm:px-3.5">
-              Open App
-            </Button>
+          <Link
+            href="/home"
+            className="inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-lg bg-brand-action px-3 sm:px-3.5 text-xs font-semibold text-white transition-[color,background-color,transform] duration-150 ease-out hover:bg-brand active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 notranslate"
+            translate="no"
+          >
+            Open App
           </Link>
         </div>
       </div>

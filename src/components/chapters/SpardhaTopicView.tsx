@@ -36,7 +36,6 @@ import { SeriesLab } from "@/components/chapters/SeriesLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { VennSyllogismLab } from "@/components/chapters/VennSyllogismLab";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { BookId, ChapterMeta } from "@/lib/curriculum";
 import { useLanguage } from "@/lib/i18n";
@@ -102,8 +101,10 @@ export function SpardhaTopicView({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-              {isAnkganit ? "भाग १ • अंकगणित" : "भाग २ • बुद्धिमत्ता"} • Ch.{" "}
-              {chapter.number}
+              {isAnkganit
+                ? t({ mr: "भाग १ • अंकगणित", semi: "Part I • Ankganit", en: "Part I • Arithmetic" })
+                : t({ mr: "भाग २ • बुद्धिमत्ता", semi: "Part II • Buddhimatta", en: "Part II • Reasoning" })}{" "}
+              • Ch. {chapter.number}
             </span>
             <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[11px] font-extrabold text-slate-950">
               {chapter.levelTag}
@@ -255,24 +256,34 @@ export function SpardhaTopicView({
         {/* Quick Links to Notes & Sample PYQs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {hasNotes && (
-            <Link href={`/books/notes/${bookId}/${chapter.id}`}>
-              <Button variant="outline" className="w-full justify-between">
-                <span className="inline-flex items-center gap-1.5">
-                  <FileCheck2 className="h-4 w-4 text-indigo-700" />
-                  १-पेज शॉर्टकट नोट्स पहा
-                </span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+            <Link
+              href={`/books/notes/${bookId}/${chapter.id}`}
+              className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-slate-50 active:scale-[0.98]"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <FileCheck2 className="h-4 w-4 text-brand-action" />
+                {t({
+                  mr: "१-पेज शॉर्टकट नोट्स पहा",
+                  semi: "1-Page Shortcut Notes पहा",
+                  en: "View 1-Page Shortcut Notes",
+                })}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
           )}
-          <Link href="/books/pyqs">
-            <Button variant="accent" className="w-full justify-between">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4" />
-                असली भरती PYQs सोडवा
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+          <Link
+            href="/books/pyqs"
+            className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl bg-saffron-cta px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-saffron-hover active:scale-[0.98]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4" />
+              {t({
+                mr: "असली भरती PYQs सोडवा",
+                semi: "Real Exam PYQs सोडवा",
+                en: "Solve Real Exam PYQs",
+              })}
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </Link>
         </div>
       </div>
