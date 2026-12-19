@@ -378,6 +378,156 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/fractions-decimals/",
   },
   {
+    chapterId: "lcm-hcf",
+    bookId: "ankganit",
+    chapterNumber: 4,
+    title: {
+      mr: "ल.सा.वी. व म.सा.वी. — सुवर्ण नियम, अपूर्णांक, घंटा व बाकी ट्रिक्स",
+      semi: "LCM & HCF — Product Rule, Fractions, Bells, Tiles & Remainder Notes",
+      en: "LCM & HCF Quick-Revision Exam Notes",
+    },
+    weightageMarks: "2–4 Marks Guaranteed",
+    examProbabilityLabel: {
+      mr: "प्रत्येक पोलीस भरती, TCS व MPSC पेपरमध्ये हमखास २–४ गुण",
+      semi: "Guaranteed 2–4 marks across Police Bharti, Saralseva TCS & MPSC Prelims",
+      en: "High-frequency topic across Police, TCS, and MPSC exams",
+    },
+    blueprintSummary: {
+      mr: "'पुन्हा एकत्र कधी?' किंवा 'लहानात लहान' = LCM; 'मोठ्यात मोठी समान फरशी/माप' = HCF. अपूर्णांकांसाठी जे विचारले ते अंशाचे व उलट छेदाचे!",
+      semi: "'Meet again' or 'smallest' = LCM; 'largest equal tile/size' = HCF. For fractions: match numerator to asked op, opposite to denominator!",
+      en: "Smallest/sync = LCM; largest equal divisor/tile = HCF.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "lh-prod",
+        title: {
+          mr: "सुवर्ण नियम व सहमूळ संख्या",
+          semi: "Product Rule & Co-Prime Numbers",
+          en: "Product & Co-Prime Rule",
+        },
+        latex:
+          "\\begin{gathered} a \\times b = \\mathrm{LCM} \\times \\mathrm{HCF} \\\\[4pt] \\text{Co-prime: } \\mathrm{HCF}=1,\\; \\mathrm{LCM}=ab \\end{gathered}",
+        note: {
+          mr: "फक्त २ संख्यांसाठी गुणाकार = LCM×HCF. क्रमवार किंवा सहमूळ संख्यांचा म.सा.वी. 1 असतो.",
+          semi: "Valid for 2 numbers only. Co-prime pairs always satisfy HCF = 1, LCM = Product.",
+          en: "Applies to pairs only; co-prime pairs have HCF = 1.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "lh-frac",
+        title: {
+          mr: "अपूर्णांकांचा ल.सा.वी. व म.सा.वी.",
+          semi: "Fraction LCM & HCF Formula",
+          en: "Fraction LCM & HCF",
+        },
+        latex:
+          "\\begin{gathered} \\mathrm{LCM}\\left(\\tfrac{a}{b},\\tfrac{c}{d}\\right)=\\frac{\\mathrm{LCM}(a,c)}{\\mathrm{HCF}(b,d)} \\\\[4pt] \\mathrm{HCF}\\left(\\tfrac{a}{b},\\tfrac{c}{d}\\right)=\\frac{\\mathrm{HCF}(a,c)}{\\mathrm{LCM}(b,d)} \\end{gathered}",
+        note: {
+          mr: "आधी अपूर्णांक संक्षिप्त करा! मग विचारलेले रूप अंशावर व विरुद्ध रूप छेदावर लावा.",
+          semi: "Reduce fractions first, then apply asked op on numerators and inverse op on denominators.",
+          en: "Simplify fractions before applying numerator/denominator rule.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "lh-bells",
+        title: {
+          mr: "घंटा (+1 नियम) व किमान चौरस फरशा",
+          semi: "Bell Sync (+1 Trap) & Square Tiling",
+          en: "Bells (+1 Rule) & Square Tiles",
+        },
+        latex:
+          "\\begin{gathered} \\text{एकूण घंटा} = \\left\\lfloor\\frac{T}{\\mathrm{LCM}}\\right\\rfloor + 1 \\\\[4pt] \\text{किमान फरशा} = \\frac{L}{H} \\times \\frac{B}{H},\\; H=\\mathrm{HCF}(L,B) \\end{gathered}",
+        note: {
+          mr: "सुरुवातीला एकत्र वाजल्यास +1 मोजायचे विसरू नका; चौरस फरशीची बाजू नेहमी HCF(L,B) असते.",
+          semi: "Add +1 for initial ring at t=0; largest square tile side equals HCF(L, B).",
+          en: "Include +1 initial ring; tile side equals HCF(L, B).",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+      {
+        id: "lh-rem",
+        title: {
+          mr: "बाकी उरणारे सर्व ३ प्रकार",
+          semi: "All 3 Remainder Templates",
+          en: "LCM & HCF Remainder Rules",
+        },
+        latex:
+          "\\begin{gathered} \\text{समान } r \\Rightarrow k\\cdot\\mathrm{LCM}+r \\quad|\\quad \\text{फरक } d \\Rightarrow k\\cdot\\mathrm{LCM}-d \\\\[4pt] \\text{अज्ञात समान बाकी (HCF)} \\Rightarrow \\mathrm{HCF}(|a-b|,|b-c|) \\end{gathered}",
+        note: {
+          mr: "वेगळ्या बाकीत फरक d = भाजक − बाकी LCM मधून वजा करा; समान अज्ञात बाकीसाठी संख्यांच्या फरकांचा HCF घ्या.",
+          semi: "Subtract constant divisor-gap d from LCM; take HCF of pairwise differences when remainder is unknown.",
+          en: "Subtract common gap from LCM; take pairwise-difference HCF when remainder is unknown.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "lh-m1",
+        wrong: {
+          mr: "30 मिनिटांत 2 मिनिटांनी वाजणाऱ्या घंटा = 30÷2 = 15 वेळा मानणे, किंवा तीन संख्यांना a×b×c = LCM×HCF लावणे",
+          semi: "Writing 30÷2 = 15 rings (missing +1 at t=0) or applying Product = LCM×HCF to 3 numbers",
+          en: "Forgetting initial +1 bell or applying pair product rule to 3 numbers",
+        },
+        right: {
+          mr: "t=0 सह एकूण घंटा = (T÷LCM)+1 = 16 वेळा! आणि Product = LCM×HCF फक्त २ संख्यांसाठीच लागू होतो.",
+          semi: "Always add +1 when t=0 is counted (16 times)! Product = LCM×HCF works strictly for 2 numbers.",
+          en: "Add +1 for initial simultaneous ring; pair product rule holds only for 2 numbers.",
+        },
+      },
+      {
+        id: "lh-m2",
+        wrong: {
+          mr: "12, 15, 18 ने भागता बाकी 10, 13, 16 उरल्यास LCM + 2 करणे",
+          semi: "Adding the common gap (+2) instead of subtracting from LCM when remainders differ",
+          en: "Adding gap instead of subtracting in multi-remainder LCM problems",
+        },
+        right: {
+          mr: "नेहमी फरक d = (भाजक − बाकी) वजा करा: 180 − 2 = 178!",
+          semi: "Always SUBTRACT the uniform gap d = (divisor − remainder): 180 − 2 = 178!",
+          en: "Subtract d from LCM: 180 − 2 = 178.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "lh-ex1",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "12, 15 आणि 18 ने भागल्यास अनुक्रमे 10, 13 आणि 16 बाकी उरणारी सर्वात लहान संख्या कोणती?",
+          semi: "Find the smallest number leaving remainders 10, 13, 16 when divided by 12, 15, 18.",
+          en: "Smallest number leaving remainders 10, 13, 16 on division by 12, 15, 18.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: भाजक व बाकीतील फरक तपासा: 12−10 = 15−13 = 18−16 = 2 (समान फरक d = 2).",
+              semi: "Step 1: Verify uniform gap: 12−10 = 15−13 = 18−16 = 2 (d = 2).",
+              en: "Step 1: Compute constant gap d = 2.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: LCM(12, 15, 18) = 180 ⇒ उत्तर = 180 − 2 = 178.",
+              semi: "Step 2: LCM(12, 15, 18) = 180 ⇒ Answer = 180 − 2 = 178.",
+              en: "Step 2: Subtract gap 2 from LCM 180 to get 178.",
+            },
+            latex: "\\mathrm{LCM}(12,15,18) - 2 = 180 - 2 = 178",
+          },
+        ],
+        finalAnswer: { mr: "१७८", semi: "178", en: "178" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/lcm-hcf/",
+  },
+  {
     chapterId: "averages",
     bookId: "ankganit",
     chapterNumber: 6,

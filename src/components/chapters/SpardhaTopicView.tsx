@@ -22,6 +22,7 @@ import { CubesDiceLab } from "@/components/chapters/CubesDiceLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { FractionsDecimalsLab } from "@/components/chapters/FractionsDecimalsLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
+import { LcmHcfLab } from "@/components/chapters/LcmHcfLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { NumberSystemLab } from "@/components/chapters/NumberSystemLab";
 import { PercentageLab } from "@/components/chapters/PercentageLab";
@@ -166,13 +167,14 @@ export function SpardhaTopicView({
   const isInterest = chapter.id === "interest";
   const isNumberSystem = chapter.id === "number-system";
   const isFractionsDecimals = chapter.id === "fractions-decimals";
+  const isLcmHcf = chapter.id === "lcm-hcf";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isFractionsDecimals && !isLcmHcf && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -243,6 +245,8 @@ export function SpardhaTopicView({
           <NumberSystemLab chapter={chapter} />
         ) : isFractionsDecimals ? (
           <FractionsDecimalsLab chapter={chapter} />
+        ) : isLcmHcf ? (
+          <LcmHcfLab chapter={chapter} />
         ) : (
           <>
             {isFoundation && <FoundationDivisibilityMiniLab />}
