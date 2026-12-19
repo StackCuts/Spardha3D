@@ -4,29 +4,38 @@ import Link from "next/link";
 import { ArrowRight, Crown, FileCheck2, Lock, Play, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/shell/AppShell";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { isChapterUnlocked, isProUser } from "@/lib/access";
+import { isChapterFree, isChapterUnlocked, isProUser } from "@/lib/access";
+import { useAuth } from "@/lib/auth-context";
 import { SPARDHA_BOOKS, type BookId } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
 import { type LiveChapterId, useProgress } from "@/lib/progress-store";
 import { PRICING_CONFIG } from "@/lib/site-config";
 
+function toStoreChapterId(id: string): LiveChapterId {
+  return (id === "coordinate-geometry" ? "coordinate" : id) as LiveChapterId;
+}
+
 export function BookChaptersView({ bookId }: { bookId: BookId }) {
   const { t } = useLanguage();
   const { stage } = useDemoState();
+  const { isAdmin } = useAuth();
   const { getChapterSummary } = useProgress();
   const book = SPARDHA_BOOKS.find((b) => b.id === bookId) ?? SPARDHA_BOOKS[0];
-  const proActive = isProUser(stage);
+  const proActive = isProUser(stage) || isAdmin;
+  const effectiveStage = proActive ? "paid_pro" : stage;
+  const bannerGradient =
+    bookId === "ankganit"
+      ? "from-[#172554] via-[#1E3A8A] to-[#1D4ED8]"
+      : "from-[#064E3B] via-[#047857] to-[#0D9488]";
 
   const totalModules = book.chapters.reduce(
     (acc, ch) => acc + ch.topicsCount,
     0
   );
   const completedModules = book.chapters.reduce((acc, ch) => {
-    const storeId = ch.id as LiveChapterId;
-    return acc + getChapterSummary(storeId).completedCount;
+    return acc + getChapterSummary(toStoreChapterId(ch.id)).completedCount;
   }, 0);
   const bookPercent =
     totalModules > 0 ? Math.round((completedModules / totalModules) * 100) : 0;
@@ -36,7 +45,7 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
       <div className="space-y-4 p-4">
         {/* Book Banner with Live Book-Level Progress */}
         <div
-          className={`rounded-2xl bg-gradient-to-br ${book.gradient} p-5 text-white shadow-sm space-y-3`}
+          className={`rounded-2xl bg-gradient-to-br ${bannerGradient} p-5 text-white space-y-3`}
         >
           <div>
             <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
@@ -70,22 +79,22 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
         </div>
 
         {/* Book-Specific High-Probability Exam Notes Entry */}
-        <Link href={`/books/notes/${bookId}`} className="block group">
-          <Card className="border-indigo-200/90 bg-gradient-to-r from-indigo-50/85 via-white to-emerald-50/75 hover:shadow-sm transition">
+        <Link href={`/books/notes/${bookId}`} className="block group touch-manipulation">
+          <Card className="rounded-2xl border border-blue-200 bg-brand-soft/60 shadow-none transition-colors hover:border-blue-300 hover:bg-brand-soft">
             <CardContent className="flex items-center justify-between gap-3 p-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-brand">
                   <FileCheck2 className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-slate-900">
+                  <p className="text-xs font-extrabold leading-snug text-slate-900 tabular-nums">
                     {t({
-                      mr: `${t(book.title)} — शॉर्टकट व ट्रिक नोट्स (${book.chapters.length} प्रकरणे)`,
-                      semi: `${t(book.title)} Shortcut Notes (${book.chapters.length} Chapters)`,
-                      en: `${t(book.title)} Formula & Trick Notes (${book.chapters.length} Topics)`,
+                      mr: `${book.shortTitle} शॉर्टकट नोट्स (${book.chapters.length} प्रकरणे)`,
+                      semi: `${book.shortTitle} Shortcut Notes (${book.chapters.length} Ch.)`,
+                      en: `${bookId === "ankganit" ? "Arithmetic" : "Reasoning"} Shortcut Notes (${book.chapters.length} Ch.)`,
                     })}
                   </p>
-                  <p className="truncate text-[11px] text-slate-600">
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-600">
                     {t({
                       mr: "१-पेज फॉर्म्युला चार्ट, शॉर्टकट ट्रिक्स, सामान्य चुका व उदाहरणे",
                       semi: "1-Page Formula Charts, 15-sec Tricks & Mistake Traps",
@@ -94,94 +103,111 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-xl bg-brand-action px-3 py-1.5 text-[11px] font-bold text-white transition-[background-color,transform] duration-150 group-hover:bg-brand active:scale-[0.97]">
                 {t({ mr: "नोट्स", semi: "Notes", en: "Notes" })}
-                <ArrowRight className="h-3 w-3" />
+                <ArrowRight className="h-3 w-3 shrink-0" />
               </span>
             </CardContent>
           </Card>
         </Link>
 
-        {/* Chapter List (Ch. 1 Free Forever, Ch. 2+ Pro Pass) */}
+        {/* Chapter List (Starter Chapters Free Forever, Rest Pro Pass) */}
         {!proActive && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs">
-            <span className="font-semibold text-amber-950">
+          <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/90 px-3.5 py-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-semibold leading-relaxed text-amber-950 tabular-nums">
               {t({
                 mr: `पहिला डेमो घटक कायमचा मोफत • सर्व ${book.chapters.length} प्रकरणे ₹${PRICING_CONFIG.allExamPassPrice} मध्ये अनलॉक करा.`,
                 semi: `Free Demo Topic कायमचा मोफत • सर्व ${book.chapters.length} Chapters ₹${PRICING_CONFIG.allExamPassPrice} मध्ये अनलॉक करा.`,
                 en: `Free Starter Topic forever free • Unlock all ${book.chapters.length} chapters for ₹${PRICING_CONFIG.allExamPassPrice}.`,
               })}
             </span>
-            <Link href="/upgrade" className="shrink-0">
-              <Button size="sm" variant="accent" className="h-7 px-2.5 text-[11px]">
-                <Crown className="h-3 w-3" />
-                Unlock
-              </Button>
+            <Link
+              href="/upgrade"
+              className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-saffron-cta px-3.5 text-xs font-bold text-white transition-[background-color,transform] duration-150 hover:bg-saffron-hover active:scale-[0.97] touch-manipulation"
+            >
+              <Crown className="h-3.5 w-3.5 shrink-0" />
+              <span>{t({ mr: "अनलॉक", semi: "Unlock", en: "Unlock" })}</span>
             </Link>
           </div>
         )}
 
         <div className="space-y-2.5">
           {book.chapters.map((ch) => {
-            const storeChapterId = (
-              ch.id === "coordinate-geometry" ? "coordinate" : ch.id
-            ) as LiveChapterId;
+            const storeChapterId = toStoreChapterId(ch.id);
             const sum = getChapterSummary(storeChapterId);
-            const unlocked = isChapterUnlocked(ch.id, stage);
+            const unlocked = isChapterUnlocked(ch.id, effectiveStage);
+            const freeChapter = isChapterFree(ch.id);
             const targetHref = unlocked ? ch.href : "/upgrade";
+            const moduleCount = ch.topicsCount;
 
             return (
               <Card
                 key={ch.id}
-                className={`min-w-0 overflow-hidden bg-white shadow-xs transition ${
+                className={`min-w-0 overflow-hidden rounded-2xl bg-white shadow-none transition-colors ${
                   unlocked
-                    ? "border-2 border-blue-600/30 hover:shadow-md"
+                    ? "border border-blue-200 hover:border-blue-300"
                     : "border border-slate-200 hover:border-orange-300"
                 }`}
               >
                 <CardContent className="flex min-w-0 items-center justify-between gap-2.5 p-3.5">
                   <Link
                     href={targetHref}
-                    className="flex min-w-0 flex-1 items-center gap-3"
+                    className="flex min-w-0 flex-1 items-center gap-3 touch-manipulation"
                   >
                     <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${ch.accentBg} ${ch.accentText}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tabular-nums ${ch.accentBg} ${ch.accentText}`}
                     >
                       {String(ch.number).padStart(2, "0")}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h2 className="truncate text-sm font-extrabold text-slate-900">
+                      <h2 className="line-clamp-2 text-sm font-extrabold leading-snug text-slate-900">
                         {t(ch.title)}
                       </h2>
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-600">
                         {t(ch.subtitle)}
                       </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                         {unlocked ? (
                           <Badge
                             variant="success"
-                            className="px-2 py-0 text-[10px]"
+                            className="px-2 py-0.5 text-[10px] tabular-nums"
                           >
-                            <Sparkles className="h-2.5 w-2.5" />
-                            {ch.isDemoReady && !proActive
-                              ? "FREE STARTER • 4 Modules"
-                              : "4 Modules + Sprint"}
+                            <Sparkles className="h-2.5 w-2.5 shrink-0" />
+                            {freeChapter && !proActive
+                              ? t({
+                                  mr: `मोफत डेमो • ${moduleCount} मॉड्यूल्स`,
+                                  semi: `Free Demo • ${moduleCount} Modules`,
+                                  en: `Free Starter • ${moduleCount} Modules`,
+                                })
+                              : t({
+                                  mr: `PRO सक्रिय • ${moduleCount} मॉड्यूल्स`,
+                                  semi: `PRO • ${moduleCount} Modules`,
+                                  en: `PRO • ${moduleCount} Modules`,
+                                })}
                           </Badge>
                         ) : (
                           <Badge
                             variant="warning"
-                            className="bg-amber-100 text-amber-900 border-amber-200 px-2 py-0 text-[10px]"
+                            className="px-2 py-0.5 text-[10px] tabular-nums"
                           >
-                            <Lock className="h-2.5 w-2.5" />
-                            Pro Pass
+                            <Lock className="h-2.5 w-2.5 shrink-0" />
+                            {t({
+                              mr: `₹${PRICING_CONFIG.allExamPassPrice} पास`,
+                              semi: `₹${PRICING_CONFIG.allExamPassPrice} Pass`,
+                              en: `Pro Pass`,
+                            })}
                           </Badge>
                         )}
-                        <span className="text-[10px] text-slate-500">
-                          {ch.topicsCount} Modules • {ch.levelTag}
+                        <span className="text-[10px] font-medium text-slate-500 tabular-nums">
+                          {ch.levelTag}
                         </span>
                         {unlocked && (sum.completedCount > 0 || sum.visitedCount > 0) && (
-                          <span className="rounded-full bg-blue-50 px-1.5 py-0 text-[10px] font-bold text-blue-700 tabular-nums">
-                            {sum.completedCount}/4 Done ({sum.percent}%)
+                          <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-brand-action tabular-nums">
+                            {t({
+                              mr: `${sum.completedCount}/${moduleCount} पूर्ण (${sum.percent}%)`,
+                              semi: `${sum.completedCount}/${moduleCount} Done (${sum.percent}%)`,
+                              en: `${sum.completedCount}/${moduleCount} Done (${sum.percent}%)`,
+                            })}
                           </span>
                         )}
                       </div>
@@ -193,34 +219,41 @@ export function BookChaptersView({ bookId }: { bookId: BookId }) {
                       <>
                         <Link
                           href={`/books/notes/${bookId}/${ch.id}`}
-                          aria-label={`Exam Notes for ${t(ch.title)}`}
-                          className="inline-flex h-9 items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100"
+                          aria-label={t({
+                            mr: `${t(ch.title)} नोट्स उघडा`,
+                            semi: `Notes for ${t(ch.title)}`,
+                            en: `Exam Notes for ${t(ch.title)}`,
+                          })}
+                          className="inline-flex h-10 items-center gap-1 rounded-xl border border-blue-200 bg-brand-soft px-2.5 text-[11px] font-bold text-brand transition-[background-color,transform] duration-150 hover:bg-blue-100 active:scale-[0.97] touch-manipulation"
                         >
                           <FileCheck2 className="h-3.5 w-3.5 shrink-0" />
                           <span className="hidden sm:inline">
                             {t({ mr: "नोट्स", semi: "Notes", en: "Notes" })}
                           </span>
                         </Link>
-                        <Link href={ch.href}>
-                          <Button
-                            size="icon"
-                            variant="default"
-                            aria-label={`Open ${t(ch.title)}`}
-                          >
-                            <Play className="h-4 w-4 fill-current" />
-                          </Button>
+                        <Link
+                          href={ch.href}
+                          aria-label={t({
+                            mr: `${t(ch.title)} सुरू करा`,
+                            semi: `Open ${t(ch.title)}`,
+                            en: `Open ${t(ch.title)}`,
+                          })}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-action text-white transition-[background-color,transform] duration-150 hover:bg-brand active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 touch-manipulation"
+                        >
+                          <Play className="h-4 w-4 fill-current" />
                         </Link>
                       </>
                     ) : (
-                      <Link href="/upgrade">
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          aria-label={`Unlock ${t(ch.title)}`}
-                          className="border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
-                        >
-                          <Lock className="h-4 w-4" />
-                        </Button>
+                      <Link
+                        href="/upgrade"
+                        aria-label={t({
+                          mr: `${t(ch.title)} अनलॉक करा`,
+                          semi: `Unlock ${t(ch.title)}`,
+                          en: `Unlock ${t(ch.title)}`,
+                        })}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-800 transition-[background-color,transform] duration-150 hover:bg-amber-100 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 touch-manipulation"
+                      >
+                        <Lock className="h-4 w-4" />
                       </Link>
                     )}
                   </div>
