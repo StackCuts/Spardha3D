@@ -24,6 +24,7 @@ import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
 import { PercentageLab } from "@/components/chapters/PercentageLab";
 import { ProfitLossLab } from "@/components/chapters/ProfitLossLab";
 import { RatioPartnershipLab } from "@/components/chapters/RatioPartnershipLab";
+import { SeatingRankingLab } from "@/components/chapters/SeatingRankingLab";
 import { SeriesLab } from "@/components/chapters/SeriesLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
@@ -151,6 +152,7 @@ export function SpardhaTopicView({
   const isVennSyllogism = chapter.id === "venn-syllogism";
   const isSeries = chapter.id === "series";
   const isBloodRelations = chapter.id === "blood-relations";
+  const isSeatingRanking = chapter.id === "seating-ranking";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
@@ -164,7 +166,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -211,6 +213,8 @@ export function SpardhaTopicView({
           <SeriesLab chapter={chapter} />
         ) : isBloodRelations ? (
           <BloodRelationsLab chapter={chapter} />
+        ) : isSeatingRanking ? (
+          <SeatingRankingLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (

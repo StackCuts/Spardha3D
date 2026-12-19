@@ -800,6 +800,136 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/buddhimatta/clock-calendar/",
   },
   {
+    chapterId: "seating-ranking",
+    bookId: "buddhimatta",
+    chapterNumber: 6,
+    title: {
+      mr: "क्रमवारी व बैठक व्यवस्था — L+R−1, अदलाबदल, किमान Overlap व वर्तुळ नियम",
+      semi: "Ranking & Seating — L+R−1, Swap, Max/Min Overlap & Circular Direction Notes",
+      en: "Order, Ranking & Seating — Formulas & Clause Rules",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये हमखास ३ ते ५ गुण देणारा घटक",
+      semi: "Guaranteed 3–5 scoring marks across Police, Talathi TCS & MPSC Prelims",
+      en: "Essential 3–5 question scoring topic in Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "एकूण मुले = L + R − 1 आणि उलट रँक = (T − L) + 1 वापरा; अदलाबदलीत एकूण = नवीन(A) + जुनी(B) − 1 लावा; केंद्राकडे तोंड असल्यास उजवी बाजू Anti-clockwise (↺) ठेवा; आणि 'जो (Who)' नेहमी जवळच्या २ऱ्या व्यक्तीला जोडा.",
+      semi: "Use T = L+R−1 & R = T−L+1; Swap T = New(A)+Old(B)−1; Max vs Min = L+R+M vs L+R−M−2; Center-facing Right = Anti-CW; and 'Who (जो)' binds to the 2nd person.",
+      en: "Apply row rank/swap invariants, Max vs Min overlap checks, inward/outward rotational directions, and Who/And clause binding.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "sk-total-rank",
+        title: {
+          mr: "रांग क्रमवारी व उलट क्रमांक सूत्र",
+          semi: "Row Total & Reverse Rank Formula",
+          en: "Total Row Count & Opposite Rank",
+        },
+        latex: "T = L + R - 1 \\quad|\\quad R = T - L + 1",
+        note: {
+          mr: "टोटलमधून रँक वजा केल्यानंतर +1 करायला कधीच विसरू नका!",
+          semi: "Always add +1 after subtracting a rank from total T.",
+          en: "Remember +1 when solving for one end's rank from total.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "sk-swap-overlap",
+        title: {
+          mr: "जागा अदलाबदल (Swap) व कमाल-किमान (Max vs Min)",
+          semi: "Swap Trick & Max vs Min Overlap Formulas",
+          en: "Position Interchange & Overlap Capacity",
+        },
+        latex: "T_{\\text{swap}} = L_{\\text{new}} + R_{\\text{old}} - 1 \\quad|\\quad \\text{Min} = L + R - M - 2",
+        note: {
+          mr: "Overlap किमान सूत्र फक्त तेव्हाच वैध असते जेव्हा मधली संख्या M < min(L, R) − 1 असेल.",
+          semi: "Overlap Minimum applies ONLY when M < min(L, R) − 1.",
+          en: "Verify M < min(L, R) − 1 before computing overlap minimum.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "sk-circle-who",
+        title: {
+          mr: "वर्तुळ दिशा (Inward) व 'जो (Who)' vs 'आणि (And)'",
+          semi: "Inward Circle Directions & Who/And Rule",
+          en: "Circular Rotation & Clause Connectors",
+        },
+        latex: "\\text{Inward: Right}=\\circlearrowleft,\\; \\text{Left}=\\circlearrowright \\quad|\\quad \\text{जो (Who)}\\to \\text{जवळचा २रा}",
+        note: {
+          mr: "केंद्राकडे तोंड असताना नेहमी ६ वाजताच्या खालच्या आसनापासून सुरुवात करा म्हणजे हात जुळतात!",
+          semi: "Start inward circles at the bottom (6 o'clock) seat so Left/Right match your hands!",
+          en: "Anchor inward circular puzzles at the bottom seat.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "sk-m1",
+        wrong: {
+          mr: "४५ मुलांच्या रांगेत वरून १६ वा असल्यास खालून क्रमांक ४५ − १६ = २९ टिक करणे",
+          semi: "Computing 45 − 16 = 29 without adding +1 for opposite-end rank",
+          en: "Forgetting +1 when subtracting known rank from total",
+        },
+        right: {
+          mr: "नेहमी (४५ − १६) + १ = ३० टिक करा! कारण वजाबाकीत त्या मुलाची स्वतःची जागा निघून जाते.",
+          semi: "Always add +1: (45 − 16) + 1 = 30th!",
+          en: "Correct rank is (T − Known) + 1 = 30.",
+        },
+      },
+      {
+        id: "sk-m2",
+        wrong: {
+          mr: "'A हा B च्या डावीकडे आहे, जो C शेजारी बसलाय' यामध्ये 'जो' A साठी घेणे",
+          semi: "Binding 'Who (जो)' to the first subject A instead of the adjacent B",
+          en: "Connecting 'who' clauses back to the first person instead of the nearest noun",
+        },
+        right: {
+          mr: "'जो / ज्याच्या (Who)' नेहमी जवळच्या २ऱ्या व्यक्तीसाठी (B) असतो; 'आणि / परंतु (And)' १ल्या व्यक्तीसाठी (A) असतो.",
+          semi: "'Who' binds to nearest 2nd person (B); 'And/But' binds to 1st person (A).",
+          en: "Bind 'who' to B and 'and' to A.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "sk-ex1",
+        marksLabel: { mr: "तलाठी / MPSC टाइप", semi: "Talathi / MPSC Type", en: "Talathi / MPSC Type" },
+        question: {
+          mr: "राम डावीकडून १० वा व श्याम उजवीकडून १५ वा आहे. जागा बदलल्यास राम डावीकडून १८ वा होतो, तर एकूण मुले व श्यामची नवीन जागा किती?",
+          semi: "Ram=10L, Shyam=15R. After swap Ram=18L. Find Total and Shyam's new right rank.",
+          en: "Ram=10L, Shyam=15R; after swap Ram=18L. Find Total and Shyam's new rank.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: एकूण T = राम(नवीन १८) + श्याम(जुनी १५) − १ = ३२ मुले.",
+              semi: "Step 1: Total T = Ram(New 18) + Shyam(Old 15) − 1 = 32.",
+              en: "Step 1: Total = 18 + 15 − 1 = 32.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: राम १० वरून १८ (+८ वाढला), म्हणून श्याम १५ + ८ = २३ वा (उजवीकडून)!",
+              semi: "Step 2: Ram shifted +8 (10→18), so Shyam shifts +8 → 15 + 8 = 23rd from right!",
+              en: "Step 2: Shyam's new right rank = 15 + 8 = 23.",
+            },
+            latex: "T = 18 + 15 - 1 = 32 \\quad|\\quad R_{\\text{new}} = 15 + (18 - 10) = 23",
+          },
+        ],
+        finalAnswer: { mr: "एकूण ३२, श्याम २३ वा", semi: "Total 32, Shyam 23rd", en: "32 students; 23rd" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/seating-ranking/",
+  },
+  {
     chapterId: "cubes-dice",
     bookId: "buddhimatta",
     chapterNumber: 7,
