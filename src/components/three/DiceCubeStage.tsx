@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
-import { Box, Grid3X3 } from "lucide-react";
+import { Box, Grid3X3, LayoutGrid } from "lucide-react";
 import { StageOrbitControls } from "@/components/three/StageOrbitControls";
 import { StageViewportShell } from "@/components/three/StageViewportShell";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
@@ -163,10 +163,57 @@ function PaintedCutCube({ n }: { n: number }) {
   );
 }
 
+function OpenCubeNet3D() {
+  const tiles = useMemo(() => {
+    const items = [
+      { val: 2, pos: [0, 0, -1.17] as [number, number, number], bg: "#dbeafe", pip: "#1d4ed8" },
+      { val: 1, pos: [0, 0, -0.39] as [number, number, number], bg: "#dcfce7", pip: "#15803d" },
+      { val: 5, pos: [0, 0, 0.39] as [number, number, number], bg: "#dbeafe", pip: "#1d4ed8" },
+      { val: 6, pos: [0, 0, 1.17] as [number, number, number], bg: "#dcfce7", pip: "#15803d" },
+      { val: 3, pos: [-0.78, 0, -0.39] as [number, number, number], bg: "#fef3c7", pip: "#b45309" },
+      { val: 4, pos: [0.78, 0, -0.39] as [number, number, number], bg: "#fef3c7", pip: "#b45309" },
+    ];
+    return items.map((item) => {
+      const topTex = createDiceFaceTexture(item.val, item.bg, item.pip);
+      const sideMat = new THREE.MeshStandardMaterial({ color: "#cbd5e1", roughness: 0.5 });
+      const topMat = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.3 });
+      // BoxGeometry faces: +X, -X, +Y(top), -Y, +Z, -Z
+      return {
+        ...item,
+        topTex,
+        mats: [sideMat, sideMat, topMat, sideMat, sideMat, sideMat],
+      };
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      tiles.forEach((t) => {
+        t.topTex.dispose();
+        t.mats.forEach((m) => m.dispose());
+      });
+    };
+  }, [tiles]);
+
+  return (
+    <group position={[0, 0.1, 0]}>
+      <mesh position={[0, -0.1, 0]} receiveShadow>
+        <boxGeometry args={[2.7, 0.08, 3.3]} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.7} />
+      </mesh>
+      {tiles.map((tile) => (
+        <mesh key={tile.val} position={tile.pos} material={tile.mats}>
+          <boxGeometry args={[0.7, 0.14, 0.7]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
   const { t } = useLanguage();
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [mode, setMode] = useState<"dice" | "cuts">("dice");
+  const [mode, setMode] = useState<"dice" | "cuts" | "net">("dice");
   const [topFace, setTopFace] = useState(4);
   const [nSplit, setNSplit] = useState(3);
 
@@ -199,6 +246,16 @@ export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
             <Grid3X3 className="h-3.5 w-3.5" />
             {t({ mr: "घन कापणे (Cube Cuts)", semi: "Cube Cuts (n×n×n)", en: "Painted Cube Cuts" })}
           </button>
+          <button
+            type="button"
+            onClick={() => setMode("net")}
+            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
+              mode === "net" ? "bg-white text-amber-800 shadow-xs" : "text-slate-600"
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            {t({ mr: "उघडलेला फासा (Net)", semi: "Open Cube Net", en: "Open Cube Net" })}
+          </button>
         </div>
 
         <span className="text-[11px] font-bold text-slate-600">
@@ -208,7 +265,13 @@ export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
                 semi: `Top: ${topFace} ↔ Bottom: ${7 - topFace} (Sum = 7)`,
                 en: `Top: ${topFace} ↔ Bottom: ${7 - topFace} (Sum = 7)`,
               })
-            : `3-Face: ${corner3} • 2-Face: ${edge2} • 1-Face: ${center1} • 0-Face: ${inner0}`}
+            : mode === "cuts"
+              ? `3-Face: ${corner3} • 2-Face: ${edge2} • 1-Face: ${center1} • 0-Face: ${inner0}`
+              : t({
+                  mr: "रंग-जोड्या (एक सोडून एक): निळा 2↔5 • हिरवा 1↔6 • पिवळा 3↔4",
+                  semi: "Opposite Pairs (Alternate): Blue 2↔5 • Green 1↔6 • Amber 3↔4",
+                  en: "Color-matched alternate faces fold opposite: 2↔5, 1↔6, 3↔4",
+                })}
         </span>
       </div>
 
@@ -216,23 +279,31 @@ export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
         controlsRef={controlsRef}
         inlineHeightClass={compact ? "h-60" : "h-72"}
         hudBottom={
-          <span className="rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-bold text-white">
-            {t({
-              mr: "फासा बोटाने ३६०° फिरवा आणि विरुद्ध बाजू तपासा",
-              semi: "Drag to rotate 3D Dice / Cube and inspect opposite faces",
-              en: "Drag to spin 3D cube in 360°",
-            })}
+          <span className="rounded-xl border border-slate-200/80 bg-white/92 px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-xs">
+            {mode === "net"
+              ? t({
+                  mr: "उभ्या रांगेत एक सोडून एक (2↔5, 1↔6) व डावी↔उजवी (3↔4) विरुद्ध असतात!",
+                  semi: "In a straight strip, alternate tiles (2↔5, 1↔6) & wings (3↔4) are opposite!",
+                  en: "Skip one tile in a straight strip to pair opposite faces when folded.",
+                })
+              : t({
+                  mr: "फासा बोटाने ३६०° फिरवा आणि विरुद्ध बाजू तपासा",
+                  semi: "Drag to rotate 3D Dice / Cube and inspect opposite faces",
+                  en: "Drag to spin 3D cube in 360°",
+                })}
           </span>
         }
       >
-        <Canvas dpr={[1, 2]} camera={{ position: [3.1, 2.5, 3.2], fov: 42 }}>
+        <Canvas dpr={[1, 2]} camera={{ position: [3.1, 2.7, 3.5], fov: 42 }}>
           <ambientLight intensity={0.9} />
           <directionalLight position={[5, 8, 6]} intensity={1.1} />
           <directionalLight position={[-4, -3, -5]} intensity={0.4} />
           {mode === "dice" ? (
             <StandardDiceMesh topFace={topFace} />
-          ) : (
+          ) : mode === "cuts" ? (
             <PaintedCutCube n={nSplit} />
+          ) : (
+            <OpenCubeNet3D />
           )}
           <StageOrbitControls ref={controlsRef} />
         </Canvas>
@@ -260,7 +331,7 @@ export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
             ))}
           </div>
         </div>
-      ) : (
+      ) : mode === "cuts" ? (
         <div className="space-y-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700">
             <span>
@@ -289,6 +360,14 @@ export function DiceCubeStage({ compact = false }: DiceCubeStageProps) {
           <p className="text-[11px] text-slate-500">
             🔴 कोपरे (3-face): {corner3} • 🟠 कडा (2-face): {edge2} • 🟢 मध्य (1-face): {center1} • ⚪ आतील रंगहीन (0-face): {inner0}
           </p>
+        </div>
+      ) : (
+        <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs font-semibold text-amber-950">
+          {t({
+            mr: "उघडलेल्या फाश्याचा सोपा नियम: एकाच सरळ पट्टीत एक घर सोडून पुढचे घर विरुद्ध असते (2 ↔ 5, 1 ↔ 6) आणि उरलेल्या दोन्ही बाजू (3 ↔ 4) एकमेकांच्या विरुद्ध येतात!",
+            semi: "Open Net Rule: Skip 1 box along any straight strip (2 ↔ 5, 1 ↔ 6), and left/right wings (3 ↔ 4) fold opposite each other!",
+            en: "In a cross net, alternate faces in the 4-tile strip are opposite, and the two wings pair opposite.",
+          })}
         </div>
       )}
     </div>

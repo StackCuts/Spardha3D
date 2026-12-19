@@ -18,6 +18,7 @@ import { BloodRelationsLab } from "@/components/chapters/BloodRelationsLab";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { CodingDecodingLab } from "@/components/chapters/CodingDecodingLab";
 import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
+import { CubesDiceLab } from "@/components/chapters/CubesDiceLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
@@ -30,7 +31,6 @@ import { SeriesLab } from "@/components/chapters/SeriesLab";
 import { SpeedTrainsLab } from "@/components/chapters/SpeedTrainsLab";
 import { TimeWorkLab } from "@/components/chapters/TimeWorkLab";
 import { VennSyllogismLab } from "@/components/chapters/VennSyllogismLab";
-import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -168,7 +168,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -219,6 +219,8 @@ export function SpardhaTopicView({
           <SeatingRankingLab chapter={chapter} />
         ) : isPuzzles ? (
           <PuzzlesLab chapter={chapter} />
+        ) : isCubesDice ? (
+          <CubesDiceLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (
@@ -235,27 +237,6 @@ export function SpardhaTopicView({
           <InterestLab chapter={chapter} />
         ) : (
           <>
-            {/* Interactive Lab */}
-            {isCubesDice && (
-              <Card className="border-emerald-200 bg-white shadow-xs">
-                <CardContent className="p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-extrabold text-slate-900">
-                      {t({
-                        mr: "3D ठोकळे व फासे सिम्युलेटर",
-                        semi: "Interactive 3D Dice & Cut Cube Lab",
-                        en: "Interactive 3D Dice & Painted Cube Lab",
-                      })}
-                    </h2>
-                    <Badge variant="success" className="text-[10px]">
-                      3D Live
-                    </Badge>
-                  </div>
-                  <DiceCubeStageLoader />
-                </CardContent>
-              </Card>
-            )}
-
             {isFoundation && <FoundationDivisibilityMiniLab />}
 
             {/* Dual Solution Demo Card (Basic vs 15-sec Shortcut) */}
@@ -300,28 +281,7 @@ export function SpardhaTopicView({
                 </div>
 
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-800 space-y-1.5">
-                  {isCubesDice ? (
-                    solutionTab === "basic" ? (
-                      <>
-                        <p className="font-bold text-blue-900">
-                          उदाहरण: मानक फाश्यावर वरच्या बाजूला ४ असल्यास तळाशी कोणता अंक असेल?
-                        </p>
-                        <p>
-                          मानक फाश्याच्या (Standard Dice) कोणत्याही दोन विरुद्ध पृष्ठभागांवरील अंकांची बेरीज नेहमी ७ असते.
-                          म्हणून ४ + ? = ७ ⇒ ? = ३. (वरील 3D फासा फिरवून प्रत्यक्ष तपासा!)
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <p className="font-bold text-orange-800">
-                          १५-सेकंद परीक्षा हॉल ट्रिक:
-                        </p>
-                        <p>
-                          आधी शेजारील दोन अंकांची बेरीज ७ होते का पहा. नसेल तर थेट <strong>७ − दिलेला अंक</strong> करा (७ − ४ = ३)!
-                        </p>
-                      </>
-                    )
-                  ) : isFoundation ? (
+                  {isFoundation ? (
                     solutionTab === "basic" ? (
                       <>
                         <p className="font-bold text-blue-900">

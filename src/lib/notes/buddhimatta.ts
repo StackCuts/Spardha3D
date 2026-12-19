@@ -967,13 +967,29 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
         probability: "Sure-Shot",
       },
       {
+        id: "cd-clockwise-net",
+        title: {
+          mr: "१-समान Clockwise, २-समान व Open Net नियम",
+          semi: "1-Common Clockwise, 2-Common & Open Net Alternate Rule",
+          en: "Multi-View Clockwise & Unfolded Net Rules",
+        },
+        latex: "\\text{Strip } A\\text{–}B\\text{–}C\\text{–}D \\implies A\\leftrightarrow C,\\; B\\leftrightarrow D",
+        note: {
+          mr: "१ अंक समान: दोन्हीकडे Clockwise फिरवा. २ अंक समान: उरलेले २ थेट विरुद्ध. Open Net मध्ये सरळ रेषेत एक घर सोडून एक विरुद्ध!",
+          semi: "1 common: Clockwise align. 2 common: leftover faces pair opposite. Open Net: skip-one in straight strip!",
+          en: "Use Clockwise align for 1 common face, leftover pairs for 2 common faces, and skip-one for open nets.",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+      {
         id: "cd-cuts",
         title: {
           mr: "रंगीत घन कापण्याचे सूत्र (n × n × n)",
           semi: "Painted Cube Cut Formulas (Side split n)",
           en: "Painted Cube Cut Formulas",
         },
-        latex: "3\\text{-face} = 8,\\quad 2\\text{-face} = 12(n-2),\\quad 1\\text{-face} = 6(n-2)^2,\\quad 0\\text{-face} = (n-2)^3",
+        latex: "3\\text{-face} = 8,\\; 2\\text{-face} = 12(n-2) \\\\[4pt] 1\\text{-face} = 6(n-2)^2,\\; 0\\text{-face} = (n-2)^3",
         note: {
           mr: "३ बाजू रंगलेले नेहमी कोपरे म्हणजे ८ च असतात! n = मोठ्या बाजूची लांबी ÷ लहान बाजूची लांबी.",
           semi: "3-face painted is always 8 corners! n = Big side / Small cut side.",
@@ -996,6 +1012,19 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           mr: "आधी शेजारील अंकांची बेरीज ७ होते का तपासा (उदा. 4 आणि 3 शेजारी असतील तर तो सामान्य फासा आहे!).",
           semi: "First check if adjacent faces sum to 7 — if yes, apply Clockwise / Common-Face rule!",
           en: "First verify adjacent sums; if any two adjacent visible faces sum to 7, use Common-Face rule.",
+        },
+      },
+      {
+        id: "cd-m2",
+        wrong: {
+          mr: "६ सेमी बाजूच्या घनापासून २ सेमी चे तुकडे कापल्यावर सूत्रात थेट n = 6 घेणे",
+          semi: "Plugging big side (6 cm) directly as n instead of dividing by cut size (2 cm)",
+          en: "Substituting outer cube side length directly as n without dividing by small cube size",
+        },
+        right: {
+          mr: "नेहमी n = मोठी बाजू ÷ लहान बाजू (उदा. 6 ÷ 2 = 3) काढूनच 12(n−2), 6(n−2)² आणि (n−2)³ वापरा!",
+          semi: "Always compute n = Big Side / Cut Side (6/2 = 3) BEFORE plugging into (n−2) formulas!",
+          en: "Divide outer length by cut length first to get n.",
         },
       },
     ],
