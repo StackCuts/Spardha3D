@@ -289,7 +289,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Tree Notation & Marathi Kinship Pairs",
           en: "Tree Symbols & Key Kinship Distinctions",
         },
-        latex: "(+) = \\text{पुरुष} \\;|\\; (-) = \\text{स्त्री} \\;|\\; \\Leftrightarrow = \\text{पती-पत्नी} \\;|\\; \\text{भाऊ} \\to \\text{पुतण्या},\\; \\text{बहीण} \\to \\text{भाचा}",
+        latex: "\\begin{gathered} (+) = \\text{पुरुष} \\;|\\; (-) = \\text{स्त्री} \\;|\\; \\Leftrightarrow = \\text{पती-पत्नी} \\\\[4pt] \\text{भाऊ} \\to \\text{पुतण्या},\\; \\text{बहीण} \\to \\text{भाचा} \\end{gathered}",
         note: {
           mr: "भावाचा मुलगा = पुतण्या आणि बहिणीचा मुलगा = भाचा; तसेच मुलाची पत्नी = सून आणि मुलीचा पती = जावई.",
           semi: "Brother's son = पुतण्या | Sister's son = भाचा | Son's wife = सून | Daughter's husband = जावई.",
@@ -305,7 +305,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Coded Relation Generation Delta (ΔG) Rule",
           en: "Generation Gap Elimination Formula",
         },
-        latex: "\\Delta G(\\text{वडील/आई})=+1 \\;|\\; \\Delta G(\\text{भाऊ/पत्नी})=0 \\;|\\; \\Delta G(\\text{मुलगा})=-1",
+        latex: "\\begin{gathered} \\Delta G(\\text{वडील/आई})=+1 \\\\[4pt] \\Delta G(\\text{भाऊ/पत्नी})=0,\\; \\Delta G(\\text{मुलगा})=-1 \\end{gathered}",
         note: {
           mr: "आजोबांसाठी ΔG = +2 व पुरुष (+), तर वडिलांसाठी ΔG = +1 व पुरुष (+) हवा — लगेच ३ पर्याय बाद होतात!",
           semi: "Match Target Gender first, then check cumulative ΔG (+2 for Grandfather, +1 for Father, 0 for Sibling).",
@@ -321,7 +321,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "'How is A related to B?' Subject-First Rule",
           en: "Preventing Answer Reversal ('A चे B शी')",
         },
-        latex: "\\text{A चे B शी नाते?} \\implies \\text{B हा A ला काय म्हणतो? (उत्तर = A)}",
+        latex: "\\begin{gathered} \\text{A चे B शी नाते?} \\\\[4pt] \\implies \\text{B हा A ला काय म्हणतो? (उत्तर = A)} \\end{gathered}",
         note: {
           mr: "'चे / ची' आधी जे नाव असेल, त्याचे नाते सांगा — काका व पुतण्या उलट होऊ देऊ नका!",
           semi: "Always label the first person ('A') from B's viewpoint — never swap Uncle and Nephew!",
@@ -383,7 +383,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
               semi: "Step 2: Total ΔG = +1 + 0 = +1 with X Male (+) ⇒ X is Father of Z!",
               en: "Step 2: Total ΔG = +1 and X is male ⇒ X is Z's Father.",
             },
-            latex: "\\Delta G = (+1) + (0) = +1 \\;\\land\\; X(+) \\implies \\text{X हे Z चे वडील}",
+            latex: "\\begin{gathered} \\Delta G = (+1) + (0) = +1 \\\\[4pt] X(+) \\implies \\text{X हे Z चे वडील} \\end{gathered}",
           },
         ],
         finalAnswer: { mr: "वडील", semi: "वडील (Father)", en: "Father" },
@@ -843,7 +843,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Swap Trick & Max vs Min Overlap Formulas",
           en: "Position Interchange & Overlap Capacity",
         },
-        latex: "T_{\\text{swap}} = L_{\\text{new}} + R_{\\text{old}} - 1 \\quad|\\quad \\text{Min} = L + R - M - 2",
+        latex: "\\begin{gathered} T_{\\text{swap}} = L_{\\text{new}} + R_{\\text{old}} - 1 \\\\[4pt] \\text{Min} = L + R - M - 2 \\end{gathered}",
         note: {
           mr: "Overlap किमान सूत्र फक्त तेव्हाच वैध असते जेव्हा मधली संख्या M < min(L, R) − 1 असेल.",
           semi: "Overlap Minimum applies ONLY when M < min(L, R) − 1.",
@@ -1102,7 +1102,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Squares, Total Rectangles & Only-Rectangles in R×C Grid",
           en: "Grid Square vs Rectangle Formulas",
         },
-        latex: "\\text{Sq} = \\sum_{k=0}(R-k)(C-k),\\quad \\text{Rect} = \\frac{R(R+1)}{2} \\times \\frac{C(C+1)}{2}",
+        latex: "\\begin{gathered} \\text{Sq} = \\sum_{k=0}(R-k)(C-k) \\\\[4pt] \\text{Rect} = \\frac{R(R+1)}{2} \\times \\frac{C(C+1)}{2} \\end{gathered}",
         note: {
           mr: "फक्त आयत (जे चौरस नाहीत) = एकूण आयत − चौरस. उदा. 3×3 मध्ये फक्त आयत = 36 − 14 = 22.",
           semi: "Only-Rectangles = Total Rectangles − Squares (e.g., 36 − 14 = 22 in 3×3).",
@@ -1118,7 +1118,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Mirror (|) vs Water (—) Clock & Unchanged Letters",
           en: "Mirror & Water Reflection Shortcuts",
         },
-        latex: "\\text{Mirror} = 11{:}60 - T,\\quad \\text{Water} = 18{:}30 - T\\;(17{:}90\\text{ if }M>30)",
+        latex: "\\begin{gathered} \\text{Mirror} = 11{:}60 - T \\\\[4pt] \\text{Water} = 18{:}30 - T\\;(17{:}90\\text{ if }M>30) \\end{gathered}",
         note: {
           mr: "उभ्या आरशात 11 अक्षरे (A,H,I,M,O,T,U,V,W,X,Y) आणि जलप्रतिमेत 9 अक्षरे (B,C,D,E,H,I,K,O,X) समान राहतात.",
           semi: "Mirror preserves 11 capitals (AHIMOTUVWXY); Water preserves 9 capitals (BCDEHIKOX).",
@@ -1216,7 +1216,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "All, Only a Few & Only A are B Rules",
           en: "Syllogism Keyword Translation",
         },
-        latex: "\\text{All } A\\to B \\Rightarrow \\text{Some } B\\to A \\quad|\\quad \\text{Only } A\\text{ are } B \\Rightarrow \\text{All } B\\to A",
+        latex: "\\begin{gathered} \\text{All } A\\to B \\implies \\text{Some } B\\to A \\\\[4pt] \\text{Only } A\\text{ are } B \\implies \\text{All } B\\to A \\end{gathered}",
         note: {
           mr: "'फक्त काही A हे B' म्हणजे 'काही A हे B' + 'काही A हे B नाहीत' दोन्ही सत्य; म्हणून 'सर्व A हे B असण्याची शक्यता' अशक्य!",
           semi: "'Only a few A are B' forbids 'All A being B', while allowing 'All B being A'.",
@@ -1232,7 +1232,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Complementary Pairs for Either-Or",
           en: "Either-Or Complementary Checklist",
         },
-        latex: "\\text{Valid: } (\\text{Some} + \\text{No}) \\;\\text{or}\\; (\\text{All} + \\text{Some Not}) \\quad|\\quad \\text{Invalid: } \\text{All} + \\text{No}",
+        latex: "\\begin{gathered} \\text{Valid: Some}+\\text{No} \\\\[4pt] \\text{Valid: All}+\\text{Some Not} \\\\[4pt] \\text{Invalid: All}+\\text{No} \\end{gathered}",
         note: {
           mr: "दोन्ही घटक समान, दोन्ही स्वतंत्रपणे संशयित, १ होकार + १ नकार. अपवाद: 'All + No' मध्ये Either-Or लागत नाही!",
           semi: "Both doubtful + same Subject/Predicate + (Some+No or All+Some Not). Never All+No!",
@@ -1248,7 +1248,7 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
           semi: "Two-Set Union & Pass-Fail Inclusion Formula",
           en: "Inclusion-Exclusion Set Formula",
         },
-        latex: "n(A \\cup B) = n(A) + n(B) - n(A \\cap B), \\quad \\text{Total} = n(A \\cup B) + \\text{Neither}",
+        latex: "\\begin{gathered} n(A \\cup B) = n(A) + n(B) - n(A \\cap B) \\\\[4pt] \\text{Total} = n(A \\cup B) + \\text{Neither} \\end{gathered}",
         note: {
           mr: "फक्त A = n(A) − n(A∩B). पास-नापास गणितात सर्व टक्केवारी एकतर 'पास' किंवा 'नापास' मध्ये बदलूनच सूत्र वापरा.",
           semi: "Only A = n(A) − Both. Keep all percentages in the same unit (all Pass % or all Fail %) first!",

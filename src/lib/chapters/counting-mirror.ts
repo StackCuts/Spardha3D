@@ -126,8 +126,8 @@ export const COUNTING_MIRROR_MODULES: ChapterTopicModule[] = [
       en: "Method 1: Point-by-Point Closest Edge Mapping",
     },
     basicBody: {
-      mr: "समजा `MAP` शब्दापुढे उभा आरसा (`|`) ठेवला: आरशाच्या सर्वात जवळ `P` आहे, म्हणून प्रतिमेत सर्वात आधी उलटे `P` दिसेल, नंतर `A`, आणि शेवटी `M`! ('P' मध्ये उभ्या रेषेच्या डावीकडे असलेला गोल आता उजवीकडे वळेल.)",
-      semi: "For `MAP |`: `P` is closest to the mirror, so reversed `P` comes first, then `A`, then `M`!",
+      mr: "समजा 'MAP' शब्दापुढे उभा आरसा (|) ठेवला: आरशाच्या सर्वात जवळ P आहे, म्हणून प्रतिमेत सर्वात आधी उलटे P दिसेल, नंतर A, आणि शेवटी M! ('P' मध्ये उभ्या रेषेच्या डावीकडे असलेला गोल आता उजवीकडे वळेल.)",
+      semi: "For MAP |: P is closest to the mirror, so reversed P comes first, then A, then M!",
       en: "Reflect the closest character to the mirror line first and flip each asymmetric stroke.",
     },
     shortcutTitle: {

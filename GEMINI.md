@@ -19,7 +19,7 @@
    - **Talathi / Saralseva TCS PDFs (`reference_pdfs/talathi/`):**
      - #1 Talathi 2023 (`17 Aug 2023 • Shift 1 • TCS`, General Intelligence 25 Qs = 50 Marks + 2 Venn SVGs + `06 Dec 2023` Objections Redressal PDF verified) — **LIVE & VERIFIED (`c0dc5c4`)**
      - #2 Talathi 2023 (`17 Aug 2023 • Shift 2 • TCS`, General Intelligence 25 Qs = 50 Marks + `06 Dec 2023` Objections Redressal Q.8 `LOCO` Full Marks note verified) — **LIVE & VERIFIED (`008eaab`)**
-     - #3 Talathi 2023 (`17 Aug 2023 • Shift 3 • TCS`, General Intelligence 25 Qs = 50 Marks + `06 Dec 2023` Objections Redressal zero-change verified — Day 1 Shifts 1–3 Complete!) — **LIVE & VERIFIED**
+     - #3 Talathi 2023 (`17 Aug 2023 • Shift 3 • TCS`, General Intelligence 25 Qs = 50 Marks + `06 Dec 2023` Objections Redressal zero-change verified — Day 1 Shifts 1–3 Complete!) — **LIVE & VERIFIED (`adfb1ee`)**
    - **MPSC Combine Prelims PDFs (`reference_pdfs/mpsc/`):**
      - #1 MPSC Combine Group B & C Prelims 2023 (`30 Apr 2023 • Set A`, Q.81–Q.100 = 20 Qs / 20 Marks + 3 SVGs + `7 Jun 2023` Official Final Key verified) — **LIVE & VERIFIED (`9a2ee17`)**
      - #2 MPSC Group C Services Combine Prelims 2022 (`05 Nov 2022 • Set A`, Q.86–Q.100 = 15 Qs / 15 Marks + `05 Dec 2022` Official Final Key verified + `PyqPaperViewer.tsx` long-option wrap & dynamic marks fix) — **LIVE & VERIFIED (`bd9ae0b`)**
@@ -53,11 +53,11 @@
    - **Phase B Coverage Summary:**
      - **Buddhimatta Part-2 (10/10):** **100% COMPLETE!**
      - **Ankganit Part-1 (14/14):** **100% COMPLETE!**
-3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
-   - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
-   - Add Talathi Shift #2+ & MPSC Combine #2 (`2024/2022`) official PYQ PDFs.
-   - Run full **Beginner Clarity Audit** across all 24 chapters & notes.
-   - Configure dedicated `.env.local` (`Firebase Auth/Admin + Razorpay`) & Production Deploy.
+3. **Phase C — Final Polish, Audits & Production Wiring (Clarity Audit COMPLETE -> Next: Backend & Deploy):**
+   - **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage (`puzzles` M4 + 3D Pie/Bar Lab) — **COMPLETE (`1ec39c4`)**.
+   - **Extra Official PYQ PDFs:** Talathi `17 Aug` Shifts #2 & #3 (`008eaab`, `adfb1ee`) + MPSC Group C Prelims 2022 (`bd9ae0b`) — **COMPLETE (10 Official + 2 Sample Papers LIVE)**.
+   - **Beginner Clarity Audit (All 24 Chapters & 1-Page Notes):** Removed literal backticks/bold across `5` chapters (`coding-decoding`, `counting-mirror`, `seating-ranking`, `series`, `venn-syllogism`), wrapped wide `buddhimatta.ts` KaTeX boxes for 292px Mobile fit (`0` overflow across `483/483` formulas) — **COMPLETE**.
+   - **Remaining Production Milestone:** Audit/verify Backend routes (`/api/razorpay/*`, `/api/coupons/*`, `/api/admin/*`), configure dedicated `.env.local` (`Firebase Auth/Admin + Razorpay`), & Vercel Production Deploy!
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
@@ -69,7 +69,7 @@
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).
 
 ## 5. Active Email-Switch Resume Checkpoint
-- **Last Completed & Verified Milestone:** `talathi-2023-aug17-s3` (Talathi Bharti `17 Aug 2023 • Shift 3 • TCS`, `25` Qs / `50` Marks, verified with `06 Dec 2023` Objections PDF — `Phase C #3` & Day 1 TCS 3-Shift Series complete!).
-- **Mandatory Next Cross-Check Target:** Cross-check `talathi-2023-aug17-s3` (`src/lib/pyqs/papers/talathi-2023-aug17-s3.ts`, `src/lib/pyqs/index.ts`, `src/lib/pyqs/vault.ts`, `src/lib/access.ts` Pro lock) BEFORE starting next Phase C Option A/B.
-- **Recommended Next Option (`Phase C — Option A`):** Run the dedicated **Beginner Clarity Audit (`शून्य पाया` व सोपे स्पष्टीकरण)** across all **24 Interactive Chapters & 1-Page Trick Notes** (`Ankganit 14 + Buddhimatta 10`)!
-- **Next Option B (Zero Skipped Items):** Configure `.env.local` (**Firebase Auth/Admin + Razorpay Webhook**) & Production Deploy / Vercel verification.
+- **Last Completed & Verified Milestone:** **Beginner Clarity Audit** across all `24` chapters (`96` modules, `0` markdown artifacts) & all `24` 1-page notes (`483/483` KaTeX valid, Mobile `390×844` `0` overflow).
+- **Mandatory Next Cross-Check Target:** Cross-check the Clarity Audit changes (`coding-decoding.ts`, `counting-mirror.ts`, `seating-ranking.ts`, `series.ts`, `venn-syllogism.ts`, `buddhimatta.ts`, `access.ts` Pro lock) BEFORE starting Backend/Deploy wiring.
+- **Recommended Next Option (`Phase C — Final Option A`):** Full **Backend, Auth, Razorpay Webhook & Legal/KYC Production Readiness Audit** (verify `/api/*`, Firebase isolation, `.env.local` template, `/about`, `/pricing`, `/privacy`, `/terms`, `/refund`, `/contact`) before configuring credentials and deploying to Vercel!
+- **Next Option B:** Guide user step-by-step to populate dedicated `C:\Spardha3D\.env.local` (`Firebase` + `Razorpay`) & deploy to Vercel.

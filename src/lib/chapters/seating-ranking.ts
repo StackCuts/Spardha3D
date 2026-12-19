@@ -207,7 +207,7 @@ export const SEATING_RANKING_MODULES: ChapterTopicModule[] = [
     examTrap: {
       mr: "सावधान ट्रॅप: टोकांना A व B आहेत म्हणजे A डावीकडेच आणि B उजवीकडेच असे धरू नका — ते बदलू शकतात, पण आपल्या प्रश्नात (C च्या लगत उजवीकडे) E ची जागा १००% पक्की आहे!",
       semi: "Trap: Do not lock A on the far left unless stated — solve directly for the unique middle slots!",
-      en: "Trap: Leave symmetric end pairs flexible (`A/B`) until another clue breaks the tie.",
+      en: "Trap: Leave symmetric end pairs flexible (A/B) until another clue breaks the tie.",
     },
   },
 ];

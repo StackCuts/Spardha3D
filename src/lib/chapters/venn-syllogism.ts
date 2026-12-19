@@ -154,7 +154,7 @@ export const VENN_SYLLOGISM_MODULES: ChapterTopicModule[] = [
     },
     examTrap: {
       mr: "सावधान ट्रॅप: 'फक्त काही A हे B' म्हणजे 'सर्व B हे A असू शकतात' का? होय! अडचण फक्त A → B ला असते, B → A ला नाही!",
-      semi: "Trap: Restriction in 'Only a few A are B' is one-way (`All A in B` blocked), NOT `All B in A`!",
+      semi: "Trap: Restriction in 'Only a few A are B' is one-way ('All A in B' blocked), NOT 'All B in A'!",
       en: "Trap: Never block 'All B being A' under 'Only a few A are B'.",
     },
   },
@@ -178,7 +178,7 @@ export const VENN_SYLLOGISM_MODULES: ChapterTopicModule[] = [
       en: "Method 1: Core-First Filling Step by Step",
     },
     basicBody: {
-      mr: "एकूण = 60, मराठी (A) = 35, हिंदी (B) = 30, दोन्ही (A∩B) = 15. आधी मधोमध `15` लिहा. आता फक्त मराठी = 35 − 15 = 20; फक्त हिंदी = 30 − 15 = 15. किमान एक भाषा = 20 + 15 + 15 = 50 ⇒ एकही नाही = 60 − 50 = 10!",
+      mr: "एकूण = 60, मराठी (A) = 35, हिंदी (B) = 30, दोन्ही (A∩B) = 15. आधी मधोमध 15 लिहा. आता फक्त मराठी = 35 − 15 = 20; फक्त हिंदी = 30 − 15 = 15. किमान एक भाषा = 20 + 15 + 15 = 50 ⇒ एकही नाही = 60 − 50 = 10!",
       semi: "Put 15 in middle first. Only A = 35−15 = 20; Only B = 30−15 = 15. Union = 20+15+15 = 50 ⇒ Neither = 60−50 = 10!",
       en: "Subtract overlap from each total to isolate Only A and Only B, then sum cleanly.",
     },

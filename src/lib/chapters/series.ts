@@ -169,7 +169,7 @@ export const SERIES_MODULES: ChapterTopicModule[] = [
     },
     summary: {
       mr: "a_ca_cab_ab_ सारख्या मालिकेसाठी पर्याय बसवून वेळ वाया घालवू नका! फक्त रिकाम्या जागांसह 'एकूण अक्षरे मोजा' आणि त्यांचे समान गट (उदा. 12 = 3×4 किंवा 4×3) पाडा — लगेच लय सापडते!",
-      semi: "Never waste minutes testing all 4 options on `a_ca_c...`! Count TOTAL characters including blanks and slice into equal blocks (12 → 3×4 or 4×3).",
+      semi: "Never waste minutes testing all 4 options on a_ca_c...! Count TOTAL characters including blanks and slice into equal blocks (12 → 3×4 or 4×3).",
       en: "Count total length N (letters + blanks) and partition into equal cyclic blocks to reveal the template instantly.",
     },
     basicTitle: {
@@ -189,7 +189,7 @@ export const SERIES_MODULES: ChapterTopicModule[] = [
     },
     shortcutBody: {
       mr: "एकूण अक्षरे + रिकाम्या जागा मोजा: N = 12 ⇒ 3 किंवा 4 चे गट पाडा; N = 15 ⇒ 3 किंवा 5 चे गट; N = 16 ⇒ 4 चे 4 गट; N = 20 ⇒ 4 किंवा 5 चे गट. पहिल्या अक्षरावरून गटाची लय तपासा!",
-      semi: "N=12 → blocks of 3 or 4; N=15 → 3 or 5; N=16 → 4×4; N=20 → 4×5. Slice by `|` and match every position across blocks!",
+      semi: "N=12 → blocks of 3 or 4; N=15 → 3 or 5; N=16 → 4×4; N=20 → 4×5. Slice by '|' and match every position across blocks!",
       en: "Factor N into uniform slices (3, 4, or 5) and align missing positions across repeated blocks.",
     },
     shortcutFormulaLatex:
@@ -201,12 +201,12 @@ export const SERIES_MODULES: ChapterTopicModule[] = [
     },
     exampleAnswer: {
       mr: "एकूण जागा = 12 (8 अक्षरे + 4 रकाने) ⇒ 3-3 चे 4 गट पाडा: [a_c] | [a_c] | [ab_] | [ab_]. प्रत्येक गट 'abc' बनतो! म्हणून रिकाम्या जागा = b, b, c, c ⇒ 'bbcc'!",
-      semi: "Total = 12 → four 3-letter blocks: [a_c] | [a_c] | [ab_] | [ab_]. Every block repeats `abc` ⇒ blanks = bbcc!",
-      en: "12 chars slice into four `abc` blocks ⇒ blanks are `bbcc`.",
+      semi: "Total = 12 → four 3-letter blocks: [a_c] | [a_c] | [ab_] | [ab_]. Every block repeats 'abc' ⇒ blanks = bbcc!",
+      en: "12 chars slice into four 'abc' blocks ⇒ blanks are bbcc.",
     },
     examTrap: {
       mr: "सावधान ट्रॅप: अक्षरे मोजताना रिकाम्या जागा ('_') मोजायचे विसरू नका! फक्त लिहिलेली ८ अक्षरे मोजली तर गट चुकतात.",
-      semi: "Trap: Always count the blank slots (`_`) as part of total length N before factoring into blocks!",
+      semi: "Trap: Always count the blank slots ('_') as part of total length N before factoring into blocks!",
       en: "Trap: Total length N must include both given letters and empty underscores.",
     },
   },

@@ -74,7 +74,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 1: Align Ranks Vertically to Spot Differences",
     },
     basicBody: {
-      mr: "शब्द `MPSC` (13, 16, 19, 3) आणि कोड `ORUE` (15, 18, 21, 5) एकाखाली एक लिहा. लगेच दिसते: 13+2=15, 16+2=18, 19+2=21, 3+2=5 ⇒ संपूर्ण शब्दाला सरळ `+2` नियम आहे!",
+      mr: "शब्द 'MPSC' (13, 16, 19, 3) आणि कोड 'ORUE' (15, 18, 21, 5) एकाखाली एक लिहा. लगेच दिसते: 13+2=15, 16+2=18, 19+2=21, 3+2=5 ⇒ संपूर्ण शब्दाला सरळ +2 नियम आहे!",
       semi: "Align MPSC (13,16,19,3) with ORUE (15,18,21,5) ⇒ clear uniform +2 pattern!",
       en: "Writing letter numbers immediately turns letter puzzles into simple arithmetic.",
     },
@@ -84,7 +84,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 2: Cross-Swaps & Escalating Shifts",
     },
     shortcutBody: {
-      mr: "१) सरळ फरक: प्रत्येक अक्षरात +k किंवा −k (उदा. +2). २) चढता फरक: +1, +2, +3, +4... किंवा एक आड +1, −1. ३) शेवट-ते-पहिले क्रॉस (Reverse Shift): पहिल्या अक्षराचा नियम शेवटी लिहितात (उदा. `ROSE` चे शेवटून `E+1, S+1, O+1, R+1`). ४) गट अदलाबदल: ६ अक्षरी शब्द असेल तर `3-3` अर्धे उलट किंवा `2-2` जोड्या पलटणे (उदा. `POLICE` → `OP-IL-EC`).",
+      mr: "१) सरळ फरक: प्रत्येक अक्षरात +k किंवा −k (उदा. +2). २) चढता फरक: +1, +2, +3, +4... किंवा एक आड +1, −1. ३) शेवट-ते-पहिले क्रॉस (Reverse Shift): पहिल्या अक्षराचा नियम शेवटी लिहितात (उदा. 'ROSE' चे शेवटून E+1, S+1, O+1, R+1). ४) गट अदलाबदल: ६ अक्षरी शब्द असेल तर 3-3 अर्धे उलट किंवा 2-2 जोड्या पलटणे (उदा. 'POLICE' → OP-IL-EC).",
       semi: "1) Uniform ±k, 2) Escalating +1,+2,+3, 3) Reverse-end shift (last letter shifts to first!), 4) Pair/Half-swap (POLICE → OP|IL|EC).",
       en: "Always check Reverse-End shifting if the first-to-first letter gap looks random!",
     },
@@ -116,7 +116,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Numeric Word Coding & TCS Direct Symbol Puzzles",
     },
     summary: {
-      mr: "जेव्हा `CAT = 24` किंवा `PEN = 35` दिले जाते, तेव्हा समजा की अक्षरांच्या क्रमांकांची बेरीज वापरली आहे! कधी बेरीज थेट असते, तर कधी विरुद्ध क्रमांकांची बेरीज किंवा × अक्षरांची संख्या वापरली जाते.",
+      mr: "जेव्हा 'CAT = 24' किंवा 'PEN = 35' दिले जाते, तेव्हा समजा की अक्षरांच्या क्रमांकांची बेरीज वापरली आहे! कधी बेरीज थेट असते, तर कधी विरुद्ध क्रमांकांची बेरीज किंवा × अक्षरांची संख्या वापरली जाते.",
       semi: "Word-to-Number puzzles sum forward ranks (CAT=3+1+20=24), opposite ranks, or multiply by letter count.",
       en: "Test direct rank sum, opposite rank sum, and letter-count multipliers for numeric coding.",
     },
@@ -126,7 +126,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 1: Sum Forward Ranks First",
     },
     basicBody: {
-      mr: "`CAT`: C=3, A=1, T=20 ⇒ बेरीज 3 + 1 + 20 = 24 (बरोबर!). आता `DOG`: D=4, O=15, G=7 ⇒ 4 + 15 + 7 = 26! जर `CAT = 48` असेल तर बेरीज 24 × 2 = 48 (दुप्पट नियम!).",
+      mr: "'CAT': C=3, A=1, T=20 ⇒ बेरीज 3 + 1 + 20 = 24 (बरोबर!). आता 'DOG': D=4, O=15, G=7 ⇒ 4 + 15 + 7 = 26! जर CAT = 48 असेल तर बेरीज 24 × 2 = 48 (दुप्पट नियम!).",
       semi: "CAT = 3+1+20 = 24; DOG = 4+15+7 = 26. If CAT = 48, rule is Sum × 2!",
       en: "Compare your sum against the given number to spot ×2, +length, or opposite-sum rules.",
     },
@@ -136,7 +136,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 2: Number Code Checklist & Direct Symbol Lookup",
     },
     shortcutBody: {
-      mr: "१) सरळ बेरीज (Sum). २) विरुद्ध अक्षरांची बेरीज: जर `GO = 32` असेल तर G(7)+O(15)=22 नाही, विरुद्ध T(20)+L(12)=32! ३) बेरीज × अक्षर संख्या (किंवा स्वर संख्या). ४) प्रत्येक अक्षराचा स्वतःचा अंक / सिंगल डिजिट (उदा. `J=10 → 1+0=1`). ५) सिम्बॉल कोडिंग (`WORK = 5@#2` व `EAT = 3$7`): जर विचारलेल्या शब्दातील सर्व अक्षरे उदाहरणांमध्ये सापडली, तर काहीही गणित न करता समोरचा अंक/चिन्ह जसाच्या तसा कॉपी करा (`KITE = 2?73`)!",
+      mr: "१) सरळ बेरीज (Sum). २) विरुद्ध अक्षरांची बेरीज: जर GO = 32 असेल तर G(7)+O(15)=22 नाही, विरुद्ध T(20)+L(12)=32! ३) बेरीज × अक्षर संख्या (किंवा स्वर संख्या). ४) प्रत्येक अक्षराचा स्वतःचा अंक / सिंगल डिजिट (उदा. J=10 → 1+0=1). ५) सिम्बॉल कोडिंग (WORK = 5@#2 व EAT = 3$7): जर विचारलेल्या शब्दातील सर्व अक्षरे उदाहरणांमध्ये सापडली, तर काहीही गणित न करता समोरचा अंक/चिन्ह जसाच्या तसा कॉपी करा!",
       semi: "Check: 1) Sum, 2) Opposite sum (GO→T+L=32), 3) Digit-sum (J=10→1), 4) Sum × N, 5) Direct Symbol Copy if all asked letters already appear in examples!",
       en: "For symbol codes (WORK=5@#2), check if all target letters exist in the given words for direct lookup.",
     },
@@ -153,8 +153,8 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "16 + 15 + 12 + 9 + 3 + 5 = 60.",
     },
     examTrap: {
-      mr: "सावधान ट्रॅप: मोठी बेरीज दिसेल तेव्हा आधी सरळ बेरीज न जमल्यास लगेच `(27 × अक्षरे) − सरळ बेरीज` करून विरुद्ध बेरीज तपासा — उदाहरणार्थ `GO = 32` किंवा `Z = 1, A = 26`!",
-      semi: "Trap: Watch for reversed numbering (`Z=1..A=26`): quickly test Opposite Sum = 27×N − Direct Sum!",
+      mr: "सावधान ट्रॅप: मोठी बेरीज दिसेल तेव्हा आधी सरळ बेरीज न जमल्यास लगेच (27 × अक्षरे) − सरळ बेरीज करून विरुद्ध बेरीज तपासा — उदाहरणार्थ GO = 32 किंवा Z = 1, A = 26!",
+      semi: "Trap: Watch for reversed numbering (Z=1..A=26): quickly test Opposite Sum = 27×N − Direct Sum!",
       en: "Trap: Quickly flip Direct Sum to Opposite Sum via (27×N − Direct Sum) without re-counting letters.",
     },
   },
@@ -178,8 +178,8 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 1: Line-by-Line Common Word & Code Cancellation",
     },
     basicBody: {
-      mr: "वाक्य १: `good morning sir` = `la pa ka`. वाक्य २: `morning tea good` = `ka si la`. दोन्ही वाक्यांत `good` आणि `morning` समान आहेत; उजवीकडे `la` आणि `ka` समान आहेत. उरलेले एकमेव `sir = pa` आणि `tea = si` एका क्षणात वेगळे होतात!",
-      semi: "Compare 2 lines: common words `{good, morning}` match common codes `{la, ka}` ⇒ unique leftovers `sir=pa` and `tea=si` instantly!",
+      mr: "वाक्य १: 'good morning sir' = 'la pa ka'. वाक्य २: 'morning tea good' = 'ka si la'. दोन्ही वाक्यांत 'good' आणि 'morning' समान आहेत; उजवीकडे 'la' आणि 'ka' समान आहेत. उरलेले एकमेव 'sir = pa' आणि 'tea = si' एका क्षणात वेगळे होतात!",
+      semi: "Compare 2 lines: common words {good, morning} match common codes {la, ka} ⇒ unique leftovers sir=pa and tea=si instantly!",
       en: "Cancel matching word pairs across lines to isolate unique code mappings.",
     },
     shortcutTitle: {
@@ -188,7 +188,7 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Method 2: One-Step Lookup Rule for Substitution Word Traps",
     },
     shortcutBody: {
-      mr: "१) नेहमी शेवटचा खरा प्रश्न आधी वाचा: उदा. 'रक्ताचा रंग कोणता?' ⇒ खरे उत्तर = `लाल`. २) आता वर पहा 'लालला काय म्हणतात (Called)?' जर दिले असेल 'लालला निळा, निळ्याला हिरवा म्हणतात' ⇒ उत्तर फक्त १ पाऊल पुढे **`निळा`** (पुढे हिरवा घेऊ नका!). ३) जर मराठीत `'लाल म्हणजे निळा'` आणि `'काळा म्हणजे लाल'` (Means) असेल, तर खऱ्या उत्तराच्या (`लाल`) आधी काय दिलेय (`काळा`) ते उत्तर येते!",
+      mr: "१) नेहमी शेवटचा खरा प्रश्न आधी वाचा: उदा. 'रक्ताचा रंग कोणता?' ⇒ खरे उत्तर = लाल. २) आता वर पहा 'लालला काय म्हणतात (Called)?' जर दिले असेल 'लालला निळा, निळ्याला हिरवा म्हणतात' ⇒ उत्तर फक्त १ पाऊल पुढे 'निळा' (पुढे हिरवा घेऊ नका!). ३) जर मराठीत 'लाल म्हणजे निळा' आणि 'काळा म्हणजे लाल' (Means) असेल, तर खऱ्या उत्तराच्या ('लाल') आधी काय दिलेय ('काळा') ते उत्तर येते!",
       semi: "Read real question FIRST (e.g., Sky = Blue). For 'Called as': jump +1 forward from real answer. Never follow the chain further!",
       en: "Identify the factual answer first, then perform strictly one substitution step.",
     },
@@ -200,12 +200,12 @@ export const CODING_DECODING_MODULES: ChapterTopicModule[] = [
       en: "Ex: Red→White, White→Black, Black→Blue, Blue→Yellow. Color of Sky?",
     },
     exampleAnswer: {
-      mr: "आकाशाचा खरा रंग = निळा. प्रश्न विचारतो 'निळ्याला काय म्हटले?' ⇒ निळ्याला **पिवळा** म्हटले! उत्तर = पिवळा (१ पाऊल पुढे).",
+      mr: "आकाशाचा खरा रंग = निळा. प्रश्न विचारतो 'निळ्याला काय म्हटले?' ⇒ निळ्याला 'पिवळा' म्हटले! उत्तर = पिवळा (१ पाऊल पुढे).",
       semi: "Real color of sky = Blue. 'Blue is called Yellow' ⇒ Answer = Yellow!",
       en: "Sky is Blue, and Blue is called Yellow ⇒ Yellow.",
     },
     examTrap: {
-      mr: "सावधान ट्रॅप: एकापेक्षा जास्त पावले पुढे जाऊ नका, आणि वाक्याच्या क्रमाने कोडिंग मानू नका! `la pa ka` म्हणजे पहिला शब्द पहिलाच कोड असेल असे अजिबात नसते — फक्त दोन वाक्यांतील सामायिक (Common) शब्दांवरूनच कोड ठरतो.",
+      mr: "सावधान ट्रॅप: एकापेक्षा जास्त पावले पुढे जाऊ नका, आणि वाक्याच्या क्रमाने कोडिंग मानू नका! 'la pa ka' म्हणजे पहिला शब्द पहिलाच कोड असेल असे अजिबात नसते — फक्त दोन वाक्यांतील सामायिक (Common) शब्दांवरूनच कोड ठरतो.",
       semi: "Trap: In Sentence Coding, codes are NOT positionally ordered! Always match common words across lines.",
       en: "Trap: Sentence codes are unordered; never match 1st word to 1st code without cross-checking another line.",
     },
@@ -347,7 +347,7 @@ export const CODING_DECODING_GAME_DECK: ChapterGameDeck = {
     {
       id: "cd-s7",
       prompt: {
-        mr: "जर 'WORK' = '5@#2' आणि 'EAT' = '3$7', तर डायरेक्ट कोडनुसार 'KITE' (I='$' मानून नाही तर 'ATE') म्हणजे 'TAKE' कसे लिहाल?",
+        mr: "जर 'WORK' = '5@#2' आणि 'EAT' = '3$7' असेल, तर डायरेक्ट कोडनुसार 'TAKE' कसे लिहाल?",
         semi: "If WORK = '5@#2' and EAT = '3$7', what is the direct symbol code for 'TAKE'?",
         en: "Direct symbol code for 'TAKE' from WORK='5@#2' and EAT='3$7':",
       },
@@ -404,7 +404,7 @@ export const CODING_DECODING_GAME_DECK: ChapterGameDeck = {
     {
       id: "cd-s10",
       prompt: {
-        mr: "एका संकेतानुसार 'ROSE' चे अक्षरे उलट क्रमाने (+1) करून 'FTPS' लिहिले (`E+1=F, S+1=T, O+1=P, R+1=S`), तर 'LAMP' कसे लिहाल?",
+        mr: "एका संकेतानुसार 'ROSE' चे अक्षरे उलट क्रमाने (+1) करून 'FTPS' लिहिले (E+1=F, S+1=T, O+1=P, R+1=S), तर 'LAMP' कसे लिहाल?",
         semi: "If 'ROSE' is reversed and shifted +1 per letter to form 'FTPS', how is 'LAMP' coded?",
         en: "Reverse 'LAMP' and shift each letter by +1 (like ROSE → FTPS):",
       },
