@@ -1289,4 +1289,134 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
     ],
     chapterHubHref: "/books/buddhimatta/venn-syllogism/",
   },
+  {
+    chapterId: "puzzles",
+    bookId: "buddhimatta",
+    chapterNumber: 10,
+    title: {
+      mr: "कूटप्रश्न, तुलना कोडी व Data Interpretation (Pie/Bar DI)",
+      semi: "Logical Puzzles, Handshakes/Heads–Legs & Pie/Bar Data Interpretation",
+      en: "Analytical Puzzles & Quantitative Data Interpretation (Pie/Bar/Table DI)",
+    },
+    weightageMarks: "3–6 Marks High-Weight",
+    examProbabilityLabel: {
+      mr: "MPSC Combine व TCS तलाठी/पोलीस भरतीमध्ये मजले कोडी, हातमिळवणी, डोके-पाय आणि Pie/Bar DI चे ३–६ हमखास गुण",
+      semi: "3–6 guaranteed marks in MPSC Combine & TCS exams across Floor Grids, Handshakes, Heads–Legs & DI",
+      en: "High-yield analytical reasoning and DI topic across Prelims and Saralseva papers",
+    },
+    blueprintSummary: {
+      mr: "मजले व क्रम कोडी सोडवताना आधी ठोस Anchor जागा बसवा; 'लगेच वर' = जोडलेला ब्लॉक; हातमिळवणीसाठी n(n−1)/2 तर ४-पायी प्राण्यासाठी (L−2H)/2; आणि Pie Chart मध्ये 36° = 10% (1% = 3.6°) ही चावी वापरा.",
+      semi: "Lock fixed Anchor slots first in Floor/Rank grids; use n(n−1)/2 for handshakes, (L−2H)/2 for 4-legged animals, and 36° = 10% for instant Pie DI.",
+      en: "Anchor definite clues in grids, apply direct pairwise/leg formulas, and convert Pie DI via 36° = 10%.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "pz-hs",
+        title: {
+          mr: "हातमिळवणी, सामने व भेटवस्तू सूत्रे",
+          semi: "Handshakes, Matches & Gift Exchange",
+          en: "Pairwise Handshake vs Gift Formula",
+        },
+        latex: "H = \\frac{n(n-1)}{2} \\quad|\\quad \\text{Gifts} = n(n-1)",
+        note: {
+          mr: "हस्तांदोलन व साखळी सामन्यात २ ने भागतो; पण एकमेकांना भेटवस्तू देताना (Gifts) २ ने भागत नाही! उलट प्रश्नात 2H चे लगतचे २ अवयव पाडा (उदा. 132 = 12×11).",
+          semi: "Divide by 2 for mutual handshakes/matches; never divide for mutual gifts. Reverse: factor 2H into consecutive numbers!",
+          en: "Halve for symmetric pairs; keep full n(n−1) for directional exchanges.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pz-legs",
+        title: {
+          mr: "डोके व पाय (२-पायी व ४-पायी प्राणी ट्रिक)",
+          semi: "Heads & Legs Shortcut (4-Legged vs 2-Legged)",
+          en: "Instant 4-Legged Animal Formula",
+        },
+        latex: "N_4 = \\frac{L - 2H}{2}, \\quad N_2 = H - N_4",
+        note: {
+          mr: "समीकरण x, y न मांडता एकूण पायांमधून (L) डोक्यांच्या दुप्पट (2H) वजा करून निम्मे करा — थेट गायी/हरणे मिळतात!",
+          semi: "Skip x, y algebra: subtract 2×Heads from Legs and halve to get 4-legged count instantly!",
+          en: "Half of excess legs (L − 2H)/2 yields the count of four-legged animals.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "pz-di",
+        title: {
+          mr: "Pie Chart (360° ↔ 100%) व Bar DI % चावी",
+          semi: "Pie DI Degree–Percent Key & Bar DI % Change",
+          en: "Pie Angle Conversion & DI Growth Rate",
+        },
+        latex: "1\\% = 3.6^\\circ,\\; 10\\% = 36^\\circ \\quad|\\quad \\Delta = \\frac{\\theta_1 - \\theta_2}{360^\\circ} \\times \\text{Total}",
+        note: {
+          mr: "दोन Pie विभागांमधील फरक काढताना स्वतंत्र रुपये न काढता आधी कोन वजा करा (Δθ ÷ 3.6 = Δ%). Bar/Table DI मध्ये मूळ वर्ष नेहमी छेदात ठेवा.",
+          semi: "Subtract Pie angles first (Δθ / 360 × Total) instead of computing each rupee value separately!",
+          en: "Compute angular difference Δθ before scaling by Total; always divide Bar DI change by the Old base.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "pz-m1",
+        wrong: {
+          mr: "भेटवस्तू वाटप (Gift Exchange) आणि 'कोणते % कोणाच्या पेक्षा जास्त' मध्ये चुकीचा छेद वापरणे",
+          semi: "Dividing Gift Exchange by 2, or taking the NEW value as base in % Increase DI",
+          en: "Using n(n−1)/2 for gifts or dividing % increase by the final value",
+        },
+        right: {
+          mr: "भेटवस्तू = n(n−1) (भागाकार २ नाही!). तसेच '२०२२ पेक्षा २०२३ मध्ये किती % वाढ?' साठी नेहमी २०२२ ची मूळ किंमत छेदात घ्या.",
+          semi: "Gifts use n(n−1) without /2; '% growth from 2022 to 2023' ALWAYS divides by 2022!",
+          en: "Keep full n(n−1) for directional gifts and Old value as denominator in % growth.",
+        },
+      },
+      {
+        id: "pz-m2",
+        wrong: {
+          mr: "Pie Chart मधील '72°' ला थेट '72%' मानणे किंवा दोन्ही विभाग स्वतंत्र काढून वेळ वाया घालवणे",
+          semi: "Confusing 72° directly with 72% instead of dividing by 3.6° (= 20%)",
+          en: "Treating central degrees as direct percentages without the 3.6° conversion factor",
+        },
+        right: {
+          mr: "१% = ३.६° लक्षात ठेवा: ३६°=१०%, ५४°=१५%, ७२°=२०%, ९०°=२५%, १०८°=३०%!",
+          semi: "Always divide degrees by 3.6 (36°=10%, 54°=15%, 72°=20%, 90°=25%, 108°=30%)!",
+          en: "Use the golden 18° = 5% and 36° = 10% scale on every Pie Chart problem.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "pz-ex1",
+        marksLabel: { mr: "MPSC Pie DI टाइप", semi: "MPSC Pie DI Type", en: "MPSC Pie DI Type" },
+        question: {
+          mr: "एकूण मासिक बजेट ₹४०,००० असून शिक्षण 90° व प्रवास 54° असल्यास, या दोन्हींमधील खर्चाचा फरक किती रुपये?",
+          semi: "Total monthly budget is ₹40,000. Education is 90° and Travel is 54°. Find their spending difference.",
+          en: "Budget = ₹40,000. Education = 90°, Travel = 54°. Spending difference?",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: कोनांचा फरक घ्या ⇒ Δθ = 90° − 54° = 36°.",
+              semi: "Step 1: Subtract angles first ⇒ Δθ = 90° − 54° = 36°.",
+              en: "Step 1: Δθ = 90° − 54° = 36°.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: ३६° म्हणजे १०% (१/१०) ⇒ ₹४०,००० चा १/१० भाग = ₹४,०००!",
+              semi: "Step 2: 36° = 10% = 1/10 ⇒ 1/10 of ₹40,000 = ₹4,000!",
+              en: "Step 2: (36/360) × 40,000 = ₹4,000.",
+            },
+            latex: "\\Delta = \\frac{36^\\circ}{360^\\circ} \\times 40000 = ₹4,000",
+          },
+        ],
+        finalAnswer: { mr: "₹४,०००", semi: "₹4,000", en: "₹4,000" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/puzzles/",
+  },
 ];

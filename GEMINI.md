@@ -39,9 +39,10 @@
    - **#13 `coding-decoding` (`CodingDecoding3DStage` 3D EJOTY Shifts & Opposite Pairs Sum=27 + Live Word-Rank Tester + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`7d60396`)**
    - **#14 `series` (`Series3DStage` 3D Difference Ladder Δ₁/Δ₂ & Power Towers n²±n/n³−n + Live Solver & Cyclic Slicer + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`4806d89`)**
    - **#15 `blood-relations` (`BloodRelations3DStage` 3D Generation Tree Layers G+2..G0 & Coded ΔG Ladder + Live Marathi Relation Tester + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`1923a25`)**
-   - **#16 `seating-ranking` (`SeatingRanking3DStage` 3D Row Ranking L+R−1 & Circular In/Out Table + Live Max/Min Overlap Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
+   - **#16 `seating-ranking` (`SeatingRanking3DStage` 3D Row Ranking L+R−1 & Circular In/Out Table + Live Max/Min Overlap Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`db71b64`)**
+   - **#17 `puzzles` (`PuzzlesDI3DStage` 3D Floor/Comparison Tower & 3D Pie 360°/Bar DI Lab + Handshakes/Heads–Legs & Pie °↔₹ Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
    - **Remaining Chapters Queue:**
-     - **Buddhimatta (`1` remaining + `1` starter upgrade):** `puzzles` (include Data Interpretation Pie/Bar/Table DI coverage), plus `cubes-dice` full 4-module upgrade.
+     - **Buddhimatta (`0` missing new + `1` starter upgrade):** `cubes-dice` full 4-module upgrade (`ChapterModulesDeck` + Mini-Lab + 60s Sprint/Match + 1-Page Note). (Note: Data Interpretation `Pie/Bar/Table DI` is now integrated inside `#17 puzzles`, plus additional dedicated Phase C DI practice sets if desired.)
      - **Ankganit (`5` remaining + `1` starter upgrade):** `number-system`, `fractions-decimals`, `lcm-hcf`, `indices-surds`, `mensuration-area`, plus `foundation-math` full 4-module upgrade.
 3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
    - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
