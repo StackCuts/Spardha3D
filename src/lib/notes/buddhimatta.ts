@@ -262,6 +262,136 @@ export const BUDDHIMATTA_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/buddhimatta/coding-decoding/",
   },
   {
+    chapterId: "blood-relations",
+    bookId: "buddhimatta",
+    chapterNumber: 3,
+    title: {
+      mr: "नातेसंबंध — पिढी चार्ट (+/−), 'माझ्या' पासून उलटे चालणे व सांकेतिक ΔG ट्रिक",
+      semi: "Blood Relations — Tree Symbols, 'My' Reverse Anchor & Coded ΔG Notes",
+      en: "Blood Relations — Family Trees, Pointing & Coded Elimination Notes",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये हमखास २ ते ४ प्रश्न येणारा घटक",
+      semi: "Guaranteed 2–4 marks across Police Bharti, Talathi TCS & MPSC Combine",
+      en: "High-accuracy 2–4 question topic across Maharashtra exams",
+    },
+    blueprintSummary: {
+      mr: "पुरुष (+), स्त्री (−), पती-पत्नी (⇔) चिन्हे वापरा; फोटो प्रश्नात 'माझ्या / मी' पासून तुकडा जोडा; सांकेतिक नात्यांत लिंग + पिढी फरक ΔG मोजून ३ पर्याय बाद करा; आणि 'A चे B शी' मध्ये नेहमी A चे उत्तर द्या.",
+      semi: "Draw trees with (+/−/⇔), break pointing clues at 'Me/My', eliminate coded options via Target Gender + ΔG sum, and answer for the person before 'चे/ची'.",
+      en: "Standardize gender/generation symbols, split dialogue clues at 'Me', prune coded choices with ΔG, and avoid subject-reversal.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "br-symbols",
+        title: {
+          mr: "पिढी चार्ट व मराठी शब्द फरक",
+          semi: "Tree Notation & Marathi Kinship Pairs",
+          en: "Tree Symbols & Key Kinship Distinctions",
+        },
+        latex: "(+) = \\text{पुरुष} \\;|\\; (-) = \\text{स्त्री} \\;|\\; \\Leftrightarrow = \\text{पती-पत्नी} \\;|\\; \\text{भाऊ} \\to \\text{पुतण्या},\\; \\text{बहीण} \\to \\text{भाचा}",
+        note: {
+          mr: "भावाचा मुलगा = पुतण्या आणि बहिणीचा मुलगा = भाचा; तसेच मुलाची पत्नी = सून आणि मुलीचा पती = जावई.",
+          semi: "Brother's son = पुतण्या | Sister's son = भाचा | Son's wife = सून | Daughter's husband = जावई.",
+          en: "Keep paternal (पुतण्या/काका) and maternal (भाचा/मामा) terms strictly separated.",
+        },
+        tag: "Concept",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "br-delta-g",
+        title: {
+          mr: "सांकेतिक नाते ΔG पिढी बाद ट्रिक",
+          semi: "Coded Relation Generation Delta (ΔG) Rule",
+          en: "Generation Gap Elimination Formula",
+        },
+        latex: "\\Delta G(\\text{वडील/आई})=+1 \\;|\\; \\Delta G(\\text{भाऊ/पत्नी})=0 \\;|\\; \\Delta G(\\text{मुलगा})=-1",
+        note: {
+          mr: "आजोबांसाठी ΔG = +2 व पुरुष (+), तर वडिलांसाठी ΔG = +1 व पुरुष (+) हवा — लगेच ३ पर्याय बाद होतात!",
+          semi: "Match Target Gender first, then check cumulative ΔG (+2 for Grandfather, +1 for Father, 0 for Sibling).",
+          en: "Target gender + ΔG sum eliminates 3 wrong options before drawing a tree.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "br-who-to-whom",
+        title: {
+          mr: "'A चे B शी नाते?' — A उत्तर नियम",
+          semi: "'How is A related to B?' Subject-First Rule",
+          en: "Preventing Answer Reversal ('A चे B शी')",
+        },
+        latex: "\\text{A चे B शी नाते?} \\implies \\text{B हा A ला काय म्हणतो? (उत्तर = A)}",
+        note: {
+          mr: "'चे / ची' आधी जे नाव असेल, त्याचे नाते सांगा — काका व पुतण्या उलट होऊ देऊ नका!",
+          semi: "Always label the first person ('A') from B's viewpoint — never swap Uncle and Nephew!",
+          en: "Output the role of A relative to B, never the reverse.",
+        },
+        tag: "Formula",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "br-m1",
+        wrong: {
+          mr: "नावावरून (किरण, सोनू, ज्योती) किंवा 'A हा B चा भाऊ' वरून B चे लिंग गृहीत धरणे",
+          semi: "Assuming gender from names or assuming B's gender from 'A is brother of B'",
+          en: "Inferring unstated gender from names or one-sided brother/sister clues",
+        },
+        right: {
+          mr: "फक्त स्पष्ट शब्दांवरूनच (+)/(−) ठरवा; लिंग न दिल्यास उत्तर 'भाऊ किंवा बहीण / ठरवता येत नाही' निवडा.",
+          semi: "Only explicit words like father/mother/husband/wife lock gender; otherwise mark Cannot Be Determined.",
+          en: "Assign gender strictly from explicit kinship words.",
+        },
+      },
+      {
+        id: "br-m2",
+        wrong: {
+          mr: "'A चे B शी नाते काय?' मध्ये चुकून B चे नाते (उलटे उत्तर) टिक करणे",
+          semi: "Answering B's relation to A instead of A's relation to B",
+          en: "Reversing subject and object in 'How is A related to B?'",
+        },
+        right: {
+          mr: "नेहमी 'चे/ची' पूर्वीच्या व्यक्तीवर (A वर) बोट ठेवा आणि त्याचेच नाते निवडा.",
+          semi: "Always answer what the first person (before 'चे/ची') is to the second person.",
+          en: "Anchor on the person preceding 'चे/ची' (A).",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "br-ex1",
+        marksLabel: { mr: "तलाठी / पोलीस टाइप", semi: "Talathi / Police Type", en: "Talathi / Police Type" },
+        question: {
+          mr: "P @ Q म्हणजे P हे Q चे वडील (+1), P % Q म्हणजे P हा Q चा भाऊ (0). तर 'X @ Y % Z' मध्ये X हे Z चे कोण?",
+          semi: "If @ = Father (+1) and % = Brother (0), how is X related to Z in 'X @ Y % Z'?",
+          en: "If @ is Father (+1) and % is Brother (0), find X's relation to Z in 'X @ Y % Z'.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: X(+) हे Y चे वडील आहेत (+1) आणि Y(+) हा Z चा भाऊ आहे (0).",
+              semi: "Step 1: X(+) is Father of Y (+1), and Y(+) is Brother of Z (0).",
+              en: "Step 1: X(+) is father of Y (+1); Y(+) is brother of Z (0).",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: एकूण ΔG = +1 + 0 = +1 आणि X पुरुष (+) असल्याने X हे Z चे 'वडील' आहेत!",
+              semi: "Step 2: Total ΔG = +1 + 0 = +1 with X Male (+) ⇒ X is Father of Z!",
+              en: "Step 2: Total ΔG = +1 and X is male ⇒ X is Z's Father.",
+            },
+            latex: "\\Delta G = (+1) + (0) = +1 \\;\\land\\; X(+) \\implies \\text{X हे Z चे वडील}",
+          },
+        ],
+        finalAnswer: { mr: "वडील", semi: "वडील (Father)", en: "Father" },
+      },
+    ],
+    chapterHubHref: "/books/buddhimatta/blood-relations/",
+  },
+  {
     chapterId: "direction-sense",
     bookId: "buddhimatta",
     chapterNumber: 4,

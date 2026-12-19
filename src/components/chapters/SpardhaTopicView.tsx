@@ -14,6 +14,7 @@ import {
 import { AppShell } from "@/components/shell/AppShell";
 import { AgesLab } from "@/components/chapters/AgesLab";
 import { AveragesLab } from "@/components/chapters/AveragesLab";
+import { BloodRelationsLab } from "@/components/chapters/BloodRelationsLab";
 import { ClockCalendarLab } from "@/components/chapters/ClockCalendarLab";
 import { CodingDecodingLab } from "@/components/chapters/CodingDecodingLab";
 import { CountingMirrorLab } from "@/components/chapters/CountingMirrorLab";
@@ -149,6 +150,7 @@ export function SpardhaTopicView({
   const isCountingMirror = chapter.id === "counting-mirror";
   const isVennSyllogism = chapter.id === "venn-syllogism";
   const isSeries = chapter.id === "series";
+  const isBloodRelations = chapter.id === "blood-relations";
   const isSpeedTrains = chapter.id === "speed-trains";
   const isDirectionSense = chapter.id === "direction-sense";
   const isTimeWork = chapter.id === "time-work";
@@ -162,7 +164,7 @@ export function SpardhaTopicView({
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -207,6 +209,8 @@ export function SpardhaTopicView({
           <VennSyllogismLab chapter={chapter} />
         ) : isSeries ? (
           <SeriesLab chapter={chapter} />
+        ) : isBloodRelations ? (
+          <BloodRelationsLab chapter={chapter} />
         ) : isSpeedTrains ? (
           <SpeedTrainsLab chapter={chapter} />
         ) : isDirectionSense ? (
