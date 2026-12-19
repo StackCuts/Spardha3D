@@ -45,8 +45,8 @@ export function ChapterModulesDeck({
 
   const selectedStyle =
     accentColor === "emerald"
-      ? "border-emerald-600 bg-emerald-50 text-emerald-950 shadow-xs ring-1 ring-emerald-200"
-      : "border-indigo-600 bg-indigo-50 text-indigo-950 shadow-xs ring-1 ring-indigo-200";
+      ? "border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-200"
+      : "border-brand-action bg-brand-soft text-ink ring-1 ring-blue-200";
 
   const pillBadgeStyle =
     accentColor === "emerald"
@@ -90,19 +90,24 @@ export function ChapterModulesDeck({
 
       {children}
 
-      <Card className="border-slate-200 bg-white shadow-xs">
+      <Card className="border-border bg-white shadow-none">
         <CardContent className="p-4 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span
                 className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold ${pillBadgeStyle}`}
               >
-                Module {activeModIdx + 1} of {modules.length} • {activeMod.badge}
+                {t({
+                  mr: `मॉड्यूल ${activeModIdx + 1} / ${modules.length}`,
+                  semi: `Module ${activeModIdx + 1} of ${modules.length}`,
+                  en: `Module ${activeModIdx + 1} of ${modules.length}`,
+                })}{" "}
+                • {activeMod.badge}
               </span>
-              <h2 className="mt-1 text-base font-extrabold text-slate-900">
+              <h2 className="mt-1 text-base font-extrabold text-ink">
                 {t(activeMod.title)}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+              <p className="mt-0.5 text-xs text-ink-muted leading-relaxed">
                 {t(activeMod.summary)}
               </p>
             </div>
@@ -115,24 +120,32 @@ export function ChapterModulesDeck({
               onClick={() => setSolutionTab("basic")}
               className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
                 solutionTab === "basic"
-                  ? "bg-white text-blue-800 shadow-xs"
-                  : "text-slate-600"
+                  ? "bg-white text-brand shadow-xs"
+                  : "text-ink-muted"
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
-              पद्धत १: शून्य पाया
+              {t({
+                mr: "पद्धत १: शून्य पाया",
+                semi: "Method 1: Zero Base",
+                en: "Method 1: Zero Base",
+              })}
             </button>
             <button
               type="button"
               onClick={() => setSolutionTab("shortcut")}
               className={`inline-flex items-center justify-center gap-1 rounded-lg py-2 text-xs font-extrabold cursor-pointer ${
                 solutionTab === "shortcut"
-                  ? "bg-white text-orange-700 shadow-xs"
-                  : "text-slate-600"
+                  ? "bg-white text-saffron-hover shadow-xs"
+                  : "text-ink-muted"
               }`}
             >
               <Zap className="h-3.5 w-3.5" />
-              पद्धत २: १५s ट्रिक
+              {t({
+                mr: "पद्धत २: १५s ट्रिक",
+                semi: "Method 2: 15s Trick",
+                en: "Method 2: 15s Trick",
+              })}
             </button>
           </div>
 

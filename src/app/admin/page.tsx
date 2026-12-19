@@ -29,6 +29,20 @@ function formatPhoneWaHref(raw: string): string | null {
   return null;
 }
 
+function formatOrderDate(ms: number | null): string | null {
+  if (!ms) return null;
+  try {
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(ms));
+  } catch {
+    return null;
+  }
+}
+
 function formatTelHref(raw: string): string | null {
   const digits = raw.replace(/\D/g, "");
   if (digits.length < 10) return null;
@@ -204,7 +218,15 @@ export default function AdminPage() {
   };
 
   const handleGrantPro = async (grant: boolean) => {
-    if (!studentEmail.trim()) return;
+    const emailClean = studentEmail.trim();
+    if (!emailClean) return;
+    if (
+      !grant &&
+      typeof window !== "undefined" &&
+      !window.confirm(`Revoke Spardha3D Pro access from ${emailClean}?`)
+    ) {
+      return;
+    }
     setGrantBusy(true);
     setActionMsg(null);
     setError(null);
@@ -216,7 +238,7 @@ export default function AdminPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ email: studentEmail.trim(), grant }),
+        body: JSON.stringify({ email: emailClean, grant }),
       });
       const json = (await res.json()) as { email?: string; error?: string };
       if (!res.ok) throw new Error(json.error ?? "Action failed");
@@ -237,7 +259,7 @@ export default function AdminPage() {
   if (!authReady) {
     return (
       <AppShell title="Admin Panel" backHref="/profile">
-        <div className="p-4 text-sm text-slate-600">Checking admin session…</div>
+        <div className="p-4 text-sm text-ink-muted">Checking admin session…</div>
       </AppShell>
     );
   }
@@ -246,28 +268,30 @@ export default function AdminPage() {
     return (
       <AppShell title="Admin Panel" backHref="/home">
         <div className="p-4">
-          <Card className="border-red-200 bg-white">
+          <Card className="border-red-200 bg-white shadow-none">
             <CardContent className="p-5 text-center space-y-3">
               <ShieldAlert className="mx-auto h-9 w-9 text-red-500" />
-              <h1 className="text-base font-extrabold text-slate-900">
+              <h1 className="text-base font-extrabold text-ink">
                 Admin Access Required
               </h1>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-ink-muted">
                 Sign in with your authorized Spardha3D Admin Google account to manage coupons,
                 orders, and student Pro passes.
               </p>
               <div className="flex justify-center gap-2 pt-1">
                 {!user && (
-                  <Link href="/login">
-                    <Button variant="accent" size="sm">
-                      Go to Login
-                    </Button>
+                  <Link
+                    href="/login"
+                    className="inline-flex min-h-9 items-center justify-center rounded-lg bg-saffron-cta px-3 text-xs font-semibold text-white transition-colors hover:bg-saffron-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                  >
+                    Go to Login
                   </Link>
                 )}
-                <Link href="/home">
-                  <Button variant="outline" size="sm">
-                    Back to Home
-                  </Button>
+                <Link
+                  href="/home"
+                  className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-ink transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                >
+                  Back to Home
                 </Link>
               </div>
             </CardContent>
@@ -277,26 +301,28 @@ export default function AdminPage() {
     );
   }
 
+  const isInitialLoading = !data && !error;
+
   return (
     <AppShell title="Admin Panel" backHref="/profile">
       <div className="space-y-4 p-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-emerald-600" />
-            <div>
-              <h1 className="text-base font-extrabold text-slate-900">
+          <div className="flex items-center gap-2 min-w-0">
+            <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+            <div className="min-w-0">
+              <h1 className="text-base font-extrabold text-ink">
                 Spardha3D Admin
               </h1>
-              <p className="text-[11px] text-slate-500">{user.email}</p>
+              <p className="truncate text-[11px] text-ink-muted">{user.email}</p>
             </div>
           </div>
           <Button
             variant="outline"
             size="sm"
             onClick={() => void loadOverview()}
-            disabled={loading}
+            disabled={loading || isInitialLoading}
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading || isInitialLoading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
         </div>
@@ -317,34 +343,45 @@ export default function AdminPage() {
           </div>
         )}
 
+        {isInitialLoading && (
+          <div className="space-y-3" aria-live="polite" aria-busy="true">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="h-24 animate-pulse rounded-2xl border border-border bg-white" />
+              <div className="h-24 animate-pulse rounded-2xl border border-border bg-white" />
+            </div>
+            <div className="h-44 animate-pulse rounded-2xl border border-border bg-white" />
+            <p className="text-center text-xs text-ink-muted">Loading admin overview…</p>
+          </div>
+        )}
+
         {data && (
           <>
             {/* KPI Summary */}
             <div className="grid grid-cols-2 gap-2.5">
-              <Card>
+              <Card className="border-border shadow-none">
                 <CardContent className="p-3.5">
-                  <p className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-ink-muted flex items-center gap-1">
                     <BadgeIndianRupee className="h-3.5 w-3.5 text-emerald-600" />
                     Revenue
                   </p>
-                  <p className="mt-1 text-xl font-extrabold text-slate-900">
+                  <p className="mt-1 text-xl font-extrabold text-ink tabular-nums">
                     ₹{data.summary.totalRevenueRupees}
                   </p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-ink-muted tabular-nums">
                     {data.summary.paidOrdersCount} paid orders
                   </p>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="border-border shadow-none">
                 <CardContent className="p-3.5">
-                  <p className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-ink-muted flex items-center gap-1">
                     <Crown className="h-3.5 w-3.5 text-amber-500" />
                     Pro / Users
                   </p>
-                  <p className="mt-1 text-xl font-extrabold text-slate-900">
+                  <p className="mt-1 text-xl font-extrabold text-ink tabular-nums">
                     {data.summary.proUsersCount} / {data.summary.totalUsersCount}
                   </p>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-ink-muted tabular-nums">
                     Commissions: ₹{data.summary.totalCommissionRupees}
                   </p>
                 </CardContent>
@@ -352,56 +389,87 @@ export default function AdminPage() {
             </div>
 
             {/* Create Ambassador Coupon */}
-            <Card>
+            <Card className="border-border shadow-none">
               <CardContent className="p-4 space-y-3">
-                <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 flex items-center gap-1.5">
-                  <Tag className="h-3.5 w-3.5 text-orange-500" />
+                <h2 className="text-xs font-bold uppercase tracking-wide text-ink flex items-center gap-1.5">
+                  <Tag className="h-3.5 w-3.5 text-saffron-cta" />
                   Add / Update Ambassador Coupon
                 </h2>
                 <form onSubmit={handleSaveCoupon} className="space-y-2.5">
                   <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      required
-                      placeholder="Code (e.g. RAHUL50)"
-                      value={code}
-                      onChange={(e) => setCode(e.target.value.toUpperCase())}
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-xs uppercase focus:border-blue-600 focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Ambassador Name"
-                      value={ambName}
-                      onChange={(e) => setAmbName(e.target.value)}
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
-                    />
+                    <div className="space-y-1">
+                      <label htmlFor="coupon-code" className="block text-[10px] font-semibold text-ink-muted">
+                        Coupon Code
+                      </label>
+                      <input
+                        id="coupon-code"
+                        type="text"
+                        required
+                        placeholder="RAHUL50"
+                        value={code}
+                        onChange={(e) => setCode(e.target.value.toUpperCase())}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs uppercase text-ink focus:border-brand-action focus:outline-none"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="amb-name" className="block text-[10px] font-semibold text-ink-muted">
+                        Ambassador Name
+                      </label>
+                      <input
+                        id="amb-name"
+                        type="text"
+                        placeholder="Full name"
+                        value={ambName}
+                        onChange={(e) => setAmbName(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink focus:border-brand-action focus:outline-none"
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <input
-                      type="text"
-                      placeholder="Phone"
-                      value={ambPhone}
-                      onChange={(e) => setAmbPhone(e.target.value)}
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      max={298}
-                      placeholder="Discount ₹"
-                      value={discount}
-                      onChange={(e) => setDiscount(e.target.value)}
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      max={500}
-                      placeholder="Comm. ₹"
-                      value={commission}
-                      onChange={(e) => setCommission(e.target.value)}
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
-                    />
+                    <div className="space-y-1">
+                      <label htmlFor="amb-phone" className="block text-[10px] font-semibold text-ink-muted">
+                        Phone
+                      </label>
+                      <input
+                        id="amb-phone"
+                        type="tel"
+                        inputMode="tel"
+                        placeholder="10-digit"
+                        value={ambPhone}
+                        onChange={(e) => setAmbPhone(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink tabular-nums focus:border-brand-action focus:outline-none"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="coupon-discount" className="block text-[10px] font-semibold text-ink-muted">
+                        Discount ₹
+                      </label>
+                      <input
+                        id="coupon-discount"
+                        type="number"
+                        min={0}
+                        max={PRICING_CONFIG.allExamPassPrice - 1}
+                        placeholder="50"
+                        value={discount}
+                        onChange={(e) => setDiscount(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink tabular-nums focus:border-brand-action focus:outline-none"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label htmlFor="coupon-commission" className="block text-[10px] font-semibold text-ink-muted">
+                        Comm. ₹
+                      </label>
+                      <input
+                        id="coupon-commission"
+                        type="number"
+                        min={0}
+                        max={500}
+                        placeholder="50"
+                        value={commission}
+                        onChange={(e) => setCommission(e.target.value)}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink tabular-nums focus:border-brand-action focus:outline-none"
+                      />
+                    </div>
                   </div>
                   <Button type="submit" size="sm" variant="default" disabled={couponBusy}>
                     <Plus className="h-3.5 w-3.5" />
@@ -410,7 +478,7 @@ export default function AdminPage() {
                 </form>
 
                 {data.coupons.length > 0 && (
-                  <div className="divide-y divide-slate-100 border-t border-slate-100 pt-2">
+                  <div className="divide-y divide-border border-t border-border pt-2">
                     {data.coupons.map((c) => (
                       <div
                         key={c.code}
@@ -418,12 +486,12 @@ export default function AdminPage() {
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-extrabold text-slate-900">{c.code}</span>
+                            <span className="font-extrabold text-ink">{c.code}</span>
                             <Badge variant={c.active ? "success" : "outline"} className="text-[10px]">
                               {c.active ? "Active" : "Paused"}
                             </Badge>
                           </div>
-                          <p className="truncate text-[11px] text-slate-500">
+                          <p className="truncate text-[11px] text-ink-muted tabular-nums">
                             {c.ambassadorName || "Ambassador"} • {c.totalRedemptions} uses • ₹
                             {c.totalCommissionRupees} comm.
                           </p>
@@ -432,7 +500,7 @@ export default function AdminPage() {
                               {formatTelHref(c.ambassadorPhone) && (
                                 <a
                                   href={formatTelHref(c.ambassadorPhone)!}
-                                  className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                                  className="inline-flex items-center gap-1 text-brand hover:underline"
                                 >
                                   <Phone className="h-3 w-3" />
                                   {c.ambassadorPhone}
@@ -468,19 +536,25 @@ export default function AdminPage() {
             </Card>
 
             {/* Manual Grant / Revoke Pro */}
-            <Card>
+            <Card className="border-border shadow-none">
               <CardContent className="p-4 space-y-2.5">
-                <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700 flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5 text-blue-600" />
+                <h2 className="text-xs font-bold uppercase tracking-wide text-ink flex items-center gap-1.5">
+                  <Users className="h-3.5 w-3.5 text-brand-action" />
                   Manual Pro Access (Cash / Support)
                 </h2>
-                <input
-                  type="email"
-                  placeholder="Student Google email"
-                  value={studentEmail}
-                  onChange={(e) => setStudentEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
-                />
+                <div className="space-y-1">
+                  <label htmlFor="manual-student-email" className="block text-[10px] font-semibold text-ink-muted">
+                    Student Google Email
+                  </label>
+                  <input
+                    id="manual-student-email"
+                    type="email"
+                    placeholder="student@gmail.com"
+                    value={studentEmail}
+                    onChange={(e) => setStudentEmail(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink focus:border-brand-action focus:outline-none"
+                  />
+                </div>
                 <div className="flex gap-2">
                   <Button
                     type="button"
@@ -505,75 +579,146 @@ export default function AdminPage() {
             </Card>
 
             {/* Recent Orders */}
-            <Card>
+            <Card className="border-border shadow-none">
               <CardContent className="p-4 space-y-2">
-                <h2 className="text-xs font-bold uppercase tracking-wide text-slate-700">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-ink tabular-nums">
                   Recent Razorpay Orders ({data.orders.length})
                 </h2>
                 {data.orders.length === 0 ? (
-                  <p className="text-xs text-slate-500">No orders yet.</p>
+                  <p className="text-xs text-ink-muted">No orders yet.</p>
                 ) : (
-                  <div className="divide-y divide-slate-100">
-                    {data.orders.map((o) => (
-                      <div key={o.orderId} className="py-2 text-xs space-y-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="truncate font-semibold text-slate-900">
-                            {o.studentName || o.email || o.uid}
-                          </span>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="font-bold text-slate-800">
-                              ₹{Math.round(o.amountPaidPaise / 100)}
+                  <div className="divide-y divide-border">
+                    {data.orders.map((o) => {
+                      const dateStr = formatOrderDate(o.createdAtMs);
+                      return (
+                        <div key={o.orderId} className="py-2 text-xs space-y-0.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate font-semibold text-ink">
+                              {o.studentName || o.email || o.uid}
                             </span>
-                            <Badge
-                              variant={
-                                o.status === "captured"
-                                  ? "success"
-                                  : o.status === "failed" || o.status === "refunded"
-                                    ? "outline"
-                                    : "default"
-                              }
-                              className="text-[10px]"
-                            >
-                              {o.status}
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="font-bold text-ink tabular-nums">
+                                ₹{Math.round(o.amountPaidPaise / 100)}
+                              </span>
+                              <Badge
+                                variant={
+                                  o.status === "captured"
+                                    ? "success"
+                                    : o.status === "failed" || o.status === "refunded"
+                                      ? "outline"
+                                      : "default"
+                                }
+                                className="text-[10px]"
+                              >
+                                {o.status}
+                              </Badge>
+                            </div>
+                          </div>
+                          {(o.email || o.studentPhone) && (
+                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-muted">
+                              {o.email && <span className="truncate">{o.email}</span>}
+                              {o.studentPhone && (
+                                <span className="inline-flex items-center gap-2 shrink-0">
+                                  {formatTelHref(o.studentPhone) ? (
+                                    <a
+                                      href={formatTelHref(o.studentPhone)!}
+                                      className="inline-flex items-center gap-0.5 font-semibold text-brand hover:underline"
+                                    >
+                                      <Phone className="h-3 w-3" />
+                                      {o.studentPhone}
+                                    </a>
+                                  ) : (
+                                    <span>{o.studentPhone}</span>
+                                  )}
+                                  {formatPhoneWaHref(o.studentPhone) && (
+                                    <a
+                                      href={formatPhoneWaHref(o.studentPhone)!}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-0.5 font-semibold text-emerald-700 hover:underline"
+                                    >
+                                      <MessageCircle className="h-3 w-3" />
+                                      WA
+                                    </a>
+                                  )}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          <p className="text-[10px] text-ink-muted truncate tabular-nums">
+                            {dateStr ? `${dateStr} • ` : ""}
+                            Order: {o.orderId}
+                            {o.couponCode ? ` • Coupon: ${o.couponCode}` : ""}
+                            {o.failedReason ? ` • ${o.failedReason}` : ""}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Recent Registered Users */}
+            <Card className="border-border shadow-none">
+              <CardContent className="p-4 space-y-2">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-ink tabular-nums">
+                  Registered Users ({data.users.length})
+                </h2>
+                {data.users.length === 0 ? (
+                  <p className="text-xs text-ink-muted">No users yet.</p>
+                ) : (
+                  <div className="divide-y divide-border max-h-80 overflow-y-auto pr-1">
+                    {data.users.map((u) => (
+                      <div key={u.uid} className="flex items-start justify-between gap-2 py-2 text-xs">
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="truncate font-semibold text-ink">
+                              {u.name || u.email || u.uid}
+                            </span>
+                            <Badge variant={u.isPro ? "success" : "outline"} className="text-[10px]">
+                              {u.role === "admin" ? "Admin" : u.isPro ? "Pro" : "Free"}
                             </Badge>
                           </div>
+                          <p className="truncate text-[11px] text-ink-muted">
+                            {u.email}
+                            {u.district ? ` • ${u.district}` : ""}
+                            {u.couponCode ? ` • ${u.couponCode}` : ""}
+                          </p>
+                          {u.phone && (
+                            <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold">
+                              {formatTelHref(u.phone) && (
+                                <a
+                                  href={formatTelHref(u.phone)!}
+                                  className="inline-flex items-center gap-0.5 text-brand hover:underline"
+                                >
+                                  <Phone className="h-3 w-3" />
+                                  {u.phone}
+                                </a>
+                              )}
+                              {formatPhoneWaHref(u.phone) && (
+                                <a
+                                  href={formatPhoneWaHref(u.phone)!}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-0.5 text-emerald-700 hover:underline"
+                                >
+                                  <MessageCircle className="h-3 w-3" />
+                                  WA
+                                </a>
+                              )}
+                            </div>
+                          )}
                         </div>
-                        {(o.email || o.studentPhone) && (
-                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-600">
-                            {o.email && <span className="truncate">{o.email}</span>}
-                            {o.studentPhone && (
-                              <span className="inline-flex items-center gap-2 shrink-0">
-                                {formatTelHref(o.studentPhone) ? (
-                                  <a
-                                    href={formatTelHref(o.studentPhone)!}
-                                    className="inline-flex items-center gap-0.5 font-semibold text-blue-700 hover:underline"
-                                  >
-                                    <Phone className="h-3 w-3" />
-                                    {o.studentPhone}
-                                  </a>
-                                ) : (
-                                  <span>{o.studentPhone}</span>
-                                )}
-                                {formatPhoneWaHref(o.studentPhone) && (
-                                  <a
-                                    href={formatPhoneWaHref(o.studentPhone)!}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex items-center gap-0.5 font-semibold text-emerald-700 hover:underline"
-                                  >
-                                    <MessageCircle className="h-3 w-3" />
-                                    WA
-                                  </a>
-                                )}
-                              </span>
-                            )}
-                          </div>
+                        {u.email && (
+                          <button
+                            type="button"
+                            onClick={() => setStudentEmail(u.email)}
+                            className="shrink-0 rounded-lg border border-border bg-canvas px-2 py-1 text-[10px] font-semibold text-ink hover:bg-brand-soft hover:text-brand cursor-pointer"
+                          >
+                            Fill
+                          </button>
                         )}
-                        <p className="text-[10px] text-slate-500 truncate">
-                          Order: {o.orderId}
-                          {o.couponCode ? ` • Coupon: ${o.couponCode}` : ""}
-                          {o.failedReason ? ` • ${o.failedReason}` : ""}
-                        </p>
                       </div>
                     ))}
                   </div>
