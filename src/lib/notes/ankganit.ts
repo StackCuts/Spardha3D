@@ -248,6 +248,136 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/number-system/",
   },
   {
+    chapterId: "fractions-decimals",
+    bookId: "ankganit",
+    chapterNumber: 3,
+    title: {
+      mr: "अपूर्णांक व दशांश — तुलना, दशांश घर व आवर्ती (9/90) नोट्स",
+      semi: "Fractions & Decimals — Cross-Multiply, Decimal Shift & 9/90 Notes",
+      en: "Fractions, Decimals & Recurring p/q Notes",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये लहान-मोठेपणा, दशांश गुणाकार-भागाकार व आवर्ती दशांशांवर हमखास प्रश्न",
+      semi: "Guaranteed 2–4 marks across Police Bharti, TCS & MPSC on Comparison, Decimals & Recurring p/q",
+      en: "High-frequency scoring chapter across all Maharashtra competitive exams",
+    },
+    blueprintSummary: {
+      mr: "दोन अपूर्णांकांची तुलना तिरप्या गुणाकाराने (ad बनाम bc) करा; शुद्ध अपूर्णांकात समान फरक असल्यास मोठा अंश मोठा; दशांश भागाकारात समान घरे करून पॉइंट उडवा; आणि आवर्ती दशांशात 'रेघ = ९, बिना-रेघ = ०' नियम वापरा.",
+      semi: "Compare fractions via ad vs bc; equal-diff proper rule picks largest numerator; pad zeros to cancel decimals in division; use 9/90 rule for recurring decimals.",
+      en: "Use cross-multiplication, equal-diff ranking, zero-padding division, and the 9/90 recurring rule.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "fd-cmp",
+        title: {
+          mr: "अपूर्णांक तुलना (तिरपा गुणाकार व समान फरक नियम)",
+          semi: "Cross-Multiplication & Equal-Difference Rule",
+          en: "Fraction Comparison Rules",
+        },
+        latex: "\\begin{gathered} \\frac{a}{b} > \\frac{c}{d} \\iff ad > bc \\\\[4pt] N < D \\;\\text{व}\\; (D-N)\\text{ समान} \\implies \\text{मोठा अंश मोठा} \\end{gathered}",
+        note: {
+          mr: "जर सर्व अपूर्णांक शुद्ध (अंश < छेद) व फरक समान असतील, तर फक्त सर्वात मोठा अंश पाहून उत्तर लिहा (उदा. 5/6 < 7/8 < 11/12).",
+          semi: "For proper fractions with equal gap (D−N), largest numerator is largest!",
+          en: "Cross-multiply pairs; rank equal-diff proper fractions directly by numerator.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "fd-rec",
+        title: {
+          mr: "आवर्ती दशांश (Recurring Decimals → p/q ट्रिक)",
+          semi: "Pure (9/99) & Mixed (90) Recurring Rule",
+          en: "Recurring Decimal Conversion",
+        },
+        latex: "0.\\overline{ab} = \\frac{ab}{99} \\quad|\\quad 0.a\\overline{b} = \\frac{ab - a}{90}",
+        note: {
+          mr: "दशांशानंतर जेवढ्या अंकांवर रेघ तेवढे ९ व बिना-रेघ अंकांचे तेवढे ० छेदात घ्या; पूर्ण अंकातून बिना-रेघ अंक वजा करा.",
+          semi: "One 9 per bar digit, one 0 per non-bar decimal digit; subtract non-bar prefix in numerator!",
+          en: "Put 9s for repeating digits and 0s for non-repeating decimal digits.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "fd-alg",
+        title: {
+          mr: "दशांश सरळरूप नित्यसमीकरणे (a³ ± b³)",
+          semi: "Algebraic Decimal Cube & Square Shortcuts",
+          en: "Algebraic Simplification Identities",
+        },
+        latex: "\\begin{gathered} \\frac{a^3+b^3}{a^2-ab+b^2} = a+b \\quad|\\quad \\frac{a^3-b^3}{a^2+ab+b^2} = a-b \\\\[4pt] \\frac{(a+b)^2 - (a-b)^2}{ab} = 4 \\end{gathered}",
+        note: {
+          mr: "गुणाकारात एकूण दशांश घरे जोडा; भागाकारात दोन्हीकडे शून्य लावून दशांश घरे समान करा व पॉइंट कट करा.",
+          semi: "Add decimal counts in multiplication; equalize trailing decimal digits to cancel points in division.",
+          en: "Spot algebraic identities before multiplying multi-digit decimals.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "fd-m1",
+        wrong: {
+          mr: "0.04 × 0.005 मध्ये 20 चा शेवटचा शून्य कापून उत्तर 0.00002 लिहिणे किंवा 0.27̅ ला 27/99 मानणे",
+          semi: "Dropping the 0 of 20 before counting 5 decimal places, or converting 0.27̅ as 27/99",
+          en: "Dropping trailing 0 before decimal shifting or forgetting to subtract non-bar prefix",
+        },
+        right: {
+          mr: "20 मधला '0' धरून ५ घरे मागे या = 0.00020 (= 0.0002)! तसेच 0.27̅ मध्ये फक्त ७ वर रेघ असल्याने (27−2)/90 = 25/90 = 5/18!",
+          semi: "Count 5 places INCLUDING the 0 of 20 ⇒ 0.0002! And 0.27̅ = (27−2)/90 = 5/18!",
+          en: "0.04 × 0.005 = 0.00020 = 0.0002; 0.27̅ = (27 − 2)/90 = 5/18.",
+        },
+      },
+      {
+        id: "fd-m2",
+        wrong: {
+          mr: "0.48 ÷ 0.012 ची किंमत 4 किंवा 0.4 लिहिणे",
+          semi: "Writing 0.48 ÷ 0.012 as 4 or 0.4 by miscounting decimal places",
+          en: "Miscounting decimal offsets in decimal division",
+        },
+        right: {
+          mr: "अंश व छेदात ३-३ घरे समान करा: 0.480 ÷ 0.012 ⇒ 480 ÷ 12 = 40!",
+          semi: "Pad zero to match 3 decimal places each: 0.480 ÷ 0.012 = 480 ÷ 12 = 40!",
+          en: "Balance decimal lengths first: 0.480 ÷ 0.012 = 480 ÷ 12 = 40.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "fd-ex1",
+        marksLabel: { mr: "MPSC / TCS टाइप", semi: "MPSC / TCS Type", en: "MPSC / TCS Type" },
+        question: {
+          mr: "0.2777... (0.27̅) चे संक्षिप्त साधे अपूर्णांक (p/q) रूप काढा.",
+          semi: "Convert 0.2777... (0.27̅) into its simplest fraction p/q.",
+          en: "Express 0.2777... as a simplified fraction.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: अंशात पूर्ण संख्या 27 मधून बिना-रेघ अंक 2 वजा करा ⇒ 27 − 2 = 25.",
+              semi: "Step 1: Numerator = 27 − 2 (non-bar digit) = 25.",
+              en: "Step 1: Subtract non-repeating digit: 27 − 2 = 25.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: १ रेघ अंक (9) आणि १ बिना-रेघ अंक (0) ⇒ छेद = 90 ⇒ 25/90 = 5/18.",
+              semi: "Step 2: Denominator = 90 (one 9, one 0) ⇒ 25/90 = 5/18.",
+              en: "Step 2: Divide by 90 and simplify by 5: 25/90 = 5/18.",
+            },
+            latex: "0.2\\overline{7} = \\frac{27 - 2}{90} = \\frac{25}{90} = \\frac{5}{18}",
+          },
+        ],
+        finalAnswer: { mr: "५/१८", semi: "5/18", en: "5/18" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/fractions-decimals/",
+  },
+  {
     chapterId: "averages",
     bookId: "ankganit",
     chapterNumber: 6,
