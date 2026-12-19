@@ -222,7 +222,7 @@ export default function AdminPage() {
       if (!res.ok) throw new Error(json.error ?? "Action failed");
       setActionMsg(
         grant
-          ? `Granted Pro Board Pass to ${json.email}`
+          ? `Granted Spardha3D Pro Pass to ${json.email}`
           : `Revoked Pro access from ${json.email}`,
       );
       setStudentEmail("");

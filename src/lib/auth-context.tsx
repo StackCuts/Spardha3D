@@ -241,9 +241,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!u) throw new Error("Not signed in");
       const ref = doc(getFirebaseDb(), "users", u.uid);
       const base = {
-        name: input.name.trim().slice(0, 60),
+        name: input.name.trim().slice(0, 60) || "Student",
         phone: (input.phone ?? "").trim().replace(/[^0-9+ -]/g, "").slice(0, 20),
-        district: input.district,
+        district: input.district.trim().slice(0, 40) || "Maharashtra",
         referral: input.referral.trim().toUpperCase().slice(0, 20),
         lang: input.lang,
         updatedAt: serverTimestamp(),

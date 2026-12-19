@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ===============================================================
-// Assumed Data Model  (Firebase project: abhyas3d)
+// Assumed Data Model  (Firebase project: spardha3d)
 // ===============================================================
 //
 // Collection: users
@@ -34,8 +34,8 @@ rules_version = '2';
 //   - lastStudyDate:    null or string (<= 20 chars)
 //   - gameBonusXP:      int, 0..1000000
 //   - chapterGameStats: map (<= 30 keys)
-//   - pyqPracticed:     list (<= 50 items)
-//   - pyqMarks:         map (<= 30 keys)
+//   - pyqPracticed:     list (<= 100 items)
+//   - pyqMarks:         map (<= 100 keys)
 //   - updatedAt:        timestamp == request.time
 //
 // Server-only collections (accessed exclusively via Vercel Serverless routes
@@ -164,8 +164,8 @@ service cloud.firestore {
                (d.lastStudyDate is string && d.lastStudyDate.size() <= 20)) &&
              d.gameBonusXP is int && d.gameBonusXP >= 0 && d.gameBonusXP <= 1000000 &&
              d.chapterGameStats is map && d.chapterGameStats.keys().size() <= 30 &&
-             d.pyqPracticed is list && d.pyqPracticed.size() <= 50 &&
-             d.pyqMarks is map && d.pyqMarks.keys().size() <= 30 &&
+             d.pyqPracticed is list && d.pyqPracticed.size() <= 100 &&
+             d.pyqMarks is map && d.pyqMarks.keys().size() <= 100 &&
              d.updatedAt is timestamp && d.updatedAt == request.time;
     }
 

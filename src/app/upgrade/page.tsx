@@ -365,8 +365,8 @@ export default function UpgradePage() {
                 <p className="text-xs font-medium text-slate-600">
                   {t({
                     mr: "पेमेंट आणि तुमचा पास तुमच्या खात्यावर सुरक्षित सेव्ह ठेवण्यासाठी आधी लॉगिन करा.",
-                    semi: "तुमचा Board Pass खात्यावर सेव्ह राहण्यासाठी आधी Google Login करा.",
-                    en: "Sign in first so your Board Pass is safely saved to your account.",
+                    semi: "तुमचा 1-Year All-Exam Pass खात्यावर सेव्ह राहण्यासाठी आधी Google Login करा.",
+                    en: "Sign in first so your 1-Year All-Exam Pass is safely saved to your account.",
                   })}
                 </p>
                 <Link

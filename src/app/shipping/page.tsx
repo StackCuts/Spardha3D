@@ -26,8 +26,8 @@ export default function ShippingPage() {
             <h2 className="font-bold text-slate-900">1. Instant Online Activation</h2>
             <p>
               Once your payment is completed successfully on Razorpay, access to the purchased
-              digital pass (interactive 3D chapters, trilingual audio guides, practice sets, and
-              board PYQ vault) is activated digitally on your registered account immediately (typically
+              digital pass (interactive 3D chapters, Marathi &amp; English study modes, practice sets,
+              and competitive exam PYQ vault) is activated digitally on your registered account immediately (typically
               within a few seconds).
             </p>
             <h2 className="font-bold text-slate-900">2. Delayed Activation Support</h2>

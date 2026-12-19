@@ -142,7 +142,7 @@ export function AppShell({
             ) : (
               <Link
                 href="/upgrade"
-                aria-label="Unlock Board Pass"
+                aria-label="Unlock 1-Year Pass"
                 className="inline-flex h-8 items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 text-[11px] font-bold text-orange-700 whitespace-nowrap hover:bg-orange-100"
               >
                 <Crown className="h-3.5 w-3.5 text-orange-500 shrink-0" />

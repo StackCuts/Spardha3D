@@ -57,7 +57,8 @@
    - **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage (`puzzles` M4 + 3D Pie/Bar Lab) — **COMPLETE (`1ec39c4`)**.
    - **Extra Official PYQ PDFs:** Talathi `17 Aug` Shifts #2 & #3 (`008eaab`, `adfb1ee`) + MPSC Group C Prelims 2022 (`bd9ae0b`) — **COMPLETE (10 Official + 2 Sample Papers LIVE)**.
    - **Beginner Clarity Audit (All 24 Chapters & 1-Page Notes):** Removed literal backticks/bold across `5` chapters (`coding-decoding`, `counting-mirror`, `seating-ranking`, `series`, `venn-syllogism`), wrapped wide `buddhimatta.ts` KaTeX boxes for 292px Mobile fit (`0` overflow across `483/483` formulas) — **COMPLETE**.
-   - **Remaining Production Milestone:** Audit/verify Backend routes (`/api/razorpay/*`, `/api/coupons/*`, `/api/admin/*`), configure dedicated `.env.local` (`Firebase Auth/Admin + Razorpay`), & Vercel Production Deploy!
+   - **Backend, Auth, Razorpay Webhook, Firestore Rules & KYC Audit:** Fixed `grant-pro` dynamic `validUntil` calculation, hardened `saveProfile` non-empty `name`/`district` guard against Firestore rules, updated `firestore.rules` (`spardha3d` + `pyqPracticed`/`pyqMarks <= 100` via `firestore-rules-author`), created `.env.example`, cleaned leftover `Board Pass`/`board PYQ` copy, and browser-verified all 9 KYC/Login/Upgrade routes + `SPARDHA50` coupon (`₹299 → ₹249`) — **COMPLETE**.
+   - **Remaining Production Milestone (`Option B`):** User sets up dedicated `spardha3d` Firebase project + Razorpay webhook -> populate `.env.local` & Vercel Env Vars -> `git push` & Production Deploy!
 
 ## 3. Product Positioning & Pricing (`src/lib/site-config.ts`)
 - **Target Exams:** Maharashtra Police Bharti, Talathi / Saralseva (TCS-IBPS), and MPSC Combine (Group B & C Prelims).
@@ -69,7 +70,6 @@
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).
 
 ## 5. Active Email-Switch Resume Checkpoint
-- **Last Completed & Verified Milestone:** **Beginner Clarity Audit** across all `24` chapters (`96` modules, `0` markdown artifacts) & all `24` 1-page notes (`483/483` KaTeX valid, Mobile `390×844` `0` overflow).
-- **Mandatory Next Cross-Check Target:** Cross-check the Clarity Audit changes (`coding-decoding.ts`, `counting-mirror.ts`, `seating-ranking.ts`, `series.ts`, `venn-syllogism.ts`, `buddhimatta.ts`, `access.ts` Pro lock) BEFORE starting Backend/Deploy wiring.
-- **Recommended Next Option (`Phase C — Final Option A`):** Full **Backend, Auth, Razorpay Webhook & Legal/KYC Production Readiness Audit** (verify `/api/*`, Firebase isolation, `.env.local` template, `/about`, `/pricing`, `/privacy`, `/terms`, `/refund`, `/contact`) before configuring credentials and deploying to Vercel!
-- **Next Option B:** Guide user step-by-step to populate dedicated `C:\Spardha3D\.env.local` (`Firebase` + `Razorpay`) & deploy to Vercel.
+- **Last Completed & Verified Milestone:** **Backend, Auth, Razorpay Webhook, Firestore Rules & KYC Production Readiness Audit (`Phase C — Option A`)** — all 8 API routes, 9 KYC/Login/Upgrade pages, `SPARDHA50` coupon (`₹299 → ₹249`), `firestore.rules`, and `.env.example` verified!
+- **Mandatory Next Cross-Check Target:** Cross-check the Backend/KYC readiness changes (`grant-pro/route.ts`, `auth-context.tsx`, `firestore.rules`, `.env.example`, `.gitignore`, `access.ts` Pro lock) BEFORE starting **Option B (Credentials + Live Deploy)**.
+- **Next Step (`Phase C — Option B`):** User creates dedicated `spardha3d` Firebase project + configures Razorpay Webhook (`https://spardha3d.vercel.app/api/razorpay/webhook`) -> populate `.env.local` & Vercel Env Vars -> `git push` & live Vercel verification!

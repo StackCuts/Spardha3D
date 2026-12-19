@@ -4,7 +4,8 @@ import { handleRouteError, jsonError } from "@/lib/server/api-error";
 import { getAdminAuth, getAdminDb, requireAdminUser } from "@/lib/server/firebase-admin";
 import {
   BOARD_PASS_PLAN_ID,
-  BOARD_PASS_VALID_UNTIL_MS,
+  computeValidUntilMs,
+  getActivePassPlan,
 } from "@/lib/server/payments";
 
 export const runtime = "nodejs";
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
       ? {
           isPro: true,
           plan: BOARD_PASS_PLAN_ID,
-          validUntil: Timestamp.fromMillis(BOARD_PASS_VALID_UNTIL_MS),
+          validUntil: Timestamp.fromMillis(computeValidUntilMs(getActivePassPlan())),
           grantedBy: admin.email ?? admin.uid,
           updatedAt: FieldValue.serverTimestamp(),
         }
