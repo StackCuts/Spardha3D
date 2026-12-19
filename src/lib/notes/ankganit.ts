@@ -2308,4 +2308,154 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     ],
     chapterHubHref: "/books/ankganit/speed-trains/",
   },
+  {
+    chapterId: "mensuration-area",
+    bookId: "ankganit",
+    chapterNumber: 14,
+    title: {
+      mr: "क्षेत्रफळ व घनफळ — 2D रस्ता, r=7 वर्तुळ, ४ भिंती व 3D घनाकृती नोट्स",
+      semi: "Mensuration — 2D Paths, r=7 Circle, 4 Walls & 3D Volume Notes",
+      en: "Mensuration Quick-Revision Exam Notes",
+    },
+    weightageMarks: "3–5 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC मध्ये क्षेत्रफळ, रस्ता, वर्तुळ व दंडगोल-शंकूवर ३–५ गुण हमखास",
+      semi: "High-weightage 3–5 marks across Police Bharti, TCS & MPSC on 2D Paths, Circles & 3D Solids",
+      en: "Consistent 3–5 marks in Maharashtra competitive exams",
+    },
+    blueprintSummary: {
+      mr: "बागेचा रस्ता 2w(L+B±2w) ने काढा; वर्तुळासाठी r=7 ⇒ (44, 154) कोष्टक वापरा; अर्धवर्तुळ परिमिती (36/7)r घ्या; खोलीच्या ४ भिंती 2h(l+b) व समान r,h साठी दंडगोल : शंकू = 3 : 1 लक्षात ठेवा.",
+      semi: "Use 2w(L+B±2w) for plot paths; scale circles from (r=7 ⇒ C=44, A=154); semicircle perimeter = (36/7)r; 4 walls = 2h(l+b); Cylinder:Cone = 3:1.",
+      en: "Scale circles from r=7, use 36r/7 for semicircle perimeter, and memorize Cylinder:Cone = 3:1.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "ma-2d",
+        title: {
+          mr: "2D रस्ता, समभुज त्रिकोण व समभुज चौकोन",
+          semi: "Border Path, Equilateral Triangle & Rhombus",
+          en: "2D Plot Paths & Triangles",
+        },
+        latex:
+          "\\begin{gathered} \\text{रस्ता: } 2w(L+B\\pm 2w) \\quad|\\quad \\text{चौरस }A=\\frac{d^2}{2} \\\\[4pt] \\text{समभुज }\\triangle = \\frac{\\sqrt{3}}{4}a^2,\\quad \\text{समभुज }\\square = \\frac{1}{2}d_1d_2 \\end{gathered}",
+        note: {
+          mr: "बाहेरच्या रस्त्यासाठी +2w व आतल्या रस्त्यासाठी −2w घ्या; समभुज चौकोनाचे कर्ण ९०° वर दुभागतात.",
+          semi: "Use +2w for outer path, −2w for inner path; rhombus half-diagonals form a right triangle.",
+          en: "Match ±2w to outside vs inside path.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ma-circ",
+        title: {
+          mr: "वर्तुळ (r=7 कोष्टक) व अर्धवर्तुळ परिमिती",
+          semi: "Circle Scaling (k vs k²) & Semicircle Perimeter",
+          en: "Circle & Semicircle Shortcuts",
+        },
+        latex:
+          "\\begin{gathered} r=7k \\implies C=44k,\\; A=154k^2 \\\\[4pt] \\text{अर्धवर्तुळ परिमिती}=\\frac{36}{7}r \\quad|\\quad \\text{रस्ता}=\\pi(R+r)(R-r) \\end{gathered}",
+        note: {
+          mr: "त्रिज्या k पट झाल्यास परीघ k पट पण क्षेत्रफळ k² पट होते; अर्धवर्तुळाच्या परिमितीत व्यास (+2r) जोडा!",
+          semi: "Circumference scales by k while area scales by k²; semicircle perimeter includes +2r diameter!",
+          en: "Remember +2r flat diameter in semicircle perimeter.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ma-3d",
+        title: {
+          mr: "घन, इष्टिकाचिती (४ भिंती), दंडगोल व शंकू",
+          semi: "Cube, 4 Room Walls, Cylinder & Cone",
+          en: "3D Prisms, Cylinder & Cone",
+        },
+        latex:
+          "\\begin{gathered} \\text{घन कर्ण}=a\\sqrt{3},\\; \\text{४ भिंती}=2h(l+b) \\\\[4pt] \\text{दंडगोल }\\pi r^2h = 3\\times\\text{शंकू }\\left(\\tfrac{1}{3}\\pi r^2h\\right) \\end{gathered}",
+        note: {
+          mr: "रोड रोलरचे एक फेरीचे क्षेत्रफळ = वक्रपृष्ठ 2πrh; शंकूची तिरकस उंची l = √(r²+h²).",
+          semi: "Road-roller 1 roll = 2πrh; cone slant height l = √(r²+h²).",
+          en: "Cylinder holds 3 equal-base/height cones.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ma-hemi",
+        title: {
+          mr: "गोल, भरीव अर्धगोल (3πr²) व % बदल नियम",
+          semi: "Sphere, Solid Hemisphere (3πr²) & % Change",
+          en: "Sphere, Hemisphere & % Scaling",
+        },
+        latex:
+          "\\begin{gathered} \\text{गोल }V=\\frac{4}{3}\\pi r^3,\\; \\text{भरीव अर्धगोल TSA}=3\\pi r^2 \\\\[4pt] r\\;+10\\% \\implies \\Delta A=+21\\%,\\; \\Delta V=+33.1\\% \\end{gathered}",
+        note: {
+          mr: "धातू वितळवताना π कट करून V₁ ÷ V₂ करा; घनफळातील % बदल नेहमी (1+x/100)³ ने काढा.",
+          semi: "Cancel π when dividing melted volumes; volume % change compounds three times.",
+          en: "Solid hemisphere TSA = 3πr²; volume compounds 3x.",
+        },
+        tag: "Concept",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "ma-m1",
+        wrong: {
+          mr: "अर्धवर्तुळाची परिमिती फक्त πr (= 22) मानणे किंवा भरीव अर्धगोलाचे एकूण पृष्ठफळ 2πr² (= 308) घेणे",
+          semi: "Using πr (= 22) for semicircle perimeter or 2πr² (= 308) for Solid Hemisphere TSA",
+          en: "Omitting the flat diameter in semicircle perimeter or flat circle in solid hemisphere TSA",
+        },
+        right: {
+          mr: "अर्धवर्तुळ परिमिती = πr + 2r = (36/7)r = 36; आणि भरीव अर्धगोल TSA = 2πr² + πr² = 3πr² = 462!",
+          semi: "Always add flat boundary: Semicircle = (36/7)r = 36; Solid Hemisphere TSA = 3πr² = 462!",
+          en: "Use (36/7)r for semicircle perimeter and 3πr² for solid hemisphere TSA.",
+        },
+      },
+      {
+        id: "ma-m2",
+        wrong: {
+          mr: "गोलाची त्रिज्या 10% वाढवल्यास घनफळ 3 × 10% = 30% वाढते असे मानणे",
+          semi: "Multiplying 10% by 3 to get 30% volume increase",
+          en: "Multiplying linear % change by 3 instead of compounding",
+        },
+        right: {
+          mr: "घनफळ घनानुसार बदलते: (1.1)³ − 1 = 1.331 − 1 = 33.1% वाढ!",
+          semi: "Cube the scale factor: (1.1)³ − 1 = 33.1%!",
+          en: "(1.1)³ − 1 = 33.1%.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "ma-ex1",
+        marksLabel: { mr: "MPSC / TCS टाइप", semi: "MPSC / TCS Type", en: "MPSC / TCS Type" },
+        question: {
+          mr: "20m × 12m बागेच्या बाहेरून 2m रुंदीचा रस्ता बनवला तर रस्त्याचे क्षेत्रफळ किती?",
+          semi: "Find the area of a 2m outer path around a 20m × 12m garden.",
+          en: "Find the area of a 2m outer path around a 20m × 12m plot.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: बाहेरील रस्त्याचे थेट सूत्र 2w(L + B + 2w) वापरा (w = 2, L = 20, B = 12).",
+              semi: "Step 1: Apply outer border formula 2w(L + B + 2w) with w=2, L=20, B=12.",
+              en: "Step 1: Substitute w=2, L=20, B=12 into 2w(L + B + 2w).",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: 2 × 2 × (20 + 12 + 4) = 4 × 36 = 144 m² (१० सेकंदात अचूक उत्तर!).",
+              semi: "Step 2: 4 × (20 + 12 + 4) = 4 × 36 = 144 m².",
+              en: "Step 2: 4 × 36 = 144 m².",
+            },
+            latex: "2(2)(20 + 12 + 2\\cdot 2) = 4 \\times 36 = 144\\text{ m}^2",
+          },
+        ],
+        finalAnswer: { mr: "१४४ चौ.मी.", semi: "144 m²", en: "144 m²" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/mensuration-area/",
+  },
 ];

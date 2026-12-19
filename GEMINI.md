@@ -46,9 +46,10 @@
    - **#20 `fractions-decimals` (`FractionsDecimals3DStage` 3D Fraction Comparison Bars & Recurring 9/90 Blocks + Cross-Multiply & 0.ab̅ Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`708926f`)**
    - **#21 `lcm-hcf` (`LcmHcf3DStage` 3D Bell/Track Sync Rings & HCF Square Tiles + Product Balance + Live LCM/HCF/Remainder/Fraction Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`87da800`)**
    - **#22 `indices-surds` (`IndicesSurds3DStage` 3D Exponent Laws/Zero Power & Infinite Surds/LCM Ranking + Live Nested Surd & Comparator Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`60aad66`)**
+   - **#23 `mensuration-area` (`Mensuration3DStage` 3D Circular Ring/Garden Path & Cylinder:Cone 3:1/Sphere/Cube + Live 2D/3D Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
    - **Remaining Chapters Queue:**
      - **Buddhimatta Part-2 (10/10):** **100% COMPLETE!**
-     - **Ankganit Part-1 (`1` remaining + `1` starter upgrade):** `mensuration-area` (Next Recommended Option A), plus `foundation-math` full 4-module upgrade.
+     - **Ankganit Part-1 (`0` new remaining + `1` starter upgrade):** `foundation-math` full 4-module + 3D + Sprint/Match upgrade (Next Recommended Option A to hit 24/24 Phase B completion!).
 3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
    - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
    - Add Talathi Shift #2+ & MPSC Combine #2 (`2024/2022`) official PYQ PDFs.
@@ -65,7 +66,7 @@
 - Runs safely in guest/starter mode even before Firebase client keys are populated (`hasFirebaseClientConfig()`).
 
 ## 5. Active Email-Switch Resume Checkpoint
-- **Last Completed & Verified Commit:** `60aad66` (**`indices-surds` — Ankganit Ch. 5**, `81/81` build + Desktop/Mobile/Notes QA passed).
-- **Mandatory Next Cross-Check Target:** Cross-check `indices-surds` (`src/lib/chapters/indices-surds.ts`, `src/lib/notes/ankganit.ts`, `src/components/chapters/SpardhaTopicView.tsx`, `src/lib/access.ts` Pro lock `["foundation-math", "cubes-dice"]`) BEFORE starting Option A/B.
-- **Recommended Next Option (`Option A`):** Build **Ankganit Ch. 14 (`mensuration-area` — क्षेत्रफळ, परिमिती व घनफळ)** (`3D Shapes + 4 Modules + Live Solver + 10 Sprint + 8 Match + 1-Page Notes`).
-- **Remaining Queue After `mensuration-area`:** `foundation-math` full 4-module upgrade -> Extra Official PYQ PDFs (Talathi Shift #2+ & MPSC Combine #2) -> Full Beginner Clarity Audit -> `.env.local` & Production Deploy.
+- **Last Completed & Verified Chapter:** `mensuration-area` (Ankganit Ch. 14 — **23/24 Chapters Complete!**).
+- **Mandatory Next Cross-Check Target:** Cross-check `mensuration-area` (`src/lib/chapters/mensuration-area.ts`, `src/lib/notes/ankganit.ts`, `src/components/chapters/SpardhaTopicView.tsx`, `src/lib/access.ts` Pro lock `["foundation-math", "cubes-dice"]`) BEFORE starting Option A/B.
+- **Recommended Next Option (`Option A`):** Upgrade **Ankganit Ch. 1 (`foundation-math` — मूळ गणित, विभाज्यतेच्या कसोट्या व BODMAS)** to full 3D/Visual + 4 Modules + 10 Sprint + 8 Match + upgraded Notes (completing **24/24 Phase B**!).
+- **Remaining Queue After `foundation-math`:** Extra Official PYQ PDFs (Talathi Shift #2+ & MPSC Combine #2) -> Full Beginner Clarity Audit -> `.env.local` & Production Deploy.
