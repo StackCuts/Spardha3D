@@ -41,10 +41,11 @@
    - **#15 `blood-relations` (`BloodRelations3DStage` 3D Generation Tree Layers G+2..G0 & Coded ΔG Ladder + Live Marathi Relation Tester + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`1923a25`)**
    - **#16 `seating-ranking` (`SeatingRanking3DStage` 3D Row Ranking L+R−1 & Circular In/Out Table + Live Max/Min Overlap Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`db71b64`)**
    - **#17 `puzzles` (`PuzzlesDI3DStage` 3D Floor/Comparison Tower & 3D Pie 360°/Bar DI Lab + Handshakes/Heads–Legs & Pie °↔₹ Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`1ec39c4`)**
-   - **#18 `cubes-dice` (`DiceCubeStage` 3D Standard Dice + n×n×n Painted Cuts + 3D Open Cube Net + Live Cuts/Clockwise Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (Buddhimatta Part-2 ALL 10 Chapters 100% Complete!)**
+   - **#18 `cubes-dice` (`DiceCubeStage` 3D Standard Dice + n×n×n Painted Cuts + 3D Open Cube Net + Live Cuts/Clockwise Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED (`6f14631` — Buddhimatta Part-2 ALL 10 Chapters 100% Complete!)**
+   - **#19 `number-system` (`NumberSystem3DStage` 3D Unit Digit Cyclicity ÷4 & Primes/n! Zeros + Live Unit Digit & Zeros Solver + 4 Modules + 60s Sprint/Match + 1-Page Exam Notes)** — **LIVE & VERIFIED**
    - **Remaining Chapters Queue:**
      - **Buddhimatta Part-2 (10/10):** **100% COMPLETE!**
-     - **Ankganit Part-1 (`5` remaining + `1` starter upgrade):** `number-system` (Next Recommended Option A), `fractions-decimals`, `lcm-hcf`, `indices-surds`, `mensuration-area`, plus `foundation-math` full 4-module upgrade.
+     - **Ankganit Part-1 (`4` remaining + `1` starter upgrade):** `fractions-decimals` (Next Recommended Option A), `lcm-hcf`, `indices-surds`, `mensuration-area`, plus `foundation-math` full 4-module upgrade.
 3. **Phase C — Final Polish, Audits & Production Wiring (After Phase B + Extra Talathi/MPSC PDFs):**
    - Add **Data Interpretation (`Pie/Bar/Table DI`)** practice coverage for MPSC/Talathi.
    - Add Talathi Shift #2+ & MPSC Combine #2 (`2024/2022`) official PYQ PDFs.

@@ -118,6 +118,136 @@ export const ANKGANIT_EXAM_NOTES: ChapterExamNote[] = [
     chapterHubHref: "/books/ankganit/foundation-math/",
   },
   {
+    chapterId: "number-system",
+    bookId: "ankganit",
+    chapterNumber: 2,
+    title: {
+      mr: "संख्या पद्धती — मूळ (25), एकक अंक ÷ 4, बाकी व n! शून्य नोट्स",
+      semi: "Number System — Primes (25), Unit Digit ÷4 & Zeros Notes",
+      en: "Number System, Unit Digit Cyclicity & Factorial Zeros Notes",
+    },
+    weightageMarks: "2–4 Marks Sure-Shot",
+    examProbabilityLabel: {
+      mr: "पोलीस भरती, तलाठी TCS व MPSC Combine मध्ये मूळ संख्या, एकक अंक व n! शून्य यांवर नियमित २–४ प्रश्न",
+      semi: "Guaranteed 2–4 questions in Police Bharti, TCS & MPSC on Primes, Unit Digits & Zeros",
+      en: "Core foundation topic with recurring questions across all Maharashtra papers",
+    },
+    blueprintSummary: {
+      mr: "१–१०० मध्ये २५ मूळ संख्या ('२' एकमेव सम मूळ); पहिल्या n विषम बेरीज = n²; एकक अंकासाठी 0,1,5,6 समान, 4/9 सम-विषम, 2,3,7,8 साठी घाताला ÷ 4 (बाकी 0 ⇒ घात 4); आणि n! शून्य मोजण्यासाठी ५ ने सलग भागाकार.",
+      semi: "1–100 holds 25 primes (only even prime = 2); first n odd sum = n²; unit digits use 4-cycle for 2,3,7,8 (rem 0 ⇒ power 4); trailing zeros sum ⌊n/5ᵏ⌋.",
+      en: "Master prime counts, n² odd sum, mod-4 unit digit cycle, negative remainder (−1), and factorial zeros.",
+    },
+    formulasAndShortcuts: [
+      {
+        id: "ns-sums",
+        title: {
+          mr: "मूळ संख्या (25) व सम–विषम बेरीज सूत्रे",
+          semi: "Prime Counts & Natural / Odd / Even Sum Rules",
+          en: "Summation & Factor Count Formulas",
+        },
+        latex: "\\begin{gathered} \\Sigma_{\\text{Odd}(n)} = n^2 \\;|\\; \\Sigma_{\\text{Even}(n)} = n(n+1) \\\\[4pt] d(p^a q^b) = (a+1)(b+1) \\end{gathered}",
+        note: {
+          mr: "१–५० मध्ये १५ व ५१–१०० मध्ये १० = एकूण २५ मूळ संख्या; जोडमूळ (Twin-Prime) ८ जोड्या; सहमूळ (Co-Prime) म्हणजे म.सा.वी. = १.",
+          semi: "15 primes in 1–50 + 10 in 51–100 = 25 total; 8 twin-prime pairs; co-primes share HCF = 1.",
+          en: "Use n² for first n odd integers and (a+1)(b+1) for total positive divisors.",
+        },
+        tag: "Formula",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ns-unit",
+        title: {
+          mr: "एकक अंक चक्र (÷ 4) व बाकी प्रमेय (−1)",
+          semi: "Unit Digit Cyclicity (÷4) & Negative Remainder",
+          en: "Unit Digit Period & Modular Remainder",
+        },
+        latex: "\\begin{gathered} \\text{Base } 2,3,7,8 \\Rightarrow n \\bmod 4 \\;(\\text{rem } 0 \\to 4) \\\\[4pt] (D-1)^{\\text{odd}} \\equiv -1 \\pmod D \\end{gathered}",
+        note: {
+          mr: "0,1,5,6 बदलत नाहीत; 4,9 फक्त सम/विषम पाहतात; आणि 2,3,7,8 मध्ये घाताला 4 ने भागून बाकी 0 आल्यास नेहमी घात 4 घ्या.",
+          semi: "0,1,5,6 stay unchanged; 4,9 toggle by parity; 2,3,7,8 use n mod 4 (0 ⇒ power 4!).",
+          en: "Remainder 0 mod 4 maps to exponent 4; replace (D−1) by −1 for fast remainders.",
+        },
+        tag: "Shortcut",
+        probability: "Sure-Shot",
+      },
+      {
+        id: "ns-zeros",
+        title: {
+          mr: "n! मधील शेवटचे शून्य व स्थानिक–दर्शनी किंमत",
+          semi: "Trailing Zeros in n! & Place vs Face Value",
+          en: "Factorial Trailing Zeros Formula",
+        },
+        latex: "\\text{Zeros}(n!) = \\lfloor n/5\\rfloor + \\lfloor n/25\\rfloor + \\lfloor n/125\\rfloor + \\dots",
+        note: {
+          mr: "उदा. 100! = 20 + 4 = 24 शून्य. भाज्य = भाजक × भागाकार + बाकी; आणि जुन्या बाकीला थेट नव्या भाजकाने भागा (जर नवा भाजक जुन्याला भागतो तर).",
+          semi: "100! = 20 + 4 = 24 zeros. When new divisor divides old divisor, just divide old remainder by new divisor!",
+          en: "Keep dividing quotients by 5 until < 5 and sum them.",
+        },
+        tag: "Formula",
+        probability: "High",
+      },
+    ],
+    theorems: [],
+    commonMistakes: [
+      {
+        id: "ns-m1",
+        wrong: {
+          mr: "एकक अंक गणितात 16 ÷ 4 बाकी 0 आल्यास 8⁰ = 1 मानणे, किंवा 1 ला मूळ संख्या समजणे",
+          semi: "Evaluating 8⁰ = 1 when power mod 4 = 0, or counting 1 as a prime number",
+          en: "Treating remainder 0 mod 4 as power 0 or counting 1 as prime",
+        },
+        right: {
+          mr: "बाकी 0 आल्यास नेहमी घात 4 घ्या (8⁴ = 6)! आणि '1' न मूळ ना संयुक्त — सर्वात लहान मूळ संख्या '2' आहे.",
+          semi: "Remainder 0 mod 4 ALWAYS becomes exponent 4 (8⁴ ends in 6)! And 2 is the smallest prime (not 1).",
+          en: "Map 0 remainder to power 4; start primes from 2.",
+        },
+      },
+      {
+        id: "ns-m2",
+        wrong: {
+          mr: "100! मधील शून्य मोजताना 100 ÷ 5 = 20 वरच थांबणे (25, 50, 75, 100 मधले एक्स्ट्रा ५ विसरणे)",
+          semi: "Stopping at 100/5 = 20 zeros and forgetting extra factors of 5 in 25, 50, 75, 100",
+          en: "Forgetting ⌊n/25⌋ and higher powers when counting trailing zeros",
+        },
+        right: {
+          mr: "भाग जात राहीपर्यंत ५ ने भागत राहा: 100 ÷ 5 = 20, मग 20 ÷ 5 = 4 ⇒ 20 + 4 = 24 शून्य!",
+          semi: "Keep dividing quotients by 5: 20 + 4 = 24 trailing zeros!",
+          en: "Divide successive quotients by 5 until < 5.",
+        },
+      },
+    ],
+    solvedExamples: [
+      {
+        id: "ns-ex1",
+        marksLabel: { mr: "MPSC Combine टाइप", semi: "MPSC Combine Type", en: "MPSC Combine Type" },
+        question: {
+          mr: "(67⁶⁷ + 67) ला 68 ने भागल्यास बाकी किती उरेल?",
+          semi: "What remainder is left when (67^67 + 67) is divided by 68?",
+          en: "Find the remainder when (67^67 + 67) is divided by 68.",
+        },
+        steps: [
+          {
+            text: {
+              mr: "पायरी १: 67 = 68 − 1 असल्याने 68 ने भागता बाकी −1 उरते.",
+              semi: "Step 1: Since 67 = 68 − 1, 67 ≡ −1 (mod 68).",
+              en: "Step 1: Replace 67 with −1 mod 68.",
+            },
+          },
+          {
+            text: {
+              mr: "पायरी २: (−1)⁶⁷ + 67 = −1 + 67 = 66 (३ सेकंदात उत्तर!).",
+              semi: "Step 2: (−1)^67 + 67 = −1 + 67 = 66.",
+              en: "Step 2: (−1)^67 + 67 = 66.",
+            },
+            latex: "(-1)^{67} + 67 = -1 + 67 = 66",
+          },
+        ],
+        finalAnswer: { mr: "६६", semi: "66", en: "66" },
+      },
+    ],
+    chapterHubHref: "/books/ankganit/number-system/",
+  },
+  {
     chapterId: "averages",
     bookId: "ankganit",
     chapterNumber: 6,

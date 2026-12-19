@@ -22,6 +22,7 @@ import { CubesDiceLab } from "@/components/chapters/CubesDiceLab";
 import { DirectionSenseLab } from "@/components/chapters/DirectionSenseLab";
 import { InterestLab } from "@/components/chapters/InterestLab";
 import { ModuleProgressBar } from "@/components/chapters/ModuleProgressBar";
+import { NumberSystemLab } from "@/components/chapters/NumberSystemLab";
 import { PercentageLab } from "@/components/chapters/PercentageLab";
 import { ProfitLossLab } from "@/components/chapters/ProfitLossLab";
 import { PuzzlesLab } from "@/components/chapters/PuzzlesLab";
@@ -162,13 +163,14 @@ export function SpardhaTopicView({
   const isProfitLoss = chapter.id === "profit-loss";
   const isRatioPartnership = chapter.id === "ratio-partnership";
   const isInterest = chapter.id === "interest";
+  const isNumberSystem = chapter.id === "number-system";
   const hasNotes = Boolean(getChapterNote(bookId, chapter.id));
   const moduleId = `${chapter.id}-m1` as LiveModuleId;
 
   return (
     <AppShell backHref={`/books/${bookId}`} title={t(chapter.title)}>
       <div className="space-y-4 p-4 pb-8">
-        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
+        {!isAverages && !isAges && !isClockCalendar && !isCodingDecoding && !isCountingMirror && !isVennSyllogism && !isSeries && !isBloodRelations && !isSeatingRanking && !isPuzzles && !isCubesDice && !isNumberSystem && !isSpeedTrains && !isDirectionSense && !isTimeWork && !isPercentage && !isProfitLoss && !isRatioPartnership && !isInterest && (
           <ModuleProgressBar
             moduleId={moduleId}
             href={chapter.href}
@@ -235,6 +237,8 @@ export function SpardhaTopicView({
           <RatioPartnershipLab chapter={chapter} />
         ) : isInterest ? (
           <InterestLab chapter={chapter} />
+        ) : isNumberSystem ? (
+          <NumberSystemLab chapter={chapter} />
         ) : (
           <>
             {isFoundation && <FoundationDivisibilityMiniLab />}
