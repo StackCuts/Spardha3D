@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Crown,
   MessageCircle,
+  MessageSquareText,
   Phone,
   Plus,
   RefreshCw,
@@ -128,6 +129,25 @@ export default function AdminPage() {
   const [studentEmail, setStudentEmail] = useState("");
   const [grantBusy, setGrantBusy] = useState(false);
 
+  // Student Feedback / Complaints tickets
+  const [tickets, setTickets] = useState<
+    {
+      id: string;
+      email: string;
+      studentName: string;
+      studentPhone: string;
+      district: string;
+      category: string;
+      message: string;
+      page: string;
+      status: string;
+      adminNote: string;
+      createdAtMs: number | null;
+    }[]
+  >([]);
+  const [ticketReplyDrafts, setTicketReplyDrafts] = useState<Record<string, string>>({});
+  const [ticketBusyId, setTicketBusyId] = useState<string | null>(null);
+
   const fetchOverviewData = useCallback(async () => {
     const token = await getIdToken();
     if (!token) throw new Error("Not signed in");
@@ -141,26 +161,70 @@ export default function AdminPage() {
     return json as AdminOverviewData;
   }, [getIdToken]);
 
+  const fetchFeedbackTickets = useCallback(async () => {
+    const token = await getIdToken();
+    if (!token) return [];
+    const res = await fetch("/api/admin/feedback", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return [];
+    const json = (await res.json()) as {
+      tickets?: typeof tickets;
+    };
+    return json.tickets ?? [];
+  }, [getIdToken]);
+
   const loadOverview = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const json = await fetchOverviewData();
+      const [json, tk] = await Promise.all([fetchOverviewData(), fetchFeedbackTickets()]);
       setData(json);
+      setTickets(tk);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load admin overview.");
     } finally {
       setLoading(false);
     }
-  }, [fetchOverviewData]);
+  }, [fetchOverviewData, fetchFeedbackTickets]);
+
+  const handleUpdateTicket = async (id: string, status: "open" | "resolved") => {
+    setTicketBusyId(id);
+    setError(null);
+    try {
+      const token = await getIdToken();
+      const draftNote = ticketReplyDrafts[id]?.trim();
+      const res = await fetch("/api/admin/feedback", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          id,
+          status,
+          ...(draftNote !== undefined && draftNote.length > 0 ? { adminNote: draftNote } : {}),
+        }),
+      });
+      const json = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(json.error ?? "Ticket update failed");
+      setActionMsg(`Ticket marked ${status}.`);
+      setTickets(await fetchFeedbackTickets());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ticket update error");
+    } finally {
+      setTicketBusyId(null);
+    }
+  };
 
   useEffect(() => {
     if (!authReady || !user || !isAdmin) return;
     let cancelled = false;
-    void fetchOverviewData()
-      .then((json) => {
+    void Promise.all([fetchOverviewData(), fetchFeedbackTickets()])
+      .then(([json, tk]) => {
         if (!cancelled) {
           setData(json);
+          setTickets(tk);
           setError(null);
         }
       })
@@ -174,7 +238,7 @@ export default function AdminPage() {
     return () => {
       cancelled = true;
     };
-  }, [authReady, user, isAdmin, fetchOverviewData]);
+  }, [authReady, user, isAdmin, fetchOverviewData, fetchFeedbackTickets]);
 
   const handleSaveCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -889,6 +953,112 @@ export default function AdminPage() {
                             )}
                           </div>
                         )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Student Feedback & Complaints */}
+            <Card className="border-border shadow-none">
+              <CardContent className="p-4 space-y-2">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-ink flex items-center gap-1.5 tabular-nums">
+                  <MessageSquareText className="h-3.5 w-3.5 text-brand-action" />
+                  Feedback &amp; Complaints ({tickets.length})
+                </h2>
+                {tickets.length === 0 ? (
+                  <p className="text-xs text-ink-muted">No student tickets yet.</p>
+                ) : (
+                  <div className="divide-y divide-border max-h-96 overflow-y-auto pr-1">
+                    {tickets.map((tk) => (
+                      <div key={tk.id} className="space-y-1.5 py-2.5 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <span className="font-bold text-ink truncate">
+                              {tk.studentName || tk.email}
+                            </span>
+                            <Badge variant="outline" className="text-[10px] capitalize">
+                              {tk.category}
+                            </Badge>
+                            <Badge
+                              variant={tk.status === "resolved" ? "success" : "default"}
+                              className="text-[10px]"
+                            >
+                              {tk.status}
+                            </Badge>
+                          </div>
+                          <span className="text-[10px] text-ink-muted tabular-nums">
+                            {formatOrderDate(tk.createdAtMs) ?? ""}
+                          </span>
+                        </div>
+                        {tk.page && (
+                          <p className="text-[10px] font-semibold text-brand">
+                            Ref: {tk.page}
+                          </p>
+                        )}
+                        <p className="text-xs leading-relaxed text-ink">{tk.message}</p>
+                        <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold text-ink-muted">
+                          {tk.email && <span className="truncate">{tk.email}</span>}
+                          {tk.studentPhone && (
+                            <>
+                              {formatTelHref(tk.studentPhone) && (
+                                <a
+                                  href={formatTelHref(tk.studentPhone)!}
+                                  className="inline-flex items-center gap-0.5 text-brand hover:underline"
+                                >
+                                  <Phone className="h-3 w-3" />
+                                  {tk.studentPhone}
+                                </a>
+                              )}
+                              {formatPhoneWaHref(tk.studentPhone) && (
+                                <a
+                                  href={formatPhoneWaHref(tk.studentPhone)!}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-0.5 text-emerald-700 hover:underline"
+                                >
+                                  <MessageCircle className="h-3 w-3" />
+                                  WA
+                                </a>
+                              )}
+                            </>
+                          )}
+                        </div>
+                        {tk.adminNote && (
+                          <p className="rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-900 border border-emerald-200">
+                            Reply: {tk.adminNote}
+                          </p>
+                        )}
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <input
+                            type="text"
+                            maxLength={300}
+                            placeholder="Short reply note (optional)"
+                            value={ticketReplyDrafts[tk.id] ?? ""}
+                            onChange={(e) =>
+                              setTicketReplyDrafts((prev) => ({
+                                ...prev,
+                                [tk.id]: e.target.value,
+                              }))
+                            }
+                            className="min-w-[160px] flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] focus:border-brand-action focus:outline-none"
+                          />
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant={tk.status === "resolved" ? "outline" : "default"}
+                            disabled={ticketBusyId === tk.id}
+                            onClick={() =>
+                              void handleUpdateTicket(
+                                tk.id,
+                                tk.status === "resolved" ? "open" : "resolved",
+                              )
+                            }
+                          >
+                            {tk.status === "resolved" ? "Reopen" : "Resolve"}
+                          </Button>
+                        </div>
                       </div>
                     ))}
                   </div>

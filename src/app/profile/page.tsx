@@ -17,6 +17,7 @@ import {
   LogOut,
   MapPin,
   Megaphone,
+  MessageSquareText,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
@@ -840,6 +841,39 @@ export default function ProfilePage() {
                 className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-saffron-cta px-3.5 text-xs font-bold text-white transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-saffron-hover touch-manipulation"
               >
                 {t({ mr: "उघडा →", semi: "Open →", en: "Open →" })}
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Priority Feedback & Complaints — visible ONLY to active Pro/Admin members */}
+        {user && proActive && (
+          <Card className="border-border bg-white shadow-none">
+            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <MessageSquareText className="mt-0.5 h-5 w-5 shrink-0 text-brand-action" />
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-ink">
+                    {t({
+                      mr: "फीडबॅक व तक्रार (Pro सहाय्य)",
+                      semi: "Feedback & Complaints (Pro Support)",
+                      en: "Feedback & Complaints (Pro Support)",
+                    })}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                    {t({
+                      mr: "चुकीचे उत्तर, बग किंवा नवीन सूचना थेट टीमला पाठवा.",
+                      semi: "Wrong answer, bug किंवा suggestion थेट टीमला पाठवा.",
+                      en: "Report wrong answers, bugs, or suggestions directly to our team.",
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/feedback"
+                className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-ink transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50 touch-manipulation"
+              >
+                {t({ mr: "पाठवा →", semi: "Write →", en: "Write →" })}
               </Link>
             </CardContent>
           </Card>
