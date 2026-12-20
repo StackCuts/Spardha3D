@@ -676,6 +676,13 @@ export default function UpgradePage() {
                 en: "1-Time Payment • Zero Auto-Renewal • Instant Digital Activation",
               })}
             </p>
+            <p className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-center text-[11px] text-slate-600 border border-slate-200/80">
+              {t({
+                mr: "टीप: PhonePe / GPay मध्ये merchant नाव “Abhyas3D” दिसू शकते — हे आमचेच अधिकृत Razorpay खाते आहे.",
+                semi: "Note: PhonePe / GPay मध्ये merchant नाव “Abhyas3D” दिसू शकते — हे आमचेच official Razorpay account आहे.",
+                en: "Note: Your UPI app (PhonePe/GPay) may show merchant name “Abhyas3D” — it is our official Razorpay account.",
+              })}
+            </p>
           </CardContent>
         </Card>
       </div>

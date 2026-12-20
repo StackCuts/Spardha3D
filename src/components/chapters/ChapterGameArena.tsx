@@ -125,6 +125,7 @@ export function ChapterGameArena({
   const [answeredCount, setAnsweredCount] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [pickedIdx, setPickedIdx] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(false);
   const [sprintCardsOrder, setSprintCardsOrder] = useState<SprintCard[]>(
     deck.sprintCards
   );
@@ -192,6 +193,7 @@ export function ChapterGameArena({
     setAnsweredCount(0);
     setCorrectCount(0);
     setPickedIdx(null);
+    setShowHint(false);
     recordedSprintRef.current = false;
     setMode("sprint");
   };
@@ -220,6 +222,7 @@ export function ChapterGameArena({
     window.setTimeout(
       () => {
         setPickedIdx(null);
+        setShowHint(false);
         if (cardIdx + 1 >= sprintCardsOrder.length) {
           finishSprint(nextScore, nextCorrect, nextAnswered, nextMaxCombo);
         } else {
@@ -542,7 +545,34 @@ export function ChapterGameArena({
                 })}
               </div>
 
-              {/* Wrong Answer Instant Hint */}
+              {/* Pre-Answer Hint Toggle & Wrong Answer Instant Hint */}
+              {pickedIdx === null && currentCard.hint && (
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    aria-expanded={showHint}
+                    onClick={() => setShowHint((prev) => !prev)}
+                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1 text-[11px] font-bold text-amber-900 transition-colors hover:bg-amber-100 cursor-pointer touch-manipulation"
+                  >
+                    {showHint
+                      ? t({
+                          mr: "💡 हिंट लपवा",
+                          semi: "💡 Hide Hint",
+                          en: "💡 Hide Hint",
+                        })
+                      : t({
+                          mr: "💡 छोटा हिंट पहा",
+                          semi: "💡 Hint पहा",
+                          en: "💡 Show Hint",
+                        })}
+                  </button>
+                  {showHint && (
+                    <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 border border-amber-200">
+                      {t(currentCard.hint)}
+                    </p>
+                  )}
+                </div>
+              )}
               {pickedIdx !== null && !currentCard.options[pickedIdx]?.correct && (
                 <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 border border-amber-200">
                   💡 {t(currentCard.hint)}
