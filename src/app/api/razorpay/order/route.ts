@@ -41,6 +41,13 @@ export async function POST(req: Request) {
       if (!coupon.valid) {
         return jsonError(coupon.reason ?? "Invalid coupon code.", 400);
       }
+      const userEmailLower = (user.email ?? "").trim().toLowerCase();
+      if (
+        (coupon.ambassadorUid && coupon.ambassadorUid === user.uid) ||
+        (coupon.ambassadorEmail && userEmailLower && coupon.ambassadorEmail === userEmailLower)
+      ) {
+        return jsonError("You cannot use your own Ambassador coupon code.", 400);
+      }
       amountRupees = coupon.finalPriceRupees;
       discountRupees = coupon.discountRupees;
       commissionRupees = coupon.commissionRupees;

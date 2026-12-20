@@ -36,6 +36,8 @@ export interface ResolvedCoupon {
   commissionRupees: number;
   ambassadorName: string;
   ambassadorPhone: string;
+  ambassadorUid: string;
+  ambassadorEmail: string;
   finalPriceRupees: number;
   reason?: string;
 }
@@ -56,6 +58,8 @@ export async function resolveCouponCode(
       commissionRupees: 0,
       ambassadorName: "",
       ambassadorPhone: "",
+      ambassadorUid: "",
+      ambassadorEmail: "",
       finalPriceRupees: basePrice,
       reason: "Coupon code cannot be empty.",
     };
@@ -72,6 +76,8 @@ export async function resolveCouponCode(
         commissionRupees: 0,
         ambassadorName: "",
         ambassadorPhone: "",
+        ambassadorUid: "",
+        ambassadorEmail: "",
         finalPriceRupees: basePrice,
         reason: "This coupon code is inactive or expired.",
       };
@@ -90,11 +96,13 @@ export async function resolveCouponCode(
       commissionRupees,
       ambassadorName: String(data.ambassadorName ?? ""),
       ambassadorPhone: String(data.ambassadorPhone ?? ""),
+      ambassadorUid: String(data.ambassadorUid ?? ""),
+      ambassadorEmail: String(data.ambassadorEmail ?? "").trim().toLowerCase(),
       finalPriceRupees: basePrice - discountRupees,
     };
   }
 
-  // Built-in default promo code SPARDHA50 works out of the box unless explicitly disabled in Firestore.
+  // Hidden private promo code SPARDHA50 stays active on server unless explicitly disabled in Firestore.
   if (code === "SPARDHA50") {
     const discountRupees = PRICING_CONFIG.couponDiscount;
     return {
@@ -102,8 +110,10 @@ export async function resolveCouponCode(
       code,
       discountRupees,
       commissionRupees: PRICING_CONFIG.ambassadorCommission,
-      ambassadorName: "Spardha3D Student Ambassador",
+      ambassadorName: "Spardha3D Official Referral",
       ambassadorPhone: "",
+      ambassadorUid: "",
+      ambassadorEmail: "",
       finalPriceRupees: Math.max(1, basePrice - discountRupees),
     };
   }
@@ -115,8 +125,10 @@ export async function resolveCouponCode(
     commissionRupees: 0,
     ambassadorName: "",
     ambassadorPhone: "",
+    ambassadorUid: "",
+    ambassadorEmail: "",
     finalPriceRupees: basePrice,
-    reason: "Invalid coupon code. Try SPARDHA50 or ask your Student Ambassador.",
+    reason: "Invalid coupon code. Please check with your Student Ambassador.",
   };
 }
 
@@ -269,6 +281,7 @@ export async function activateProInTransaction(input: ActivateProInput) {
           active: true,
           totalRedemptions: 1,
           totalCommissionRupees: commission,
+          paidCommissionRupees: 0,
           createdAt: FieldValue.serverTimestamp(),
           lastRedeemedAt: FieldValue.serverTimestamp(),
         });

@@ -15,7 +15,7 @@ export async function POST(req: Request) {
       return jsonError("Please enter a coupon code.", 400);
     }
 
-    // If Firebase Admin is not configured locally yet, still preview built-in SPARDHA50 cleanly.
+    // If Firebase Admin is not configured locally yet, still validate the private fallback code cleanly.
     if (!hasFirebaseAdminConfig()) {
       if (code === "SPARDHA50") {
         const discount = PRICING_CONFIG.couponDiscount;
@@ -23,22 +23,36 @@ export async function POST(req: Request) {
           valid: true,
           code: "SPARDHA50",
           discountRupees: discount,
-          commissionRupees: PRICING_CONFIG.ambassadorCommission,
           finalPriceRupees: Math.max(1, PRICING_CONFIG.allExamPassPrice - discount),
-          ambassadorName: "Spardha3D Student Ambassador",
+          ambassadorName: "Spardha3D Official Referral",
         });
       }
       return jsonError(
-        "Server coupon database is not configured yet. Try SPARDHA50.",
+        "Server coupon database is not configured yet. Please try again later.",
         503,
       );
     }
 
     const result = await resolveCouponCode(getAdminDb(), code);
     if (!result.valid) {
-      return NextResponse.json(result, { status: 404 });
+      return NextResponse.json(
+        {
+          valid: false,
+          code: result.code,
+          reason: result.reason ?? "Invalid coupon code.",
+        },
+        { status: 404 },
+      );
     }
-    return NextResponse.json(result);
+
+    // Privacy guard: never expose ambassadorPhone, email, uid, or commissionRupees to public callers.
+    return NextResponse.json({
+      valid: true,
+      code: result.code,
+      discountRupees: result.discountRupees,
+      finalPriceRupees: result.finalPriceRupees,
+      ambassadorName: result.ambassadorName,
+    });
   } catch (err) {
     return handleRouteError(err, "api/coupons/validate");
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -16,6 +16,7 @@ import {
   LogIn,
   LogOut,
   MapPin,
+  Megaphone,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
@@ -63,7 +64,7 @@ export default function ProfilePage() {
   const { t, lang } = useLanguage();
   const { isStandalone, promptInstall } = usePwaInstall();
   const { stage, profile, setProfile } = useDemoState();
-  const { user, authReady, isAdmin, signOut, saveProfile } = useAuth();
+  const { user, authReady, isAdmin, signOut, saveProfile, getIdToken } = useAuth();
   const { syncStatus, lastSyncedAt, syncNow } = useProgressSync();
   const {
     totalXP,
@@ -83,6 +84,38 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [cloudError, setCloudError] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [ambassadorSummary, setAmbassadorSummary] = useState<{
+    code: string;
+    pendingCommissionRupees: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!authReady || !user) return;
+    let cancelled = false;
+    void getIdToken()
+      .then((token) => {
+        if (!token) return null;
+        return fetch("/api/ambassador/dashboard", {
+          headers: { Authorization: `Bearer ${token}` },
+        }).then((r) => (r.ok ? r.json() : null));
+      })
+      .then((json: { isAmbassador?: boolean; coupon?: { code: string; pendingCommissionRupees: number } } | null) => {
+        if (!cancelled && json?.isAmbassador && json.coupon) {
+          setAmbassadorSummary({
+            code: json.coupon.code,
+            pendingCommissionRupees: json.coupon.pendingCommissionRupees,
+          });
+        } else if (!cancelled) {
+          setAmbassadorSummary(null);
+        }
+      })
+      .catch(() => {
+        // Silent — normal students never see any Ambassador UI.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user, getIdToken]);
   const [signOutError, setSignOutError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -774,6 +807,39 @@ export default function ProfilePage() {
                 className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-ink transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50 touch-manipulation"
               >
                 {t({ mr: "किंमत पहा", semi: "Pricing", en: "Pricing" })}
+              </Link>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Private Brand Ambassador Entry — visible ONLY to linked Ambassadors */}
+        {user && ambassadorSummary && (
+          <Card className="border-orange-200 bg-saffron-soft/60 shadow-none">
+            <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <Megaphone className="mt-0.5 h-5 w-5 shrink-0 text-saffron-cta" />
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-ink">
+                    {t({
+                      mr: "ब्रँड अ‍ॅम्बेसेडर डॅशबोर्ड",
+                      semi: "Brand Ambassador Dashboard",
+                      en: "Brand Ambassador Dashboard",
+                    })}
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted tabular-nums">
+                    {t({
+                      mr: `कोड: ${ambassadorSummary.code} • बाकी पेमेंट: ₹${ambassadorSummary.pendingCommissionRupees}`,
+                      semi: `Code: ${ambassadorSummary.code} • Pending: ₹${ambassadorSummary.pendingCommissionRupees}`,
+                      en: `Code: ${ambassadorSummary.code} • Pending payout: ₹${ambassadorSummary.pendingCommissionRupees}`,
+                    })}
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/ambassador"
+                className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-saffron-cta px-3.5 text-xs font-bold text-white transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-saffron-hover touch-manipulation"
+              >
+                {t({ mr: "उघडा →", semi: "Open →", en: "Open →" })}
               </Link>
             </CardContent>
           </Card>

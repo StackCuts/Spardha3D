@@ -54,6 +54,8 @@ interface AdminOverviewData {
     totalRevenueRupees: number;
     paidOrdersCount: number;
     totalCommissionRupees: number;
+    totalPaidCommissionRupees: number;
+    pendingPayoutRupees: number;
     proUsersCount: number;
     totalUsersCount: number;
   };
@@ -75,11 +77,17 @@ interface AdminOverviewData {
     code: string;
     ambassadorName: string;
     ambassadorPhone: string;
+    ambassadorEmail: string;
+    ambassadorUid: string;
     discountRupees: number;
     commissionRupees: number;
     active: boolean;
     totalRedemptions: number;
     totalCommissionRupees: number;
+    paidCommissionRupees: number;
+    pendingCommissionRupees: number;
+    overpaidRupees: number;
+    lastPayoutAtMs: number | null;
   }[];
   users: {
     uid: string;
@@ -104,10 +112,17 @@ export default function AdminPage() {
   const [code, setCode] = useState("");
   const [ambName, setAmbName] = useState("");
   const [ambPhone, setAmbPhone] = useState("");
+  const [ambEmail, setAmbEmail] = useState("");
   const [discount, setDiscount] = useState(String(PRICING_CONFIG.couponDiscount));
   const [commission, setCommission] = useState(String(PRICING_CONFIG.ambassadorCommission));
   const [couponBusy, setCouponBusy] = useState(false);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
+
+  // Manual payout inline form
+  const [payoutCode, setPayoutCode] = useState<string | null>(null);
+  const [payoutAmount, setPayoutAmount] = useState("");
+  const [payoutNote, setPayoutNote] = useState("");
+  const [payoutBusy, setPayoutBusy] = useState(false);
 
   // Manual Grant/Revoke form
   const [studentEmail, setStudentEmail] = useState("");
@@ -179,6 +194,7 @@ export default function AdminPage() {
           code: code.trim().toUpperCase(),
           ambassadorName: ambName.trim(),
           ambassadorPhone: ambPhone.trim(),
+          ambassadorEmail: ambEmail.trim().toLowerCase(),
           discountRupees: Number(discount),
           commissionRupees: Number(commission),
         }),
@@ -189,11 +205,54 @@ export default function AdminPage() {
       setCode("");
       setAmbName("");
       setAmbPhone("");
+      setAmbEmail("");
       await loadOverview();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Coupon error");
     } finally {
       setCouponBusy(false);
+    }
+  };
+
+  const handleRecordPayout = async (couponCode: string) => {
+    const amt = Math.round(Number(payoutAmount));
+    if (!Number.isFinite(amt) || amt <= 0) {
+      setError("Enter a valid payout amount greater than ₹0.");
+      return;
+    }
+    setPayoutBusy(true);
+    setActionMsg(null);
+    setError(null);
+    try {
+      const token = await getIdToken();
+      const res = await fetch("/api/admin/payouts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          code: couponCode,
+          amountRupees: amt,
+          note: payoutNote.trim(),
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        amountRupees?: number;
+        code?: string;
+        error?: string;
+      };
+      if (!res.ok) throw new Error(json.error ?? "Failed to record payout.");
+      setActionMsg(`Recorded ₹${json.amountRupees} payout for ${json.code}.`);
+      setPayoutCode(null);
+      setPayoutAmount("");
+      setPayoutNote("");
+      await loadOverview();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Payout error");
+    } finally {
+      setPayoutBusy(false);
     }
   };
 
@@ -382,7 +441,7 @@ export default function AdminPage() {
                     {data.summary.proUsersCount} / {data.summary.totalUsersCount}
                   </p>
                   <p className="text-[10px] text-ink-muted tabular-nums">
-                    Commissions: ₹{data.summary.totalCommissionRupees}
+                    Pending payouts: ₹{data.summary.pendingPayoutRupees}
                   </p>
                 </CardContent>
               </Card>
@@ -424,6 +483,19 @@ export default function AdminPage() {
                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink focus:border-brand-action focus:outline-none"
                       />
                     </div>
+                  </div>
+                  <div className="space-y-1">
+                    <label htmlFor="amb-email" className="block text-[10px] font-semibold text-ink-muted">
+                      Ambassador Google Email (Paid Pro student only)
+                    </label>
+                    <input
+                      id="amb-email"
+                      type="email"
+                      placeholder="student@gmail.com (leave blank for private promo)"
+                      value={ambEmail}
+                      onChange={(e) => setAmbEmail(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-ink focus:border-brand-action focus:outline-none"
+                    />
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <div className="space-y-1">
@@ -479,57 +551,139 @@ export default function AdminPage() {
 
                 {data.coupons.length > 0 && (
                   <div className="divide-y divide-border border-t border-border pt-2">
-                    {data.coupons.map((c) => (
-                      <div
-                        key={c.code}
-                        className="flex items-center justify-between gap-2 py-2 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-extrabold text-ink">{c.code}</span>
-                            <Badge variant={c.active ? "success" : "outline"} className="text-[10px]">
-                              {c.active ? "Active" : "Paused"}
-                            </Badge>
+                    {data.coupons.map((c) => {
+                      const isPayoutOpen = payoutCode === c.code;
+                      return (
+                        <div key={c.code} className="py-2.5 text-xs space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-extrabold text-ink">{c.code}</span>
+                                <Badge variant={c.active ? "success" : "outline"} className="text-[10px]">
+                                  {c.active ? "Active" : "Paused"}
+                                </Badge>
+                                {c.pendingCommissionRupees > 0 && (
+                                  <Badge variant="default" className="bg-saffron-soft text-saffron-hover text-[10px] tabular-nums">
+                                    Pending ₹{c.pendingCommissionRupees}
+                                  </Badge>
+                                )}
+                                {c.overpaidRupees > 0 && (
+                                  <Badge variant="outline" className="border-amber-300 text-amber-800 text-[10px] tabular-nums">
+                                    Adj. -₹{c.overpaidRupees}
+                                  </Badge>
+                                )}
+                              </div>
+                              <p className="truncate text-[11px] text-ink-muted">
+                                {c.ambassadorName || "Ambassador"}
+                                {c.ambassadorEmail ? ` • ${c.ambassadorEmail}` : ""}
+                              </p>
+                              <p className="text-[11px] text-ink-muted tabular-nums">
+                                {c.totalRedemptions} sales • Earned ₹{c.totalCommissionRupees} • Paid ₹{c.paidCommissionRupees}
+                              </p>
+                              {c.ambassadorPhone && (
+                                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[10px] font-semibold">
+                                  {formatTelHref(c.ambassadorPhone) && (
+                                    <a
+                                      href={formatTelHref(c.ambassadorPhone)!}
+                                      className="inline-flex items-center gap-1 text-brand hover:underline"
+                                    >
+                                      <Phone className="h-3 w-3" />
+                                      {c.ambassadorPhone}
+                                    </a>
+                                  )}
+                                  {formatPhoneWaHref(c.ambassadorPhone) && (
+                                    <a
+                                      href={formatPhoneWaHref(c.ambassadorPhone)!}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="inline-flex items-center gap-1 text-emerald-700 hover:underline"
+                                    >
+                                      <MessageCircle className="h-3 w-3" />
+                                      WhatsApp
+                                    </a>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                            <div className="flex shrink-0 flex-col gap-1.5">
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                onClick={() => void handleToggleCoupon(c.code, !c.active)}
+                              >
+                                {c.active ? "Pause" : "Activate"}
+                              </Button>
+                              {c.pendingCommissionRupees > 0 && (
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="accent"
+                                  onClick={() => {
+                                    if (isPayoutOpen) {
+                                      setPayoutCode(null);
+                                    } else {
+                                      setPayoutCode(c.code);
+                                      setPayoutAmount(String(c.pendingCommissionRupees));
+                                      setPayoutNote("");
+                                    }
+                                  }}
+                                >
+                                  {isPayoutOpen ? "Cancel" : "Mark Paid"}
+                                </Button>
+                              )}
+                            </div>
                           </div>
-                          <p className="truncate text-[11px] text-ink-muted tabular-nums">
-                            {c.ambassadorName || "Ambassador"} • {c.totalRedemptions} uses • ₹
-                            {c.totalCommissionRupees} comm.
-                          </p>
-                          {c.ambassadorPhone && (
-                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-semibold">
-                              {formatTelHref(c.ambassadorPhone) && (
-                                <a
-                                  href={formatTelHref(c.ambassadorPhone)!}
-                                  className="inline-flex items-center gap-1 text-brand hover:underline"
+
+                          {isPayoutOpen && (
+                            <div className="flex flex-wrap items-end gap-2 rounded-xl border border-orange-200 bg-saffron-soft/40 p-2.5">
+                              <div className="w-24 space-y-1">
+                                <label
+                                  htmlFor={`payout-amt-${c.code}`}
+                                  className="block text-[10px] font-semibold text-ink-muted"
                                 >
-                                  <Phone className="h-3 w-3" />
-                                  {c.ambassadorPhone}
-                                </a>
-                              )}
-                              {formatPhoneWaHref(c.ambassadorPhone) && (
-                                <a
-                                  href={formatPhoneWaHref(c.ambassadorPhone)!}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-emerald-700 hover:underline"
+                                  Amount ₹
+                                </label>
+                                <input
+                                  id={`payout-amt-${c.code}`}
+                                  type="number"
+                                  min={1}
+                                  max={c.pendingCommissionRupees}
+                                  value={payoutAmount}
+                                  onChange={(e) => setPayoutAmount(e.target.value)}
+                                  className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs tabular-nums focus:border-brand-action focus:outline-none"
+                                />
+                              </div>
+                              <div className="min-w-[140px] flex-1 space-y-1">
+                                <label
+                                  htmlFor={`payout-note-${c.code}`}
+                                  className="block text-[10px] font-semibold text-ink-muted"
                                 >
-                                  <MessageCircle className="h-3 w-3" />
-                                  WhatsApp
-                                </a>
-                              )}
+                                  UPI / Note (optional)
+                                </label>
+                                <input
+                                  id={`payout-note-${c.code}`}
+                                  type="text"
+                                  placeholder="GPay ref / Cash"
+                                  value={payoutNote}
+                                  onChange={(e) => setPayoutNote(e.target.value)}
+                                  className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs focus:border-brand-action focus:outline-none"
+                                />
+                              </div>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="default"
+                                disabled={payoutBusy}
+                                onClick={() => void handleRecordPayout(c.code)}
+                              >
+                                {payoutBusy ? "Saving…" : "Confirm Paid"}
+                              </Button>
                             </div>
                           )}
                         </div>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          onClick={() => void handleToggleCoupon(c.code, !c.active)}
-                        >
-                          {c.active ? "Pause" : "Activate"}
-                        </Button>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </CardContent>
@@ -711,13 +865,29 @@ export default function AdminPage() {
                           )}
                         </div>
                         {u.email && (
-                          <button
-                            type="button"
-                            onClick={() => setStudentEmail(u.email)}
-                            className="shrink-0 rounded-lg border border-border bg-canvas px-2 py-1 text-[10px] font-semibold text-ink hover:bg-brand-soft hover:text-brand cursor-pointer"
-                          >
-                            Fill
-                          </button>
+                          <div className="flex shrink-0 flex-col gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setStudentEmail(u.email)}
+                              className="rounded-lg border border-border bg-canvas px-2 py-1 text-[10px] font-semibold text-ink hover:bg-brand-soft hover:text-brand cursor-pointer"
+                            >
+                              Fill
+                            </button>
+                            {(u.isPro || u.role === "admin") && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAmbEmail(u.email);
+                                  if (u.name) setAmbName(u.name);
+                                  if (u.phone) setAmbPhone(u.phone);
+                                  setActionMsg(`Filled Ambassador details for ${u.email}. Enter a Coupon Code above & click Save.`);
+                                }}
+                                className="rounded-lg border border-orange-200 bg-saffron-soft px-2 py-1 text-[10px] font-bold text-saffron-hover hover:bg-orange-100 cursor-pointer"
+                              >
+                                Amb
+                              </button>
+                            )}
+                          </div>
                         )}
                       </div>
                     ))}

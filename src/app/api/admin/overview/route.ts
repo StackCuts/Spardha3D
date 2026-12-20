@@ -102,15 +102,28 @@ export async function GET(req: Request) {
 
     const coupons = couponsSnap.docs.map((d) => {
       const data = d.data();
+      const totalCommissionRupees = Number(data.totalCommissionRupees ?? 0);
+      const paidCommissionRupees = Math.max(0, Number(data.paidCommissionRupees ?? 0));
+      const pendingCommissionRupees = Math.max(
+        0,
+        totalCommissionRupees - paidCommissionRupees,
+      );
+      const overpaidRupees = Math.max(0, paidCommissionRupees - totalCommissionRupees);
       return {
         code: d.id,
         ambassadorName: String(data.ambassadorName ?? ""),
         ambassadorPhone: String(data.ambassadorPhone ?? ""),
+        ambassadorEmail: String(data.ambassadorEmail ?? ""),
+        ambassadorUid: String(data.ambassadorUid ?? ""),
         discountRupees: Number(data.discountRupees ?? 50),
         commissionRupees: Number(data.commissionRupees ?? 50),
         active: data.active === true,
         totalRedemptions: Number(data.totalRedemptions ?? 0),
-        totalCommissionRupees: Number(data.totalCommissionRupees ?? 0),
+        totalCommissionRupees,
+        paidCommissionRupees,
+        pendingCommissionRupees,
+        overpaidRupees,
+        lastPayoutAtMs: toMillis(data.lastPayoutAt),
       };
     });
 
@@ -124,12 +137,22 @@ export async function GET(req: Request) {
       (sum, c) => sum + c.totalCommissionRupees,
       0,
     );
+    const totalPaidCommissionRupees = coupons.reduce(
+      (sum, c) => sum + c.paidCommissionRupees,
+      0,
+    );
+    const pendingPayoutRupees = coupons.reduce(
+      (sum, c) => sum + c.pendingCommissionRupees,
+      0,
+    );
 
     return NextResponse.json({
       summary: {
         totalRevenueRupees,
         paidOrdersCount: capturedOrdersMetaSnap.size,
         totalCommissionRupees,
+        totalPaidCommissionRupees,
+        pendingPayoutRupees,
         proUsersCount: proUsersCountSnap.data().count,
         totalUsersCount: totalUsersCountSnap.data().count,
       },

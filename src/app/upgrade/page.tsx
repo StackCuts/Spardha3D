@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -76,6 +76,7 @@ export default function UpgradePage() {
   const [payError, setPayError] = useState<string | null>(null);
   const [paidPreview, setPaidPreview] = useState(false);
   const [syncingAccount, setSyncingAccount] = useState(false);
+  const refCheckedRef = useRef(false);
 
   const coupon = couponInput ?? profile.referral ?? "";
   const regularPrice = PRICING_CONFIG.annualRegularPrice;
@@ -84,7 +85,55 @@ export default function UpgradePage() {
   const isProUnlocked = stage === "paid_pro" || isAdmin || paidPreview;
   const isAdminView = isAdmin && !paidPreview;
 
-  const handleApplyCoupon = async (overrideCode?: string) => {
+  // Auto-fill and validate referral coupon ONLY when arriving via a private share link (?ref=CODE).
+  useEffect(() => {
+    if (refCheckedRef.current || isProUnlocked || !isOnline || typeof window === "undefined") {
+      return;
+    }
+    const rawRef = new URLSearchParams(window.location.search).get("ref") ?? "";
+    const refCode = rawRef.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    if (!refCode) return;
+    refCheckedRef.current = true;
+    let cancelled = false;
+    void fetch("/api/coupons/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: refCode }),
+    })
+      .then(async (res) => ({
+        ok: res.ok,
+        json: (await res.json()) as {
+          valid?: boolean;
+          code?: string;
+          discountRupees?: number;
+        },
+      }))
+      .then(({ ok, json }) => {
+        if (cancelled) return;
+        setCouponInput(refCode);
+        if (ok && json.valid) {
+          const discount = Number(json.discountRupees ?? PRICING_CONFIG.couponDiscount);
+          setAppliedCode(json.code ?? refCode);
+          setAppliedDiscount(discount);
+          setCouponError("");
+          setCouponMsg(
+            t({
+              mr: `कूपन लागू झाला! ₹${discount} सूट मिळाली.`,
+              semi: `Coupon applied! ₹${discount} off मिळाले.`,
+              en: `Coupon applied! You saved ₹${discount}.`,
+            }),
+          );
+        }
+      })
+      .catch(() => {
+        // Ignore silent auto-fill network errors; student can tap Apply manually.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isProUnlocked, isOnline, t]);
+
+  const handleApplyCoupon = useCallback(async (overrideCode?: string) => {
     const code = (overrideCode ?? coupon).trim().toUpperCase();
     if (!code) return;
     if (!isOnline) {
@@ -153,7 +202,7 @@ export default function UpgradePage() {
     } finally {
       setCheckingCoupon(false);
     }
-  };
+  }, [basePrice, coupon, isOnline, t]);
 
   const handleRazorpayPay = async () => {
     setPayError(null);
@@ -441,9 +490,9 @@ export default function UpgradePage() {
                 >
                   <Tag className="h-3.5 w-3.5 text-saffron-cta" />
                   {t({
-                    mr: `अँबेसेडर कूपन कोड टाका (₹${PRICING_CONFIG.couponDiscount} सूट — उदा. SPARDHA50)`,
-                    semi: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
-                    en: `Student Ambassador Coupon Code (₹${PRICING_CONFIG.couponDiscount} Off — Try: SPARDHA50)`,
+                    mr: "रेफरल कूपन कोड असल्यास टाका (पर्यायी)",
+                    semi: "Have a Referral Coupon Code? (Optional)",
+                    en: "Have a Referral Coupon Code? (Optional)",
                   })}
                 </label>
                 <div className="mt-1.5 flex gap-2">
@@ -464,7 +513,11 @@ export default function UpgradePage() {
                       }
                       setCouponError("");
                     }}
-                    placeholder="SPARDHA50"
+                    placeholder={t({
+                      mr: "कूपन कोड टाका",
+                      semi: "Enter coupon code",
+                      en: "Enter coupon code",
+                    })}
                     className="min-h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base uppercase text-slate-900 placeholder:text-slate-400 focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-action/20 disabled:bg-slate-50 disabled:text-slate-500 sm:text-sm"
                   />
                   <Button
@@ -491,23 +544,6 @@ export default function UpgradePage() {
                     )}
                   </Button>
                 </div>
-                {!appliedCode && coupon.trim().toUpperCase() !== "SPARDHA50" && (
-                  <div className="mt-2 flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={checkingCoupon || payBusy || !isOnline}
-                      onClick={() => void handleApplyCoupon("SPARDHA50")}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-orange-200 bg-saffron-soft px-3 py-1.5 text-xs font-bold text-saffron-hover tabular-nums transition-[background-color,transform] duration-150 ease-out hover:bg-orange-100 active:scale-[0.97] cursor-pointer touch-manipulation disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      <Tag className="h-3.5 w-3.5 shrink-0" />
-                      {t({
-                        mr: `१-टॅप: SPARDHA50 वापरा (₹${PRICING_CONFIG.couponDiscount} सूट)`,
-                        semi: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
-                        en: `1-Tap: Apply SPARDHA50 (₹${PRICING_CONFIG.couponDiscount} Off)`,
-                      })}
-                    </button>
-                  </div>
-                )}
                 {couponMsg && (
                   <p
                     role="status"
