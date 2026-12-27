@@ -1,320 +1,348 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Calculator,
-  Compass,
-  Crown,
-  FileCheck2,
-  FileText,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Crown } from "lucide-react";
+import { BookCover } from "@/components/books/BookCover";
 import { AppShell } from "@/components/shell/AppShell";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { FREE_PYQ_IDS, isProUser } from "@/lib/access";
+import { useAuth } from "@/lib/auth-context";
 import { SPARDHA_BOOKS } from "@/lib/curriculum";
 import { useDemoState } from "@/lib/demo-state";
 import { useLanguage } from "@/lib/i18n";
-import { LIVE_PYQ_PAPER_IDS } from "@/lib/pyqs/vault";
+import { type LiveChapterId, useProgress } from "@/lib/progress-store";
 import { usePyqProgress } from "@/lib/pyqs/progress";
+import { LIVE_PYQ_PAPER_IDS } from "@/lib/pyqs/vault";
 import { PRICING_CONFIG } from "@/lib/site-config";
 
 export default function BooksPage() {
   const { t } = useLanguage();
   const { stage } = useDemoState();
+  const { isAdmin } = useAuth();
+  const { getChapterSummary } = useProgress();
   const { practicedIds } = usePyqProgress();
-  const proActive = isProUser(stage);
+
+  const proActive = isProUser(stage) || isAdmin;
 
   const ankganit = SPARDHA_BOOKS[0];
   const buddhimatta = SPARDHA_BOOKS[1];
   const livePyqCount = LIVE_PYQ_PAPER_IDS.length;
   const freePyqCount = FREE_PYQ_IDS.length;
+  const practicedPyqCount = practicedIds.filter((id) =>
+    LIVE_PYQ_PAPER_IDS.includes(id),
+  ).length;
+
+  const ankTotalModules = ankganit.chapters.reduce((acc, ch) => acc + ch.topicsCount, 0);
+  const ankDoneModules = ankganit.chapters.reduce(
+    (acc, ch) => acc + getChapterSummary(ch.id as LiveChapterId).completedCount,
+    0,
+  );
+  const ankPercent =
+    ankTotalModules > 0 ? Math.round((ankDoneModules / ankTotalModules) * 100) : 0;
+
+  const budTotalModules = buddhimatta.chapters.reduce(
+    (acc, ch) => acc + ch.topicsCount,
+    0,
+  );
+  const budDoneModules = buddhimatta.chapters.reduce(
+    (acc, ch) => acc + getChapterSummary(ch.id as LiveChapterId).completedCount,
+    0,
+  );
+  const budPercent =
+    budTotalModules > 0 ? Math.round((budDoneModules / budTotalModules) * 100) : 0;
+
+  const pyqPercent =
+    livePyqCount > 0 ? Math.round((practicedPyqCount / livePyqCount) * 100) : 0;
+
+  const totalChaptersCount = ankganit.chapters.length + buddhimatta.chapters.length;
 
   return (
     <AppShell
       title={t({
-        mr: "अभ्यासक्रम व विभाग",
-        semi: "Study Library",
-        en: "Study Library",
+        mr: "स्पर्धा 3D पुस्तके",
+        semi: "Study Books",
+        en: "Study Books",
       })}
     >
-      <div className="space-y-4 p-4 pb-8">
+      <div className="space-y-4 p-3.5 pb-8 sm:p-4">
         <div>
           <h1 className="text-xl font-extrabold tracking-[-0.02em] text-ink">
             {t({
-              mr: "स्पर्धा 3D लायब्ररी",
-              semi: "Spardha3D Study Library",
-              en: "Spardha3D Study Library",
+              mr: "स्पर्धा 3D ग्रंथालय (४ पुस्तके)",
+              semi: "Spardha3D Book Library (4 Volumes)",
+              en: "Spardha3D Book Library (4 Volumes)",
             })}
           </h1>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
             {t({
-              mr: "पोलीस भरती, तलाठी/सरळसेवा व MPSC Combine साठी ४ मुख्य विभाग निवडा.",
-              semi: "Pick any of the 4 core sections for Police Bharti, Talathi & MPSC Combine.",
-              en: "Choose a section below — 24 Structured Topics, Official PYQs & Trick Notes.",
+              mr: "पुस्तकावर टॅप करून संपूर्ण अनुक्रमणिका उघडा किंवा खालील थेट दुव्यावरून पहिले पान वाचा.",
+              semi: "Tap any book to open its Table of Contents, or jump straight to a starter page below.",
+              en: "Open any volume's Table of Contents, or jump directly to a starter page in 1 tap.",
             })}
           </p>
         </div>
 
-        {/* Card 1: Part I - Ankganit (14 Chapters) */}
-        <Link
-          href="/books/ankganit"
-          className="group block rounded-2xl transition-transform duration-150 ease-out active:scale-[0.98]"
-        >
-          <Card className="overflow-hidden border-0 shadow-md transition-transform group-hover:-translate-y-0.5">
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#1D4ED8] p-5 text-white">
-              <div className="pointer-events-none absolute -right-5 -bottom-5 h-24 w-24 rounded-full border-[10px] border-white/10" />
-              <div className="relative z-10 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold">
-                    <Calculator className="h-3 w-3 shrink-0" />
-                    {t(ankganit.partLabel)}
-                  </span>
-                  <span className="rounded-full bg-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950 tabular-nums">
-                    {proActive
-                      ? t({
-                          mr: `सर्व ${ankganit.chapters.length} अनलॉक`,
-                          semi: `All ${ankganit.chapters.length} Unlocked`,
-                          en: `All ${ankganit.chapters.length} Unlocked`,
-                        })
-                      : t({
-                          mr: "प्रकरण १ मोफत",
-                          semi: "Ch. 1 Free Demo",
-                          en: "Ch. 1 Free Demo",
-                        })}
-                  </span>
-                </div>
-                <h2 className="text-lg font-extrabold">{t(ankganit.title)}</h2>
-                <p className="text-xs leading-relaxed text-blue-100">
-                  {t(ankganit.description)}
-                </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs font-bold">
-                  <span className="tabular-nums">
-                    {t({
-                      mr: `${ankganit.chapters.length} प्रकरणे • शून्य पाया ते ट्रिक्स`,
-                      semi: `${ankganit.chapters.length} Chapters • Zero Base to Tricks`,
-                      en: `${ankganit.chapters.length} Chapters • Basic to Shortcuts`,
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
-                    {t({ mr: "उघडा", semi: "Open Part I", en: "Open Arithmetic" })}
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </Link>
+        {/* Volume 1: Ankganit */}
+        <div className="space-y-1.5">
+          <BookCover
+            variant="detailed"
+            href="/books/ankganit"
+            coverImageSrc="/covers/ankganit-cover.webp"
+            coverImageAlt={t({
+              mr: "अंकगणित पुस्तक कव्हर",
+              semi: "Ankganit Textbook Cover",
+              en: "Arithmetic Textbook Cover",
+            })}
+            volumeBadge={t({ mr: "भाग १", semi: "Part I", en: "Part I" })}
+            statusBadge={
+              proActive
+                ? t({
+                    mr: `सर्व ${ankganit.chapters.length} अनलॉक`,
+                    semi: `All ${ankganit.chapters.length} Unlocked`,
+                    en: `All ${ankganit.chapters.length} Unlocked`,
+                  })
+                : t({ mr: "धडा ०१ मोफत", semi: "Ch. 01 Free", en: "Ch. 01 Free" })
+            }
+            title={t(ankganit.title)}
+            subtitle={t(ankganit.description)}
+            metaText={t({
+              mr: `पुस्तक १ • ${ankganit.chapters.length} धडे`,
+              semi: `Volume 1 • ${ankganit.chapters.length} Chapters`,
+              en: `Volume 1 • ${ankganit.chapters.length} Chapters`,
+            })}
+            ctaLabel={t({
+              mr: "अनुक्रमणिका उघडा",
+              semi: "Open Index",
+              en: "Open Index",
+            })}
+            theme="cobalt"
+            progressPercent={ankPercent}
+          />
+          <div className="flex flex-wrap items-center gap-2 pl-2 text-[11px] font-bold">
+            <Link
+              href="/books/ankganit/foundation-math/"
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-book-edge bg-book-paper px-2.5 py-1 text-brand hover:bg-book-paper-tint touch-manipulation"
+            >
+              {t({
+                mr: "थेट पान उघडा: ०१. पायाभूत गणित (मोफत)",
+                semi: "Direct Page: 01. Foundation Math (Free)",
+                en: "Direct Page: 01. Foundation Math (Free)",
+              })}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
 
-        {/* Card 2: Part II - Buddhimatta (10 Chapters) */}
-        <Link
-          href="/books/buddhimatta"
-          className="group block rounded-2xl transition-transform duration-150 ease-out active:scale-[0.98]"
-        >
-          <Card className="overflow-hidden border-0 shadow-md transition-transform group-hover:-translate-y-0.5">
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#059669] p-5 text-white">
-              <div className="pointer-events-none absolute -right-5 -bottom-5 h-24 w-24 rounded-full border-[10px] border-white/10" />
-              <div className="relative z-10 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold">
-                    <Compass className="h-3 w-3 shrink-0" />
-                    {t(buddhimatta.partLabel)}
-                  </span>
-                  <span className="rounded-full bg-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950 tabular-nums">
-                    {proActive
-                      ? t({
-                          mr: `सर्व ${buddhimatta.chapters.length} अनलॉक`,
-                          semi: `All ${buddhimatta.chapters.length} Unlocked`,
-                          en: `All ${buddhimatta.chapters.length} Unlocked`,
-                        })
-                      : t({
-                          mr: "3D फासा लॅब मोफत",
-                          semi: "3D Dice Lab Free",
-                          en: "3D Dice Lab Free",
-                        })}
-                  </span>
-                </div>
-                <h2 className="text-lg font-extrabold">{t(buddhimatta.title)}</h2>
-                <p className="text-xs leading-relaxed text-emerald-50">
-                  {t(buddhimatta.description)}
-                </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs font-bold">
-                  <span className="tabular-nums">
-                    {t({
-                      mr: `${buddhimatta.chapters.length} प्रकरणे • 3D व्हिज्युअल लॅब्स`,
-                      semi: `${buddhimatta.chapters.length} Chapters • 3D Visual Labs`,
-                      en: `${buddhimatta.chapters.length} Chapters • 3D Visual Labs`,
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
-                    {t({ mr: "उघडा", semi: "Open Part II", en: "Open Reasoning" })}
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </Link>
+        {/* Volume 2: Buddhimatta */}
+        <div className="space-y-1.5">
+          <BookCover
+            variant="detailed"
+            href="/books/buddhimatta"
+            coverImageSrc="/covers/buddhimatta-cover.webp"
+            coverImageAlt={t({
+              mr: "बुद्धिमत्ता पुस्तक कव्हर",
+              semi: "Buddhimatta Textbook Cover",
+              en: "Reasoning Textbook Cover",
+            })}
+            volumeBadge={t({ mr: "भाग २", semi: "Part II", en: "Part II" })}
+            statusBadge={
+              proActive
+                ? t({
+                    mr: `सर्व ${buddhimatta.chapters.length} अनलॉक`,
+                    semi: `All ${buddhimatta.chapters.length} Unlocked`,
+                    en: `All ${buddhimatta.chapters.length} Unlocked`,
+                  })
+                : t({ mr: "3D फासा मोफत", semi: "3D Dice Free", en: "3D Dice Free" })
+            }
+            title={t(buddhimatta.title)}
+            subtitle={t(buddhimatta.description)}
+            metaText={t({
+              mr: `पुस्तक २ • ${buddhimatta.chapters.length} धडे`,
+              semi: `Volume 2 • ${buddhimatta.chapters.length} Chapters`,
+              en: `Volume 2 • ${buddhimatta.chapters.length} Chapters`,
+            })}
+            ctaLabel={t({
+              mr: "अनुक्रमणिका उघडा",
+              semi: "Open Index",
+              en: "Open Index",
+            })}
+            theme="emerald"
+            progressPercent={budPercent}
+          />
+          <div className="flex flex-wrap items-center gap-2 pl-2 text-[11px] font-bold">
+            <Link
+              href="/books/buddhimatta/cubes-dice/"
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-book-edge bg-book-paper px-2.5 py-1 text-verified hover:bg-book-paper-tint touch-manipulation"
+            >
+              {t({
+                mr: "थेट पान उघडा: ०७. ठोकळे व फासे 3D (मोफत)",
+                semi: "Direct Page: 07. Cubes & Dice 3D (Free)",
+                en: "Direct Page: 07. Cubes & Dice 3D (Free)",
+              })}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
 
-        {/* Card 3: Exam-Wise PYQ Vault */}
-        <Link
-          href="/books/pyqs"
-          className="group block rounded-2xl transition-transform duration-150 ease-out active:scale-[0.98]"
-        >
-          <Card className="overflow-hidden border-0 shadow-md transition-transform group-hover:-translate-y-0.5">
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#9A3412] via-[#C2410C] to-[#EA580C] p-5 text-white">
-              <div className="pointer-events-none absolute -right-5 -bottom-5 h-24 w-24 rounded-full border-[10px] border-white/10" />
-              <div className="relative z-10 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold">
-                    <FileText className="h-3 w-3 shrink-0" />
-                    {t({
-                      mr: "परीक्षा-निहाय PYQs",
-                      semi: "Exam-Wise PYQ Vault",
-                      en: "Exam-Wise PYQ Vault",
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-ink tabular-nums">
-                    <Award className="h-3 w-3 shrink-0 text-saffron-cta" />
-                    {t({
-                      mr: `${practicedIds.length}/${livePyqCount} पूर्ण`,
-                      semi: `${practicedIds.length}/${livePyqCount} Done`,
-                      en: `${practicedIds.length}/${livePyqCount} Done`,
-                    })}
-                  </span>
-                </div>
-                <h2 className="text-lg font-extrabold">
-                  {t({
-                    mr: "असली भरती व MPSC PYQs",
-                    semi: "Official Bharti & MPSC PYQs",
-                    en: "Official Bharti & MPSC PYQ Vault",
-                  })}
-                </h2>
-                <p className="text-xs leading-relaxed text-orange-50">
-                  {t({
-                    mr: "३ टारगेट विभाग: महाराष्ट्र पोलीस भरती • तलाठी/सरळसेवा TCS • MPSC Combine गट-ब व क",
-                    semi: "3 Targeted Packs: Police Bharti • Talathi TCS • MPSC Combine Group B/C",
-                    en: `${livePyqCount} Live Exam Sets • Dual Basic + 15s Shortcut Walkthroughs`,
-                  })}
-                </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs font-bold">
-                  <span className="tabular-nums">
-                    {proActive
-                      ? t({
-                          mr: `${livePyqCount} लाइव पेपर्स • सर्व अनलॉक`,
-                          semi: `${livePyqCount} Live Papers • All Unlocked`,
-                          en: `${livePyqCount} Live Papers • All Unlocked`,
-                        })
-                      : t({
-                          mr: `${livePyqCount} लाइव पेपर्स • ${freePyqCount} मोफत`,
-                          semi: `${livePyqCount} Live Papers • ${freePyqCount} Free`,
-                          en: `${livePyqCount} Live Papers • ${freePyqCount} Free`,
-                        })}
-                  </span>
-                  <span className="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
-                    {t({ mr: "PYQ पहा", semi: "Open PYQ Vault", en: "Open PYQs" })}
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </Link>
+        {/* Volume 3: Official PYQ Papers */}
+        <div className="space-y-1.5">
+          <BookCover
+            variant="detailed"
+            href="/books/pyqs"
+            coverImageSrc="/covers/pyqs-cover.webp"
+            coverImageAlt={t({
+              mr: "असली भरती PYQ पुस्तक कव्हर",
+              semi: "Official PYQ Papers Book Cover",
+              en: "Official PYQ Papers Book Cover",
+            })}
+            volumeBadge={t({ mr: "PYQ संच", semi: "PYQ Set", en: "PYQ Set" })}
+            statusBadge={
+              proActive
+                ? t({
+                    mr: `${practicedPyqCount}/${livePyqCount} सोडवले`,
+                    semi: `${practicedPyqCount}/${livePyqCount} Done`,
+                    en: `${practicedPyqCount}/${livePyqCount} Done`,
+                  })
+                : t({
+                    mr: `${freePyqCount} पेपर्स मोफत`,
+                    semi: `${freePyqCount} Papers Free`,
+                    en: `${freePyqCount} Papers Free`,
+                  })
+            }
+            title={t({
+              mr: "असली भरती व MPSC प्रश्नपत्रिका संच",
+              semi: "Official Bharti & MPSC PYQ Question Book",
+              en: "Official Bharti & MPSC PYQ Question Book",
+            })}
+            subtitle={t({
+              mr: "पोलीस भरती, तलाठी TCS व MPSC Combine चे १० असली + २ सराव पेपर्स (टायमर व स्पष्टीकरणासह).",
+              semi: "10 Official Govt + 2 Sample Papers for Police, Talathi & MPSC with Exam Timer.",
+              en: "10 Official Govt + 2 Sample Papers with Live Exam Timer & Dual Solutions.",
+            })}
+            metaText={t({
+              mr: `पुस्तक ३ • ${livePyqCount} प्रश्नपत्रिका`,
+              semi: `Volume 3 • ${livePyqCount} Question Papers`,
+              en: `Volume 3 • ${livePyqCount} Question Papers`,
+            })}
+            ctaLabel={t({
+              mr: "पेपर यादी उघडा",
+              semi: "Open Papers",
+              en: "Open Papers",
+            })}
+            theme="saffron"
+            progressPercent={pyqPercent}
+          />
+          <div className="flex flex-wrap items-center gap-2 pl-2 text-[11px] font-bold">
+            <Link
+              href="/books/pyqs/police-2026-pune"
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-book-edge bg-book-paper px-2.5 py-1 text-saffron-hover hover:bg-book-paper-tint touch-manipulation"
+            >
+              {t({
+                mr: "थेट पेपर उघडा: पुणे पोलीस भरती २०२६ (मोफत)",
+                semi: "Direct Paper: Pune Police Bharti 2026 (Free)",
+                en: "Direct Paper: Pune Police Bharti 2026 (Free)",
+              })}
+              <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
 
-        {/* Card 4: Shortcut Formula & Trick Notes */}
-        <Link
-          href="/books/notes"
-          className="group block rounded-2xl transition-transform duration-150 ease-out active:scale-[0.98]"
-        >
-          <Card className="border-blue-200 bg-white transition hover:border-blue-300">
-            <CardContent className="space-y-2 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-action">
-                    <FileCheck2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <Badge variant="default" className="text-[10px]">
-                      {t({
-                        mr: "१-पान रिव्हिजन शीट्स",
-                        semi: "1-Page Cheat Sheets",
-                        en: "1-Page Cheat Sheets",
-                      })}
-                    </Badge>
-                    <h2 className="mt-1 text-base font-extrabold text-ink">
-                      {t({
-                        mr: "शॉर्टकट फॉर्म्युला व ट्रिक नोट्स",
-                        semi: "Shortcut Formula & Trick Notes",
-                        en: "Shortcut Formula & Exam Revision Notes",
-                      })}
-                    </h2>
-                  </div>
-                </div>
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5" />
-              </div>
-              <p className="text-xs leading-relaxed text-ink-muted">
+        {/* Volume 4: Shortcut Formula Pocketbook (Direct link to /books/notes/ankganit removes extra chooser click) */}
+        <div className="space-y-1.5">
+          <BookCover
+            variant="detailed"
+            href="/books/notes/ankganit"
+            coverImageSrc="/covers/notes-cover.webp"
+            coverImageAlt={t({
+              mr: "शॉर्टकट सूत्र पुस्तिका कव्हर",
+              semi: "Shortcut Formula Pocketbook Cover",
+              en: "Shortcut Formula Pocketbook Cover",
+            })}
+            volumeBadge={t({ mr: "सूत्र वही", semi: "Formulas", en: "Formulas" })}
+            statusBadge={
+              proActive
+                ? t({ mr: "सर्व २४ अनलॉक", semi: "All 24 Unlocked", en: "All 24 Unlocked" })
+                : t({ mr: "२ पाने मोफत", semi: "2 Sheets Free", en: "2 Sheets Free" })
+            }
+            title={t({
+              mr: "१-पान शॉर्टकट सूत्र व ट्रिक पुस्तिका",
+              semi: "1-Page Shortcut Formula & Trick Book",
+              en: "1-Page Shortcut Formula & Trick Book",
+            })}
+            subtitle={t({
+              mr: "परीक्षेच्या आदल्या दिवशी २ मिनिटांत रिव्हिजनसाठी सर्व २४ धड्यांची सूत्रे व नेहमी होणाऱ्या चुका.",
+              semi: "Quick 2-min exam-morning formula sheets, 15s tricks & common mistake alerts.",
+              en: "2-minute exam-morning formula sheets, 15-sec shortcuts & common traps.",
+            })}
+            metaText={t({
+              mr: `पुस्तक ४ • ${totalChaptersCount} सूत्र पाने`,
+              semi: `Volume 4 • ${totalChaptersCount} Formula Sheets`,
+              en: `Volume 4 • ${totalChaptersCount} Formula Sheets`,
+            })}
+            ctaLabel={t({
+              mr: "सूत्र पुस्तिका उघडा",
+              semi: "Open Formulas",
+              en: "Open Formulas",
+            })}
+            theme="indigo"
+          />
+          <div className="flex flex-wrap items-center gap-2 pl-2 text-[11px] font-bold">
+            <Link
+              href="/books/notes/ankganit"
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-book-edge bg-book-paper px-2.5 py-1 text-brand hover:bg-book-paper-tint touch-manipulation"
+            >
+              {t({
+                mr: "भाग १: अंकगणित सूत्रे",
+                semi: "Part I: Math Notes",
+                en: "Part I: Math Notes",
+              })}
+            </Link>
+            <Link
+              href="/books/notes/buddhimatta"
+              className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-book-edge bg-book-paper px-2.5 py-1 text-verified hover:bg-book-paper-tint touch-manipulation"
+            >
+              {t({
+                mr: "भाग २: बुद्धिमत्ता सूत्रे",
+                semi: "Part II: Reasoning Notes",
+                en: "Part II: Reasoning Notes",
+              })}
+            </Link>
+          </div>
+        </div>
+
+        {/* Clean Honest Pass Upgrade Strip */}
+        {!proActive && (
+          <div className="flex flex-col gap-2.5 rounded-2xl border border-orange-200 bg-saffron-soft/80 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-xs font-extrabold text-ink tabular-nums">
                 {t({
-                  mr: "विभाज्यतेच्या कसोट्या, VBODMAS, १५-सेकंद सूत्रे, रंगीत घन कापण्याचे नियम व नेहमी होणाऱ्या चुका.",
-                  semi: "Divisibility tests, cube cut formulas, clock angles & common exam mistakes.",
-                  en: "1-page formula sheets for both Arithmetic & Reasoning + trap alerts.",
+                  mr: "संपूर्ण ४ पुस्तके अनलॉक करा • ",
+                  semi: "Unlock All 4 Study Books • ",
+                  en: "Unlock All 4 Study Books • ",
+                })}
+                <span className="text-ink-muted line-through">
+                  ₹{PRICING_CONFIG.annualRegularPrice}
+                </span>{" "}
+                <span className="text-saffron-hover">
+                  ₹{PRICING_CONFIG.allExamPassPrice}
+                </span>
+              </p>
+              <p className="text-[11px] text-ink-muted">
+                {t({
+                  mr: "३६५ दिवस • कोणतेही ऑटो-रिन्यूअल नाही",
+                  semi: "365 Days Unlimited Access • Zero Auto-Renewal",
+                  en: "365 Days Unlimited Access • Zero Auto-Renewal",
                 })}
               </p>
-            </CardContent>
-          </Card>
-        </Link>
-
-        {/* Pass Banner if Free Starter */}
-        {!proActive && (
-          <Link
-            href="/upgrade"
-            className="block rounded-2xl transition-transform duration-150 ease-out active:scale-[0.98]"
-          >
-            <Card className="border-orange-200 bg-orange-50/80 transition hover:border-orange-300">
-              <CardContent className="flex items-center justify-between gap-3 p-3.5">
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <Crown className="mt-0.5 h-5 w-5 shrink-0 text-saffron-cta" />
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="text-xs font-extrabold leading-snug text-ink tabular-nums">
-                      {t({
-                        mr: `१-वर्ष ऑल-एक्झाम पास • ₹${PRICING_CONFIG.allExamPassPrice}`,
-                        semi: `1-Year All-Exam Pass • ₹${PRICING_CONFIG.allExamPassPrice}`,
-                        en: `1-Year All-Exam Pass • ₹${PRICING_CONFIG.allExamPassPrice}`,
-                      })}{" "}
-                      <span className="font-bold text-verified">
-                        {t({
-                          mr: `(कोड: ₹${PRICING_CONFIG.allExamDiscountedPrice})`,
-                          semi: `(₹${PRICING_CONFIG.allExamDiscountedPrice} with Code)`,
-                          en: `(₹${PRICING_CONFIG.allExamDiscountedPrice} with Code)`,
-                        })}
-                      </span>
-                    </p>
-                    <p className="text-[11px] leading-snug text-ink-muted">
-                      {t({
-                        mr: "३६५ दिवस • सर्व २४ घटक, 3D लॅब्स व परीक्षा-निहाय PYQ पॅक्स",
-                        semi: "Unlocks all 24 topics, 3D Labs & Official PYQ Packs for 365 days",
-                        en: "Unlocks all 24 topics, 3D Labs & Official PYQ Packs for 365 days",
-                      })}
-                    </p>
-                  </div>
-                </div>
-                <Sparkles className="h-4 w-4 shrink-0 text-saffron-cta" />
-              </CardContent>
-            </Card>
-          </Link>
+            </div>
+            <Link
+              href="/upgrade"
+              className="inline-flex min-h-10 w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-saffron-cta px-4 py-2 text-xs font-extrabold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-saffron-hover active:scale-[0.97] touch-manipulation sm:w-auto"
+            >
+              <Crown className="h-3.5 w-3.5 shrink-0" />
+              {t({ mr: "पास घ्या", semi: "Get 1-Year Pass", en: "Get 1-Year Pass" })}
+            </Link>
+          </div>
         )}
-
-        <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[11px] text-slate-500">
-          <BookOpen className="mr-1 inline h-3.5 w-3.5 text-slate-400" />
-          {t({
-            mr: "मराठी व English Exam Terms सोबत सर्व २४ घटकांचा अचूक रोडमॅप.",
-            semi: "Structured Marathi + English Exam Terms roadmap across 24 core topics.",
-            en: "Complete 24-topic structured roadmap across Arithmetic & Reasoning.",
-          })}
-        </div>
       </div>
     </AppShell>
   );

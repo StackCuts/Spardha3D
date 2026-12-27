@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Calculator, Zap } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { FoundationMath3DStageLoader } from "@/components/three/FoundationMath3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -294,37 +293,19 @@ function FoundationInteractiveLab() {
 }
 
 export function FoundationMathLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={FOUNDATION_MATH_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D कसोटी टॉवर, VBODMAS पिरॅमिड व वर्ग-घन लॅब",
-                  semi: "Interactive 3D Divisibility, VBODMAS & Square-Cube Lab",
-                  en: "Interactive 3D Foundation Math Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <FoundationMath3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <FoundationInteractiveLab />
-
-      <ChapterGameArena deck={FOUNDATION_MATH_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D कसोटी टॉवर, VBODMAS पिरॅमिड व वर्ग-घन लॅब",
+        semi: "Interactive 3D Divisibility, VBODMAS & Square-Cube Lab",
+        en: "Interactive 3D Foundation Math Lab",
+      }}
+      stageContent={<FoundationMath3DStageLoader />}
+      modules={FOUNDATION_MATH_MODULES}
+      labContent={<FoundationInteractiveLab />}
+      gameDeck={FOUNDATION_MATH_GAME_DECK}
+    />
   );
 }

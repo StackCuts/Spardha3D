@@ -2,10 +2,8 @@
 
 import React, { useState } from "react";
 import { Layers, Sparkles } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { IndicesSurds3DStageLoader } from "@/components/three/IndicesSurds3DStageLoader";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ChapterMeta } from "@/lib/curriculum";
 import {
@@ -263,37 +261,19 @@ function IndicesSurdsMiniLab() {
 }
 
 export function IndicesSurdsLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={INDICES_SURDS_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D घातांक नियम, अनंत करणी व तुलना लॅब",
-                  semi: "Interactive 3D Exponent Laws & Surd Ranking Lab",
-                  en: "Interactive 3D Indices & Surds Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <IndicesSurds3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <IndicesSurdsMiniLab />
-
-      <ChapterGameArena deck={INDICES_SURDS_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D घातांक नियम, अनंत करणी व तुलना लॅब",
+        semi: "Interactive 3D Exponent Laws & Surd Ranking Lab",
+        en: "Interactive 3D Indices & Surds Lab",
+      }}
+      stageContent={<IndicesSurds3DStageLoader />}
+      modules={INDICES_SURDS_MODULES}
+      labContent={<IndicesSurdsMiniLab />}
+      gameDeck={INDICES_SURDS_GAME_DECK}
+    />
   );
 }

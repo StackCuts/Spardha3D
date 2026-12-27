@@ -42,7 +42,7 @@ export default function TermsPage() {
             </p>
             <h2 className="font-bold text-slate-900">4. Content Ownership</h2>
             <p>
-              All 3D visualizations, audio explanations, interactive practice modules, PYQ
+              All 3D visualizations, shortcut formula sheets, interactive practice modules, PYQ
               walkthroughs, and UI assets belong to {SITE_CONFIG.brandName} and may not be copied,
               scraped, or redistributed commercially.
             </p>

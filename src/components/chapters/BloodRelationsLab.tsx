@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { GitMerge, Users } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { BloodRelations3DStageLoader } from "@/components/three/BloodRelations3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -151,37 +150,19 @@ function BloodRelationsMiniLab() {
 }
 
 export function BloodRelationsLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={BLOOD_RELATIONS_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D पिढी चार्ट (G+2 ते G0) व सांकेतिक ΔG लॅब",
-                  semi: "Interactive 3D Family Generation Tree & ΔG Lab",
-                  en: "Interactive 3D Blood Relations Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <BloodRelations3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <BloodRelationsMiniLab />
-
-      <ChapterGameArena deck={BLOOD_RELATIONS_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D पिढी चार्ट (G+2 ते G0) व सांकेतिक ΔG लॅब",
+        semi: "Interactive 3D Family Generation Tree & ΔG Lab",
+        en: "Interactive 3D Blood Relations Lab",
+      }}
+      stageContent={<BloodRelations3DStageLoader />}
+      modules={BLOOD_RELATIONS_MODULES}
+      labContent={<BloodRelationsMiniLab />}
+      gameDeck={BLOOD_RELATIONS_GAME_DECK}
+    />
   );
 }

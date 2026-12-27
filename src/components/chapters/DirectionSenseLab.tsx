@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Compass } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { Direction3DStageLoader } from "@/components/three/Direction3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -111,37 +110,19 @@ function DirectionDisplacementMiniLab() {
 }
 
 export function DirectionSenseLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={DIRECTION_SENSE_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D होकायंत्र मार्ग व सूर्य-सावली सिम्युलेटर",
-                  semi: "Interactive 3D Compass Route & Sun/Shadow Lab",
-                  en: "Interactive 3D Compass & Shadow Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <Direction3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <DirectionDisplacementMiniLab />
-
-      <ChapterGameArena deck={DIRECTION_SENSE_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D होकायंत्र मार्ग व सूर्य-सावली सिम्युलेटर",
+        semi: "Interactive 3D Compass Route & Sun/Shadow Lab",
+        en: "Interactive 3D Compass & Shadow Lab",
+      }}
+      stageContent={<Direction3DStageLoader />}
+      modules={DIRECTION_SENSE_MODULES}
+      labContent={<DirectionDisplacementMiniLab />}
+      gameDeck={DIRECTION_SENSE_GAME_DECK}
+    />
   );
 }

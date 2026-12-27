@@ -79,8 +79,7 @@ export default function PricingPage() {
                 </span>
               </div>
               <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
-                Pay just ₹{PRICING_CONFIG.allExamDiscountedPrice} with ₹
-                {PRICING_CONFIG.couponDiscount} Ambassador Coupon Discount!
+                Save ₹{PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice} on Launch Offer — One-time payment, zero auto-renewal!
               </p>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-center gap-2">

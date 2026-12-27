@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { TrendingUp } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { Interest3DStageLoader } from "@/components/three/Interest3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -92,37 +91,19 @@ function SiCiDifferenceMiniLab() {
 }
 
 export function InterestLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={INTEREST_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D सरळव्याज vs चक्रवाढ वाढ व पास्कल ट्री लॅब",
-                  semi: "Interactive 3D SI vs CI Growth & Pascal Tree Lab",
-                  en: "Interactive 3D SI vs CI Growth Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <Interest3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <SiCiDifferenceMiniLab />
-
-      <ChapterGameArena deck={INTEREST_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D सरळव्याज vs चक्रवाढ वाढ व पास्कल ट्री लॅब",
+        semi: "Interactive 3D SI vs CI Growth & Pascal Tree Lab",
+        en: "Interactive 3D SI vs CI Growth Lab",
+      }}
+      stageContent={<Interest3DStageLoader />}
+      modules={INTEREST_MODULES}
+      labContent={<SiCiDifferenceMiniLab />}
+      gameDeck={INTEREST_GAME_DECK}
+    />
   );
 }

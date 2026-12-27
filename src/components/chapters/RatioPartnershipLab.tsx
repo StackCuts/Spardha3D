@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Layers } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { RatioMixture3DStageLoader } from "@/components/three/RatioMixture3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -147,37 +146,19 @@ function RatioMergeAndCoinsMiniLab() {
 }
 
 export function RatioPartnershipLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={RATIO_PARTNERSHIP_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D दूध-पाणी मिश्रण बीकर्स व भागीदारी नफा स्तंभ लॅब",
-                  semi: "Interactive 3D Mixture Beakers & Partnership Lab",
-                  en: "Interactive 3D Mixture & Partnership Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <RatioMixture3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <RatioMergeAndCoinsMiniLab />
-
-      <ChapterGameArena deck={RATIO_PARTNERSHIP_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D दूध-पाणी मिश्रण बीकर्स व भागीदारी नफा स्तंभ लॅब",
+        semi: "Interactive 3D Mixture Beakers & Partnership Lab",
+        en: "Interactive 3D Mixture & Partnership Lab",
+      }}
+      stageContent={<RatioMixture3DStageLoader />}
+      modules={RATIO_PARTNERSHIP_MODULES}
+      labContent={<RatioMergeAndCoinsMiniLab />}
+      gameDeck={RATIO_PARTNERSHIP_GAME_DECK}
+    />
   );
 }

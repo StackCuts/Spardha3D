@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Scale } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { Average3DStageLoader } from "@/components/three/Average3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -134,37 +133,19 @@ function AverageGiftAndSpeedMiniLab() {
 }
 
 export function AveragesLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={AVERAGE_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D समान वाटप ठोकळे व बदली गिफ्ट लॅब",
-                  semi: "Interactive 3D Average Leveling & Replacement Lab",
-                  en: "Interactive 3D Average Leveling Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <Average3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <AverageGiftAndSpeedMiniLab />
-
-      <ChapterGameArena deck={AVERAGE_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D समान वाटप ठोकळे व बदली गिफ्ट लॅब",
+        semi: "Interactive 3D Average Leveling & Replacement Lab",
+        en: "Interactive 3D Average Leveling Lab",
+      }}
+      stageContent={<Average3DStageLoader />}
+      modules={AVERAGE_MODULES}
+      labContent={<AverageGiftAndSpeedMiniLab />}
+      gameDeck={AVERAGE_GAME_DECK}
+    />
   );
 }

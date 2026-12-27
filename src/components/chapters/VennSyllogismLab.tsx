@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, CircleDot } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { VennSyllogism3DStageLoader } from "@/components/three/VennSyllogism3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -172,37 +171,19 @@ function SyllogismDecisionAndVennSolverMiniLab() {
 }
 
 export function VennSyllogismLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={VENN_SYLLOGISM_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D वेन आकृती व संच छेदन लॅब",
-                  semi: "Interactive 3D Venn Rings & Set Union Lab",
-                  en: "Interactive 3D Venn Diagrams & Syllogism Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <VennSyllogism3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <SyllogismDecisionAndVennSolverMiniLab />
-
-      <ChapterGameArena deck={VENN_SYLLOGISM_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D वेन आकृती व संच छेदन लॅब",
+        semi: "Interactive 3D Venn Rings & Set Union Lab",
+        en: "Interactive 3D Venn Diagrams & Syllogism Lab",
+      }}
+      stageContent={<VennSyllogism3DStageLoader />}
+      modules={VENN_SYLLOGISM_MODULES}
+      labContent={<SyllogismDecisionAndVennSolverMiniLab />}
+      gameDeck={VENN_SYLLOGISM_GAME_DECK}
+    />
   );
 }

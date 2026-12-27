@@ -2,10 +2,8 @@
 
 import React, { useState } from "react";
 import { Box, CircleDot } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { Mensuration3DStageLoader } from "@/components/three/Mensuration3DStageLoader";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ChapterMeta } from "@/lib/curriculum";
 import {
@@ -256,37 +254,19 @@ function MensurationMiniLab() {
 }
 
 export function MensurationAreaLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={MENSURATION_AREA_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D वर्तुळ रस्ता, दंडगोल-शंकू (3:1) व घन-इष्टिकाचिती लॅब",
-                  semi: "Interactive 3D Paths, Cylinder:Cone (3:1) & Solids Lab",
-                  en: "Interactive 3D Mensuration & Solids Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <Mensuration3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <MensurationMiniLab />
-
-      <ChapterGameArena deck={MENSURATION_AREA_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D वर्तुळ रस्ता, दंडगोल-शंकू (3:1) व घन-इष्टिकाचिती लॅब",
+        semi: "Interactive 3D Paths, Cylinder:Cone (3:1) & Solids Lab",
+        en: "Interactive 3D Mensuration & Solids Lab",
+      }}
+      stageContent={<Mensuration3DStageLoader />}
+      modules={MENSURATION_AREA_MODULES}
+      labContent={<MensurationMiniLab />}
+      gameDeck={MENSURATION_AREA_GAME_DECK}
+    />
   );
 }

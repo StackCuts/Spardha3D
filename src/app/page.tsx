@@ -3,20 +3,16 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   Box,
-  Calculator,
   CheckCircle2,
-  Compass,
   Crown,
   Download,
   Sparkles,
-  Zap,
 } from "lucide-react";
+import { BookCover } from "@/components/books/BookCover";
 import { PublicHeader } from "@/components/shell/PublicHeader";
 import { PublicFooter } from "@/components/shell/PublicFooter";
 import { usePwaInstall } from "@/components/pwa/PwaRegistrar";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n";
 import { PRICING_CONFIG } from "@/lib/site-config";
@@ -44,44 +40,43 @@ export default function LandingPage() {
 
             <h1 className="mx-auto max-w-3xl text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-balance">
               {t({
-                mr: "अंकगणित व बुद्धिमत्तेची भीती कायमची संपवा — शून्य पाया ते 3D शॉर्टकट!",
+                mr: "अंकगणित व बुद्धिमत्तेची भीती कायमची संपवा — आता खऱ्या पुस्तकासारख्या 3D अ‍ॅपमध्ये!",
                 semi: "Ankganit & Buddhimatta from Zero Foundation to 15-sec Exam Tricks",
-                en: "Master Ankganit & Reasoning with Interactive 3D & Dual Solutions",
+                en: "Master Ankganit & Reasoning with Interactive 3D Books & Dual Solutions",
               })}
             </h1>
 
             <p className="mx-auto max-w-2xl text-sm sm:text-base text-blue-100 leading-relaxed">
               {t({
-                mr: "१० वी नंतर गणित सुटलेल्या ग्रामीण व तालुका स्पर्धकांसाठी खास मराठी + English Terms 3D लर्निंग अ‍ॅप. प्रत्येक प्रश्नाचे २ हल: पद्धत १ (शून्य बेसिक) + पद्धत २ (१५-सेकंद ट्रिक).",
-                semi: "Built for Maharashtra Police Bharti, Talathi & MPSC aspirants — 24 Topics, 3D Visuals, Basic + Shortcut solutions & Official PYQs.",
-                en: "Designed for Maharashtra competitive aspirants: 24 structured chapters, interactive 3D labs, and official PYQ vaults.",
+                mr: "१० वी नंतर गणित सुटलेल्या ग्रामीण व तालुका स्पर्धकांसाठी खास मराठी + English Terms 3D पुस्तके. पानासारखे उलटून शिका: पद्धत १ (शून्य बेसिक) + पद्धत २ (१५-सेकंद ट्रिक).",
+                semi: "Built for Maharashtra Police Bharti, Talathi & MPSC aspirants — 4 Interactive Study Books, 3D Visuals, Basic + 15s Tricks & Official PYQs.",
+                en: "Designed for Maharashtra competitive aspirants: 4 structured hardcover digital books, interactive 3D labs, and official PYQ papers.",
               })}
             </p>
 
+            {/* Valid Direct Link CTAs (Zero Nested <Link><Button>) */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <Link href="/home">
-                <Button size="lg" variant="accent" className="font-extrabold">
-                  {t({
-                    mr: "मोफत डेमो सुरू करा",
-                    semi: "Try Free Starter Now",
-                    en: "Start Free Starter",
-                  })}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <Link
+                href="/home"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-saffron-cta px-6 text-base font-extrabold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-saffron-hover active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand touch-manipulation"
+              >
+                {t({
+                  mr: "मोफत अभ्यास टेबल उघडा",
+                  semi: "Try Free Starter Now",
+                  en: "Open Free Study Desk",
+                })}
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
-              <Link href="/books/buddhimatta/cubes-dice/">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white/30 bg-white/10 text-white hover:bg-white/20"
-                >
-                  <Box className="h-4 w-4" />
-                  {t({
-                    mr: "3D ठोकळा लॅब पहा",
-                    semi: "3D Dice Lab पहा",
-                    en: "Open 3D Dice Lab",
-                  })}
-                </Button>
+              <Link
+                href="/books/buddhimatta/cubes-dice/"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 text-base font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white touch-manipulation"
+              >
+                <Box className="h-4 w-4 shrink-0" />
+                {t({
+                  mr: "3D ठोकळा पुस्तक पहा",
+                  semi: "3D Dice Book पहा",
+                  en: "Open 3D Dice Book",
+                })}
               </Link>
             </div>
 
@@ -90,7 +85,7 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => void promptInstall()}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.97] cursor-pointer touch-manipulation"
                 >
                   <Download className="h-3.5 w-3.5 text-amber-200 shrink-0" />
                   {t({
@@ -106,19 +101,19 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-2xl grid-cols-3 gap-2 pt-3 text-center">
               <div className="rounded-xl bg-white/10 p-3">
                 <p className="text-lg sm:text-xl font-extrabold tabular-nums">
-                  {t({ mr: "24 घटक", semi: "24 Topics", en: "24 Topics" })}
+                  {t({ mr: "४ पुस्तके", semi: "4 Books", en: "4 Books" })}
                 </p>
                 <p className="text-[11px] text-blue-100">
                   {t({
-                    mr: "14 गणित + 10 बुद्धिमत्ता",
-                    semi: "14 Math + 10 Reasoning",
-                    en: "14 Math + 10 Reasoning",
+                    mr: "24 धडे + 12 PYQs",
+                    semi: "24 Ch. + 12 PYQs",
+                    en: "24 Ch. + 12 PYQs",
                   })}
                 </p>
               </div>
               <div className="rounded-xl bg-white/10 p-3">
                 <p className="text-lg sm:text-xl font-extrabold tabular-nums">
-                  {t({ mr: "2 पद्धती", semi: "2 Methods", en: "2 Methods" })}
+                  {t({ mr: "२ पद्धती", semi: "2 Methods", en: "2 Methods" })}
                 </p>
                 <p className="text-[11px] text-blue-100">
                   {t({
@@ -134,9 +129,9 @@ export default function LandingPage() {
                 </p>
                 <p className="text-[11px] text-blue-100 tabular-nums">
                   {t({
-                    mr: `कोडवर फक्त ₹${PRICING_CONFIG.allExamDiscountedPrice}`,
-                    semi: `Coupon वर ₹${PRICING_CONFIG.allExamDiscountedPrice}`,
-                    en: `₹${PRICING_CONFIG.allExamDiscountedPrice} with coupon`,
+                    mr: `मूळ ₹${PRICING_CONFIG.annualRegularPrice} • ३६५ दिवस`,
+                    semi: `Regular ₹${PRICING_CONFIG.annualRegularPrice} • 365d`,
+                    en: `Regular ₹${PRICING_CONFIG.annualRegularPrice} • 365d`,
                   })}
                 </p>
               </div>
@@ -144,31 +139,139 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Free Starter Cards */}
+        {/* 4 Hardcover Study Books Showcase */}
+        <section className="border-b border-book-edge bg-book-shelf/75 py-10 px-4">
+          <div className="mx-auto max-w-4xl space-y-5">
+            <div className="text-center space-y-1">
+              <h2 className="text-2xl font-extrabold tracking-tight text-ink">
+                {t({
+                  mr: "तुमच्या मोबाईलमधील ४ संपूर्ण स्पर्धा पुस्तके",
+                  semi: "Your 4 Complete Hardcover Study Books",
+                  en: "4 Complete Interactive Study Books in Your Pocket",
+                })}
+              </h2>
+              <p className="text-xs sm:text-sm text-ink-muted">
+                {t({
+                  mr: "कोणत्याही पुस्तकावर टॅप करून मोफत धडे व असली प्रश्नपत्रिका आत्ताच उघडून पहा (लॉगिन नको).",
+                  semi: "Tap any book cover below to try free starter chapters & official PYQ papers (No Login Required).",
+                  en: "Tap any book cover below to explore free chapters and official exam papers instantly.",
+                })}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+              <BookCover
+                href="/books/ankganit"
+                coverImageSrc="/covers/ankganit-cover.webp"
+                coverImageAlt={t({
+                  mr: "अंकगणित पुस्तक कव्हर",
+                  semi: "Ankganit Book Cover",
+                  en: "Arithmetic Book Cover",
+                })}
+                volumeBadge={t({ mr: "पुस्तक १", semi: "Book 1", en: "Book 1" })}
+                statusBadge={t({ mr: "धडा १ मोफत", semi: "Ch.1 Free", en: "Ch.1 Free" })}
+                title={t({ mr: "अंकगणित", semi: "अंकगणित", en: "Arithmetic" })}
+                subtitle={t({
+                  mr: "१४ धडे • शून्य पाया + १५s शॉर्टकट व 3D आकृत्या",
+                  semi: "14 Chapters • Zero Base + 15s Tricks",
+                  en: "14 Chapters • Zero Base + 15s Shortcuts",
+                })}
+                metaText={t({ mr: "१४ धडे", semi: "14 Ch.", en: "14 Ch." })}
+                ctaLabel={t({ mr: "उघडा", semi: "Open", en: "Open" })}
+                theme="cobalt"
+              />
+
+              <BookCover
+                href="/books/buddhimatta"
+                coverImageSrc="/covers/buddhimatta-cover.webp"
+                coverImageAlt={t({
+                  mr: "बुद्धिमत्ता पुस्तक कव्हर",
+                  semi: "Buddhimatta Book Cover",
+                  en: "Reasoning Book Cover",
+                })}
+                volumeBadge={t({ mr: "पुस्तक २", semi: "Book 2", en: "Book 2" })}
+                statusBadge={t({ mr: "फासा मोफत", semi: "Dice Free", en: "Dice Free" })}
+                title={t({ mr: "बुद्धिमत्ता", semi: "बुद्धिमत्ता (3D)", en: "Reasoning" })}
+                subtitle={t({
+                  mr: "१० धडे • पासे, घड्याळ, दिशा, नाते व वेन 3D",
+                  semi: "10 Chapters • 3D Dice, Clock & Puzzles",
+                  en: "10 Chapters • 3D Dice, Clock & Puzzles",
+                })}
+                metaText={t({ mr: "१० धडे", semi: "10 Ch.", en: "10 Ch." })}
+                ctaLabel={t({ mr: "उघडा", semi: "Open", en: "Open" })}
+                theme="emerald"
+              />
+
+              <BookCover
+                href="/books/pyqs"
+                coverImageSrc="/covers/pyqs-cover.webp"
+                coverImageAlt={t({
+                  mr: "असली PYQ पेपर्स कव्हर",
+                  semi: "Official PYQ Book Cover",
+                  en: "Official PYQ Book Cover",
+                })}
+                volumeBadge={t({ mr: "पुस्तक ३", semi: "Book 3", en: "Book 3" })}
+                statusBadge={t({ mr: "३ मोफत", semi: "3 Free", en: "3 Free" })}
+                title={t({ mr: "असली PYQ पेपर्स", semi: "असली PYQ पेपर्स", en: "Official PYQs" })}
+                subtitle={t({
+                  mr: "पोलीस भरती, तलाठी TCS व MPSC पेपर्स + टायमर",
+                  semi: "Police, Talathi & MPSC Papers + Timer",
+                  en: "Police, Talathi & MPSC Papers + Timer",
+                })}
+                metaText={t({ mr: "१२ पेपर्स", semi: "12 Sets", en: "12 Sets" })}
+                ctaLabel={t({ mr: "उघडा", semi: "Open", en: "Open" })}
+                theme="saffron"
+              />
+
+              <BookCover
+                href="/books/notes/ankganit"
+                coverImageSrc="/covers/notes-cover.webp"
+                coverImageAlt={t({
+                  mr: "शॉर्टकट सूत्रे कव्हर",
+                  semi: "Formula Book Cover",
+                  en: "Formula Book Cover",
+                })}
+                volumeBadge={t({ mr: "पुस्तक ४", semi: "Book 4", en: "Book 4" })}
+                statusBadge={t({ mr: "२ मोफत", semi: "2 Free", en: "2 Free" })}
+                title={t({ mr: "शॉर्टकट सूत्रे", semi: "शॉर्टकट सूत्रे", en: "Formula Book" })}
+                subtitle={t({
+                  mr: "२-मिनिट झटपट रिव्हिजन सूत्रे व सामान्य चुका",
+                  semi: "1-Page Formula Sheets & Exam Traps",
+                  en: "1-Page Cheat Sheets & Exam Traps",
+                })}
+                metaText={t({ mr: "२४ पाने", semi: "24 Sheets", en: "24 Sheets" })}
+                ctaLabel={t({ mr: "उघडा", semi: "Open", en: "Open" })}
+                theme="indigo"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Free Sample Pages Direct Opener */}
         <section className="mx-auto max-w-5xl px-4 py-10 space-y-5">
           <div className="text-center space-y-1">
             <h2 className="text-2xl font-extrabold tracking-tight text-ink">
               {t({
-                mr: "आधी मोफत वापरून पहा (No Login Required)",
-                semi: "Try Free First (No Login Required)",
-                en: "Try Free Before You Unlock (No Login Required)",
+                mr: "१ टॅपमध्ये मोफत सॅम्पल पाने उघडून पहा",
+                semi: "Try Free Pages Instantly (No Login Required)",
+                en: "Open Free Sample Pages in 1 Tap (No Login Required)",
               })}
             </h2>
             <p className="text-xs sm:text-sm text-ink-muted">
               {t({
-                mr: "थेट तुमच्या मोबाईलवर इंटरअ‍ॅक्टिव्ह 3D लॅब आणि सॅम्पल PYQ पेपर तपासा.",
-                semi: "Direct तुमच्या मोबाईलवर interactive 3D Lab आणि Sample PYQ Paper तपासा.",
-                en: "Test interactive 3D labs and sample official PYQ papers right on your phone.",
+                mr: "खऱ्या पुस्तकासारखी पाने उलटून 3D आकृती, १५s ट्रिक आणि असली पेपर स्वतः अनुभवा.",
+                semi: "Flip through real book pages, rotate 3D models, and solve official PYQs right now.",
+                en: "Turn real book pages, rotate 3D models, and test official PYQs on your phone.",
               })}
             </p>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Link href="/books/buddhimatta/cubes-dice/" className="block group">
-              <Card className="h-full border-emerald-200 transition-[border-color,transform] duration-150 ease-out hover:border-emerald-400 active:scale-[0.99]">
+              <Card className="h-full border-book-edge bg-book-paper transition-[border-color,transform] duration-150 ease-out hover:border-emerald-400 active:scale-[0.99]">
                 <CardContent className="p-4 space-y-2">
                   <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                    FREE • 3D Lab
+                    FREE • 3D Book
                   </span>
                   <h3 className="text-sm font-extrabold text-ink">
                     {t({
@@ -179,7 +282,7 @@ export default function LandingPage() {
                   </h3>
                   <p className="text-xs text-ink-muted leading-relaxed">
                     {t({
-                      mr: "मानक फासा फिरवून पहा आणि रंगीत घन कापण्याचे सूत्र शिका.",
+                      mr: "मानक फासा फिरवून पहा आणि रंगीत घन कापण्याचे सूत्र ५ पानांत शिका.",
                       semi: "Standard dice rotate करून पहा आणि painted cube shortcut शिका.",
                       en: "Rotate a standard 3D die and visualize painted-cube cutting formulas.",
                     })}
@@ -189,16 +292,16 @@ export default function LandingPage() {
             </Link>
 
             <Link href="/books/ankganit/foundation-math/" className="block group">
-              <Card className="h-full border-blue-200 transition-[border-color,transform] duration-150 ease-out hover:border-blue-400 active:scale-[0.99]">
+              <Card className="h-full border-book-edge bg-book-paper transition-[border-color,transform] duration-150 ease-out hover:border-blue-400 active:scale-[0.99]">
                 <CardContent className="p-4 space-y-2">
                   <span className="inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-800">
                     FREE • Zero Base
                   </span>
                   <h3 className="text-sm font-extrabold text-ink">
                     {t({
-                      mr: "पायाभूत गणित",
-                      semi: "Foundation Math",
-                      en: "Foundation Math",
+                      mr: "पायाभूत गणित (धडा ०१)",
+                      semi: "Foundation Math (Ch. 01)",
+                      en: "Foundation Math (Ch. 01)",
                     })}
                   </h3>
                   <p className="text-xs text-ink-muted leading-relaxed">
@@ -213,7 +316,7 @@ export default function LandingPage() {
             </Link>
 
             <Link href="/books/pyqs/police-2026-pune" className="block group">
-              <Card className="h-full border-orange-200 transition-[border-color,transform] duration-150 ease-out hover:border-orange-400 active:scale-[0.99]">
+              <Card className="h-full border-book-edge bg-book-paper transition-[border-color,transform] duration-150 ease-out hover:border-orange-400 active:scale-[0.99]">
                 <CardContent className="p-4 space-y-2">
                   <span className="inline-block rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-800">
                     FREE • 50 Qs Official
@@ -237,7 +340,7 @@ export default function LandingPage() {
             </Link>
 
             <Link href="/books/pyqs/mpsc-2024-sample" className="block group">
-              <Card className="h-full border-slate-300 transition-[border-color,transform] duration-150 ease-out hover:border-blue-400 active:scale-[0.99]">
+              <Card className="h-full border-book-edge bg-book-paper transition-[border-color,transform] duration-150 ease-out hover:border-blue-400 active:scale-[0.99]">
                 <CardContent className="p-4 space-y-2">
                   <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-800">
                     FREE • MPSC Demo
@@ -262,107 +365,20 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* 4 Main Library Pillar Summary */}
-        <section className="bg-white border-y border-slate-200 py-10 px-4">
-          <div className="mx-auto max-w-5xl space-y-5">
-            <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink">
-              {t({
-                mr: "एकाच स्पर्धा 3D पासमध्ये सर्वकाही",
-                semi: "Everything Included in One Spardha3D Pass",
-                en: "Everything Included in One Spardha3D Pass",
-              })}
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Card>
-                <CardContent className="p-5 space-y-1.5">
-                  <Calculator className="h-6 w-6 text-brand-action" />
-                  <h3 className="font-extrabold text-ink">
-                    {t({
-                      mr: "भाग १: अंकगणित (14 प्रकरणे)",
-                      semi: "Part I: Ankganit (14 Chapters)",
-                      en: "Part I: Arithmetic (14 Chapters)",
-                    })}
-                  </h3>
-                  <p className="text-xs text-ink-muted leading-relaxed">
-                    {t({
-                      mr: "शून्य पाया (पाढे/कसोट्या), संख्या पद्धती, लसावि-मसावि, टक्केवारी, नफा-तोटा, गुणोत्तर-वयवारी, व्याज, काळ-काम, रेल्वे व क्षेत्रफळ.",
-                      semi: "Foundation Math, Number System, LCM-HCF, Percentage, Profit-Loss, Ratio-Ages, Interest, Time-Work, Trains व Mensuration.",
-                      en: "Foundation Math, Number System, LCM-HCF, Percentages, Profit & Loss, Ratio, Ages, Interest, Time & Work, Trains, and Mensuration.",
-                    })}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-5 space-y-1.5">
-                  <Compass className="h-6 w-6 text-verified" />
-                  <h3 className="font-extrabold text-ink">
-                    {t({
-                      mr: "भाग २: बुद्धिमत्ता चाचणी (10 प्रकरणे)",
-                      semi: "Part II: Buddhimatta (10 Chapters)",
-                      en: "Part II: Reasoning (10 Chapters)",
-                    })}
-                  </h3>
-                  <p className="text-xs text-ink-muted leading-relaxed">
-                    {t({
-                      mr: "मालिका, कोडिंग, नातेसंबंध, दिशा, घड्याळ-कॅलेंडर, बैठक व्यवस्था, 3D ठोकळे-फासे, आकृत्या मोजणे व वेन आकृत्या.",
-                      semi: "Series, Coding, Blood Relations, Directions, Clock-Calendar, Seating, 3D Cubes-Dice, Counting Figures व Venn Diagrams.",
-                      en: "Series, Coding-Decoding, Blood Relations, Direction Sense, Clock & Calendar, Seating, 3D Cubes & Dice, Counting Figures, and Venn Diagrams.",
-                    })}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-5 space-y-1.5">
-                  <Award className="h-6 w-6 text-saffron-cta" />
-                  <h3 className="font-extrabold text-ink">
-                    {t({
-                      mr: "असली भरती PYQs + टायमर",
-                      semi: "Official Bharti PYQs + Timer",
-                      en: "Official Exam PYQs + Timer",
-                    })}
-                  </h3>
-                  <p className="text-xs text-ink-muted leading-relaxed">
-                    {t({
-                      mr: "पोलीस भरती, तलाठी/सरळसेवा TCS व MPSC Combine गट-ब/क चे पेपर विभाजन.",
-                      semi: "Police Bharti, Talathi/Saralseva TCS आणि MPSC Combine Group B/C चे 12 papers.",
-                      en: "12 structured PYQ sets across Police Bharti, Talathi / Saralseva (TCS), and MPSC Combine.",
-                    })}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-5 space-y-1.5">
-                  <Zap className="h-6 w-6 text-brand" />
-                  <h3 className="font-extrabold text-ink">
-                    {t({
-                      mr: "शॉर्टकट फॉर्म्युला व ट्रिक नोट्स",
-                      semi: "Shortcut Formula & Trick Notes",
-                      en: "Shortcut Formula & Trick Notes",
-                    })}
-                  </h3>
-                  <p className="text-xs text-ink-muted leading-relaxed">
-                    {t({
-                      mr: "परीक्षा हॉलमधील वेळ वाचवणाऱ्या १-पेज सूत्र शीट्स आणि सामान्य चुकांची यादी.",
-                      semi: "Exam hall मध्ये वेळ वाचवणाऱ्या 1-page formula sheets आणि common traps यादी.",
-                      en: "Crisp 1-page formula cheat sheets and common exam-hall trap checklists for fast revision.",
-                    })}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
         {/* Pricing Preview */}
-        <section className="mx-auto max-w-3xl px-4 py-10">
-          <Card className="border-2 border-brand-action bg-white">
-            <CardContent className="p-6 text-center space-y-3">
-              <div className="inline-flex items-center gap-1 rounded-full bg-saffron-soft px-3 py-1 text-xs font-extrabold text-orange-800">
+        <section className="mx-auto max-w-3xl px-4 pb-12 pt-2">
+          <div className="book-page-sheet overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="book-spine-groove pointer-events-none absolute inset-y-0 left-0 z-10 w-3.5"
+            />
+            <div className="p-6 pl-7 text-center space-y-3">
+              <div className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-saffron-soft px-3 py-1 text-xs font-extrabold text-saffron-hover">
                 <Crown className="h-3.5 w-3.5 shrink-0" />
                 {t({
-                  mr: "एक सामान्य पुस्तकापेक्षाही कमी किमतीत ३६५ दिवस अभ्यास!",
-                  semi: "एका सामान्य पुस्तकापेक्षाही कमी किमतीत 365 दिवस अभ्यास!",
-                  en: "365 Days of Full Access for Less Than a Single Printed Book!",
+                  mr: "एका छापील पुस्तकापेक्षाही कमी किमतीत संपूर्ण ४ पुस्तके — ३६५ दिवस!",
+                  semi: "एका छापील पुस्तकापेक्षाही कमी किमतीत संपूर्ण 4 पुस्तके — 365 दिवस!",
+                  en: "All 4 Interactive Study Books for 365 Days — Less Than One Printed Book!",
                 })}
               </div>
               <div className="flex items-baseline justify-center gap-2 tabular-nums">
@@ -372,32 +388,32 @@ export default function LandingPage() {
                 <span className="text-4xl font-extrabold text-ink">
                   ₹{PRICING_CONFIG.allExamPassPrice}
                 </span>
-                <span className="text-xs text-ink-muted">
+                <span className="text-xs font-semibold text-ink-muted">
                   / {PRICING_CONFIG.validityDays} Days
                 </span>
               </div>
               <p className="text-xs font-bold text-verified tabular-nums">
                 {t({
-                  mr: `अँबेसेडर कूपन कोडने ₹${PRICING_CONFIG.couponDiscount} सूट — फक्त ₹${PRICING_CONFIG.allExamDiscountedPrice}!`,
-                  semi: `Ambassador Coupon Code ने ₹${PRICING_CONFIG.couponDiscount} Off — फक्त ₹${PRICING_CONFIG.allExamDiscountedPrice}!`,
-                  en: `Save ₹${PRICING_CONFIG.couponDiscount} with Ambassador Coupon — Pay only ₹${PRICING_CONFIG.allExamDiscountedPrice}!`,
+                  mr: `थेट ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice} लॉन्च बचत • कोणतेही ऑटो-कटिंग नाही!`,
+                  semi: `थेट ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice} Launch Savings • Zero Auto-Renewal!`,
+                  en: `Save ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice} Instantly • One-Time Payment, Zero Auto-Renewal!`,
                 })}
               </p>
               <ul className="mx-auto max-w-md space-y-1.5 text-left text-xs text-ink-muted pt-2">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-verified shrink-0" />
                   {t({
-                    mr: "सर्व २४ घटक (१४ अंकगणित + १० बुद्धिमत्ता) व 3D लॅब्स",
-                    semi: "सर्व 24 Topics (14 Ankganit + 10 Buddhimatta) व 3D Labs",
-                    en: "All 24 chapters (14 Arithmetic + 10 Reasoning) with interactive 3D labs",
+                    mr: "पुस्तक १ व २: सर्व २४ धडे (१४ अंकगणित + १० बुद्धिमत्ता) ५-पन्नी 3D स्वरूपात",
+                    semi: "Books 1 & 2: All 24 Chapters (14 Math + 10 Reasoning) with 3D Labs",
+                    en: "Books 1 & 2: All 24 chapters (14 Arithmetic + 10 Reasoning) with 3D labs",
                   })}
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-verified shrink-0" />
                   {t({
-                    mr: "पोलीस भरती + तलाठी TCS + MPSC Combine PYQ संच",
-                    semi: "Police Bharti + Talathi TCS + MPSC Combine PYQ vault",
-                    en: "Official Police Bharti, Talathi TCS & MPSC Combine PYQ vault",
+                    mr: "पुस्तक ३ व ४: १२ असली भरती व MPSC PYQ पेपर्स + २४ शॉर्टकट सूत्र पाने",
+                    semi: "Books 3 & 4: 12 Official PYQ Papers + 24 1-Page Formula Sheets",
+                    en: "Books 3 & 4: 12 Official PYQ Papers + 24 1-Page Formula Sheets",
                   })}
                 </li>
                 <li className="flex items-center gap-2">
@@ -410,18 +426,20 @@ export default function LandingPage() {
                 </li>
               </ul>
               <div className="pt-2">
-                <Link href="/upgrade">
-                  <Button size="lg" variant="accent" className="w-full sm:w-auto px-8 tabular-nums">
-                    {t({
-                      mr: `1-Year Pass अनलॉक करा (₹${PRICING_CONFIG.allExamPassPrice})`,
-                      semi: `Unlock 1-Year Pass (₹${PRICING_CONFIG.allExamPassPrice})`,
-                      en: `Unlock 1-Year Pass (₹${PRICING_CONFIG.allExamPassPrice})`,
-                    })}
-                  </Button>
+                <Link
+                  href="/upgrade"
+                  className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-saffron-cta px-8 text-base font-extrabold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-saffron-hover active:scale-[0.98] tabular-nums touch-manipulation"
+                >
+                  <Crown className="h-4 w-4 shrink-0" />
+                  {t({
+                    mr: `संपूर्ण ४ पुस्तके अनलॉक करा (₹${PRICING_CONFIG.allExamPassPrice})`,
+                    semi: `Unlock All 4 Books (₹${PRICING_CONFIG.allExamPassPrice})`,
+                    en: `Unlock All 4 Books (₹${PRICING_CONFIG.allExamPassPrice})`,
+                  })}
                 </Link>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </section>
       </main>
 

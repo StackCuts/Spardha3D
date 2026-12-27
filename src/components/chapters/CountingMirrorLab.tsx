@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { FlipHorizontal2, Grid3X3 } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { CountingMirror3DStageLoader } from "@/components/three/CountingMirror3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -167,37 +166,19 @@ function FigureCounterAndReflectionMiniLab() {
 }
 
 export function CountingMirrorLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={COUNTING_MIRROR_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D त्रिकोण स्लायसर व आरसा-पाणी प्रतिबिंब लॅब",
-                  semi: "Interactive 3D Triangle Layers & Mirror/Water Reflection Lab",
-                  en: "Interactive 3D Counting Figures & Reflection Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <CountingMirror3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <FigureCounterAndReflectionMiniLab />
-
-      <ChapterGameArena deck={COUNTING_MIRROR_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D त्रिकोण स्लायसर व आरसा-पाणी प्रतिबिंब लॅब",
+        semi: "Interactive 3D Triangle Layers & Mirror/Water Reflection Lab",
+        en: "Interactive 3D Counting Figures & Reflection Lab",
+      }}
+      stageContent={<CountingMirror3DStageLoader />}
+      modules={COUNTING_MIRROR_MODULES}
+      labContent={<FigureCounterAndReflectionMiniLab />}
+      gameDeck={COUNTING_MIRROR_GAME_DECK}
+    />
   );
 }

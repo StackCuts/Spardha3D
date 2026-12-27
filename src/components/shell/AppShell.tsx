@@ -233,9 +233,9 @@ export function AppShell({
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
                     <Sparkles className="h-3 w-3" />
                     {t({
-                      mr: `कूपनसह ₹${PRICING_CONFIG.allExamDiscountedPrice}`,
-                      semi: `₹${PRICING_CONFIG.allExamDiscountedPrice} Coupon ने`,
-                      en: `₹${PRICING_CONFIG.allExamDiscountedPrice} with Coupon`,
+                      mr: `थेट ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice} बचत`,
+                      semi: `Save ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice}`,
+                      en: `Save ₹${PRICING_CONFIG.annualRegularPrice - PRICING_CONFIG.allExamPassPrice}`,
                     })}
                   </span>
                 </div>

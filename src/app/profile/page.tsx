@@ -133,7 +133,11 @@ export default function ProfilePage() {
   const openEditor = () => {
     setDraftName(profile.name);
     setDraftPhone(profile.phone ?? "");
-    setDraftDistrict(profile.district || "Maharashtra");
+    const normalizedDistrict =
+      profile.district === "Ahmednagar"
+        ? "Ahilyanagar"
+        : profile.district || "Maharashtra";
+    setDraftDistrict(normalizedDistrict);
     setEditError(null);
     setCloudError(false);
     setEditing(true);
@@ -215,12 +219,16 @@ export default function ProfilePage() {
 
   return (
     <AppShell
-      title={t({ mr: "प्रोफाइल", semi: "Profile", en: "Profile" })}
+      title={t({ mr: "अभ्यास नोंदवही (प्रोफाइल)", semi: "Study Passbook", en: "Study Passbook" })}
     >
-      <div className="space-y-4 p-4 pb-8">
-        {/* Account & Profile Card */}
-        <Card className="border-slate-200 bg-white">
-          <CardContent className="space-y-3 p-4">
+      <div className="space-y-4 p-3.5 pb-8 sm:p-4">
+        {/* Account & Student Passbook Card */}
+        <Card className="relative overflow-hidden border-book-edge bg-book-paper shadow-none">
+          <div
+            aria-hidden="true"
+            className="book-spine-groove pointer-events-none absolute inset-y-0 left-0 z-10 w-3"
+          />
+          <CardContent className="space-y-3 p-4 pl-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#1D4ED8] text-white">
@@ -477,7 +485,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Stats & Badges Card */}
-        <Card className="border-slate-200 bg-white">
+        <Card className="border-book-edge bg-book-paper shadow-none">
           <CardContent className="space-y-3 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
@@ -537,7 +545,7 @@ export default function ProfilePage() {
         </Card>
 
         {/* Language, Install, Cloud Sync & Reset */}
-        <Card className="border-slate-200 bg-white">
+        <Card className="border-book-edge bg-book-paper shadow-none">
           <CardContent className="space-y-3 p-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-700">
@@ -782,10 +790,10 @@ export default function ProfilePage() {
             </CardContent>
           </Card>
         ) : (
-          <Card className="border-blue-200/80 bg-brand-soft/60">
+          <Card className="border-orange-200 bg-saffron-soft/80 shadow-none">
             <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-start gap-2.5">
-                <Crown className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                <Crown className="mt-0.5 h-5 w-5 shrink-0 text-saffron-cta" />
                 <div className="min-w-0">
                   <p className="text-xs font-extrabold tabular-nums text-ink">
                     {t({
@@ -794,20 +802,21 @@ export default function ProfilePage() {
                       en: `Spardha3D 1-Year Pass • ₹${PRICING_CONFIG.allExamPassPrice} (Regular ₹${PRICING_CONFIG.annualRegularPrice})`,
                     })}
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-snug tabular-nums text-slate-600">
+                  <p className="mt-0.5 text-[11px] leading-snug tabular-nums text-ink-muted">
                     {t({
-                      mr: `अ‍ॅम्बेसेडर कूपनने ₹${PRICING_CONFIG.couponDiscount} सूट (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} दिवस`,
-                      semi: `Ambassador coupon ने ₹${PRICING_CONFIG.couponDiscount} off (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} Days`,
-                      en: `₹${PRICING_CONFIG.couponDiscount} off with Ambassador coupon (₹${PRICING_CONFIG.allExamDiscountedPrice}) • ${PRICING_CONFIG.validityDays} Days`,
+                      mr: `${PRICING_CONFIG.validityDays} दिवस • सर्व ४ पुस्तके, २४ धडे व १२ असली PYQ पेपर्स अनलॉक`,
+                      semi: `${PRICING_CONFIG.validityDays} Days • All 4 Books, 24 Chapters & 12 Official PYQs`,
+                      en: `${PRICING_CONFIG.validityDays} Days • All 4 Books, 24 Chapters & 12 Official PYQs`,
                     })}
                   </p>
                 </div>
               </div>
               <Link
-                href="/pricing"
-                className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 text-xs font-bold text-ink transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50 touch-manipulation"
+                href="/upgrade"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-saffron-cta px-4 text-xs font-extrabold text-white transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] hover:bg-saffron-hover touch-manipulation"
               >
-                {t({ mr: "किंमत पहा", semi: "Pricing", en: "Pricing" })}
+                <Crown className="h-3.5 w-3.5 shrink-0" />
+                {t({ mr: "पास अनलॉक करा", semi: "Unlock Pass", en: "Unlock Pass" })}
               </Link>
             </CardContent>
           </Card>

@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Box, RotateCw } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { DiceCubeStageLoader } from "@/components/three/DiceCubeStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -252,37 +251,19 @@ function CubesDiceMiniLab() {
 }
 
 export function CubesDiceLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={CUBES_DICE_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D ठोकळे, उघडलेला फासा (Net) व कापलेला घन लॅब",
-                  semi: "Interactive 3D Dice, Open Cube Net & Cut Cube Lab",
-                  en: "Interactive 3D Dice, Net & Painted Cube Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <DiceCubeStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <CubesDiceMiniLab />
-
-      <ChapterGameArena deck={CUBES_DICE_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D ठोकळे, उघडलेला फासा (Net) व कापलेला घन लॅब",
+        semi: "Interactive 3D Dice, Open Cube Net & Cut Cube Lab",
+        en: "Interactive 3D Dice, Net & Painted Cube Lab",
+      }}
+      stageContent={<DiceCubeStageLoader />}
+      modules={CUBES_DICE_MODULES}
+      labContent={<CubesDiceMiniLab />}
+      gameDeck={CUBES_DICE_GAME_DECK}
+    />
   );
 }

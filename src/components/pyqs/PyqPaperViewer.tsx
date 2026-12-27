@@ -65,6 +65,23 @@ function getMarkButtonsForMax(maxMarks: number): number[] {
   return [0, 1, 2, 3, maxMarks];
 }
 
+function formatExamButtonDuration(minutes: number): LocalizedText {
+  if (minutes >= 60 && minutes % 60 === 0) {
+    const hrs = minutes / 60;
+    const mrHrs = String(hrs).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d);
+    return { mr: `${mrHrs} तास`, semi: `${hrs}h`, en: `${hrs}h` };
+  }
+  if (minutes > 60) {
+    const hrs = Math.floor(minutes / 60);
+    const rem = minutes % 60;
+    const mrHrs = String(hrs).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d);
+    const mrRem = String(rem).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d);
+    return { mr: `${mrHrs} ता. ${mrRem} मि.`, semi: `${hrs}h ${rem}m`, en: `${hrs}h ${rem}m` };
+  }
+  const mrMin = String(minutes).replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)] ?? d);
+  return { mr: `${mrMin} मि.`, semi: `${minutes}m`, en: `${minutes}m` };
+}
+
 function formatMarkValue(val: number): string {
   if (val === 0.5) return "½";
   if (val === 1.5) return "1½";
@@ -250,35 +267,31 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
       backHref="/books/pyqs"
       title={`${t(paper.session)} • ${subjectLabel}`}
     >
-      <div className="space-y-4 p-4 pb-8">
-        {/* Official Exam Header Card */}
-        <Card className="overflow-hidden border-0 shadow-none">
+      <div className="space-y-4 p-3.5 pb-8 sm:p-4">
+        {/* Authentic Printed Government Question Paper Booklet Masthead */}
+        <article className="book-page-sheet overflow-hidden">
           <div
-            className={`p-5 text-white ${
-              paper.subject === "police"
-                ? "bg-gradient-to-br from-amber-600 via-orange-600 to-rose-600"
-                : paper.subject === "talathi"
-                  ? "bg-gradient-to-br from-indigo-700 via-blue-700 to-sky-600"
-                  : "bg-gradient-to-br from-emerald-800 via-teal-700 to-cyan-700"
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-                <FileText className="h-3 w-3" />
+            aria-hidden="true"
+            className="book-spine-groove pointer-events-none absolute inset-y-0 left-0 z-20 w-3.5"
+          />
+          <div className="pl-5 pr-4 py-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-double border-book-edge pb-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-saffron-soft px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-saffron-hover">
+                <FileText className="h-3 w-3 shrink-0" />
                 {paper.paperCode}
               </span>
-              <span className="rounded-full bg-amber-400/95 px-2.5 py-0.5 text-[11px] font-extrabold text-slate-950">
+              <span className="rounded-full border border-book-edge bg-book-paper-tint px-2.5 py-0.5 text-[11px] font-extrabold text-ink tabular-nums">
                 {paper.maxMarks}{" "}
                 {t({ mr: "गुण", semi: "Marks", en: "Marks" })}
               </span>
             </div>
 
-            <h1 className="mt-2.5 text-xl font-extrabold tracking-tight">
+            <h1 className="text-lg sm:text-xl font-extrabold leading-snug tracking-[-0.015em] text-ink">
               {t(paper.session)} — {subjectLabel}
             </h1>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs font-semibold text-ink-muted">
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" />
+                <Clock className="h-3.5 w-3.5 text-saffron-cta" />
                 {paper.durationMinutes === 135
                   ? t({ mr: "वेळ: २ तास १५ मि.", semi: "Time: 2h 15m", en: "Time: 2h 15m" })
                   : paper.durationMinutes >= 60 && paper.durationMinutes % 60 === 0
@@ -298,34 +311,34 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
             </div>
 
             {/* Pen & Paper Workflow Tip */}
-            <div className="mt-3 flex items-start gap-2 rounded-xl bg-white/15 px-3 py-2 text-[11px] leading-relaxed text-white/95">
-              <PenTool className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+            <div className="flex items-start gap-2 rounded-xl border border-book-edge bg-book-paper-tint px-3 py-2 text-[11px] leading-relaxed text-ink">
+              <PenTool className="mt-0.5 h-3.5 w-3.5 shrink-0 text-saffron-cta" />
               <span>
                 {t({
-                  mr: `वही-पेन सोबत ठेवा: प्रश्न वहीत सोडवा, येथे अंतिम उत्तर तपासा आणि ${paper.maxMarks} पैकी गुण नोंदवा!`,
-                  semi: `Pen & Paper Tip: प्रश्न वहीत सोडवा, येथे final answer तपासा आणि ${paper.maxMarks} पैकी स्वतःचे गुण नोंदवा!`,
-                  en: `Pen & Paper Hybrid: Solve in your notebook, check final answers here, and track your live ${paper.maxMarks}-mark score!`,
+                  mr: `वही-पेन सोबत ठेवा: प्रश्न वहीत सोडवा, येथे पर्याय निवडा व ${paper.maxMarks} पैकी गुण नोंदवा!`,
+                  semi: `Pen & Paper Tip: प्रश्न वहीत सोडवा, येथे final answer तपासा आणि ${paper.maxMarks} पैकी गुण नोंदवा!`,
+                  en: `Pen & Paper Hybrid: Solve in your notebook, check answers here, and track your live ${paper.maxMarks}-mark score!`,
                 })}
               </span>
             </div>
 
             {paper.specialNote && (
-              <div className="mt-2 rounded-xl bg-amber-400/20 px-3 py-2 text-[11px] font-semibold text-amber-100">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] font-semibold text-amber-950">
                 {t(paper.specialNote)}
               </div>
             )}
 
-            {/* Collapsible Official Board Notes */}
+            {/* Collapsible Official Exam Instructions */}
             <button
               type="button"
               onClick={() => setShowInstructions((v) => !v)}
-              className="mt-2.5 flex w-full items-center justify-between rounded-xl bg-white/15 px-3 py-2 text-left text-xs font-bold text-white transition-colors hover:bg-white/20"
+              className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-book-edge bg-white px-3 py-2 text-left text-xs font-extrabold text-ink transition-colors hover:bg-book-paper-tint"
             >
               <span>
                 {t({
-                  mr: "बोर्ड परीक्षेच्या अधिकृत सूचना (Notes i–iv)",
-                  semi: "Official Board Instructions (Notes i–iv)",
-                  en: "Official Board Instructions (Notes i–iv)",
+                  mr: "प्रश्नपत्रिकेच्या अधिकृत सूचना (Instructions)",
+                  semi: "Official Paper Instructions",
+                  en: "Official Paper Instructions",
                 })}
               </span>
               {showInstructions ? (
@@ -336,17 +349,17 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
             </button>
 
             {showInstructions && (
-              <ul className="mt-2 space-y-1.5 rounded-xl bg-slate-950/25 p-3 text-xs leading-relaxed text-white/95">
+              <ul className="space-y-1.5 rounded-xl border border-book-edge bg-book-paper-tint p-3 text-xs leading-relaxed text-ink">
                 {paper.boardNotes.map((note, idx) => (
                   <li key={idx}>{t(note)}</li>
                 ))}
               </ul>
             )}
           </div>
-        </Card>
+        </article>
 
-        {/* Sticky Mode Switcher + Live 40-Mark Score + Section Jump Bar */}
-        <div className="sticky top-14 z-30 -mx-4 border-b border-slate-200/90 bg-slate-50/95 px-4 py-2.5 backdrop-blur-md">
+        {/* Sticky Mode Switcher + Live Score + Section Jump Bar */}
+        <div className="sticky top-14 z-30 -mx-3.5 sm:-mx-4 border-y border-book-edge bg-book-paper/95 px-3.5 sm:px-4 py-2.5 backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Study vs Exam toggle */}
             <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs">
@@ -372,9 +385,11 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
                 }`}
               >
                 <Timer className="h-3.5 w-3.5" />
-                {paper.durationMinutes === 135
-                  ? t({ mr: "टेस्ट (२ तास १५ मि.)", semi: "Exam (2h 15m)", en: "Exam (2h 15m)" })
-                  : t({ mr: "टेस्ट (२ तास)", semi: "Exam (2h)", en: "Exam (2h)" })}
+                {t({
+                  mr: `टेस्ट (${formatExamButtonDuration(paper.durationMinutes).mr})`,
+                  semi: `Exam (${formatExamButtonDuration(paper.durationMinutes).semi})`,
+                  en: `Exam (${formatExamButtonDuration(paper.durationMinutes).en})`,
+                })}
               </button>
             </div>
 
@@ -383,9 +398,9 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
               <span
                 className="inline-flex items-center gap-1 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-extrabold text-amber-950 tabular-nums"
                 title={t({
-                  mr: "बोर्ड नियमानुसार कमाल गुण मर्यादेसह स्कोअर",
-                  semi: "Live SSC Board score with section caps",
-                  en: "Live SSC Board score (with section caps)",
+                  mr: "परीक्षा नियमानुसार कमाल गुण मर्यादेसह लाईव्ह स्कोअर",
+                  semi: "Live exam score with section caps",
+                  en: "Live exam score (with section caps)",
                 })}
               >
                 <Award className="h-3.5 w-3.5 text-amber-600" />
@@ -431,12 +446,12 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
           </div>
 
           {/* Section Jump Chips */}
-          <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {paper.sections.map((sec) => (
               <a
                 key={sec.id}
                 href={`#sec-${sec.id}`}
-                className="shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
+                className="shrink-0 rounded-full border border-book-edge bg-white px-2.5 py-1 text-[11px] font-bold text-ink hover:border-saffron-cta hover:bg-saffron-soft"
               >
                 {sec.shortNav}
               </a>
@@ -444,7 +459,7 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
           </div>
         </div>
 
-        {/* All Board Paper Sections */}
+        {/* All Question Paper Sections */}
         <div className="space-y-6">
           {paper.sections.map((section) => {
             const secEarned = sectionScores[section.id] ?? 0;
@@ -455,18 +470,18 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
                 className="scroll-mt-36 space-y-3"
               >
                 {/* Section Heading Bar */}
-                <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-2xs">
+                <div className="rounded-2xl border border-book-edge bg-book-paper px-4 py-3">
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
+                    <h2 className="text-sm font-extrabold text-ink sm:text-base">
                       {t(section.title)}
                     </h2>
-                    <span className="shrink-0 rounded-lg bg-slate-900 px-2 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
+                    <span className="shrink-0 rounded-lg bg-ink px-2 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
                       {formatMarkValue(secEarned)}/{section.totalMarks}{" "}
                       {t({ mr: "गुण", semi: "M", en: "M" })}
                     </span>
                   </div>
                   {section.instruction && (
-                    <p className="mt-1 text-xs font-medium text-emerald-700">
+                    <p className="mt-1 text-xs font-medium text-verified">
                       {t(section.instruction)}
                     </p>
                   )}
@@ -561,8 +576,8 @@ export function PyqPaperViewer({ paper }: { paper: PyqPaper }) {
                   <p className="text-sm font-extrabold text-slate-900">
                     {practiced
                       ? t({
-                          mr: "हा बोर्ड पेपर सराव पूर्ण म्हणून नोंदवला आहे!",
-                          semi: "हा बोर्ड पेपर Practiced म्हणून नोंदवला आहे!",
+                          mr: "ही प्रश्नपत्रिका सराव पूर्ण म्हणून नोंदवली आहे!",
+                          semi: "हा PYQ पेपर Practiced म्हणून नोंदवला आहे!",
                           en: "Paper marked as practiced!",
                         })
                       : t({
@@ -679,7 +694,7 @@ function QuestionCard({
     textCheckResults!.every((r) => r === "correct");
 
   return (
-    <Card className="overflow-hidden border-slate-200/90 bg-white shadow-2xs">
+    <Card className="overflow-hidden border-book-edge bg-book-paper shadow-2xs">
       <CardContent className="space-y-3 p-4">
         {/* Top Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1095,7 +1110,7 @@ function QuestionCard({
             {/* Official Marking Scheme */}
             <div className="rounded-xl bg-amber-50/90 px-3 py-2 text-xs text-amber-950 border border-amber-200/80">
               <span className="mr-1.5 font-extrabold text-amber-800">
-                {t({ mr: "बोर्ड गुण विभागणी:", semi: "Marking Scheme:", en: "Marking Scheme:" })}
+                {t({ mr: "गुण विभागणी व टिप:", semi: "Marking & Tip:", en: "Marking & Tip:" })}
               </span>
               <RichMathText text={t(question.markingScheme)} className="inline" />
             </div>

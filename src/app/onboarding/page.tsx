@@ -18,10 +18,11 @@ const DISTRICTS = [
   "Chh. Sambhajinagar",
   "Nagpur",
   "Solapur",
-  "Ahmednagar",
+  "Ahilyanagar",
   "Thane",
   "Sangli",
   "Amravati",
+  "Jalgaon",
   "Other Maharashtra",
 ];
 

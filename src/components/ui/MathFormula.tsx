@@ -32,7 +32,7 @@ export function MathFormula({
     <span
       className={cn(
         display
-          ? "block w-full overflow-x-auto py-1 text-[0.86em] sm:text-base"
+          ? "no-scrollbar block w-full overflow-x-auto py-1 text-[0.78em] sm:text-[0.95em] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           : "inline-block align-middle leading-normal",
         className
       )}

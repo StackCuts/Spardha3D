@@ -2,10 +2,8 @@
 
 import React, { useState } from "react";
 import { BellRing, DivideSquare } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { LcmHcf3DStageLoader } from "@/components/three/LcmHcf3DStageLoader";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ChapterMeta } from "@/lib/curriculum";
 import { LCM_HCF_GAME_DECK, LCM_HCF_MODULES } from "@/lib/chapters/lcm-hcf";
@@ -266,37 +264,19 @@ function LcmHcfMiniLab() {
 }
 
 export function LcmHcfLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={LCM_HCF_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D घंटा एकत्रीकरण (LCM), चौरस फरशा (HCF) व समतोल लॅब",
-                  semi: "Interactive 3D Sync Rings (LCM) & Square Tiles (HCF) Lab",
-                  en: "Interactive 3D LCM & HCF Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <LcmHcf3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <LcmHcfMiniLab />
-
-      <ChapterGameArena deck={LCM_HCF_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D घंटा एकत्रीकरण (LCM), चौरस फरशा (HCF) व समतोल लॅब",
+        semi: "Interactive 3D Sync Rings (LCM) & Square Tiles (HCF) Lab",
+        en: "Interactive 3D LCM & HCF Lab",
+      }}
+      stageContent={<LcmHcf3DStageLoader />}
+      modules={LCM_HCF_MODULES}
+      labContent={<LcmHcfMiniLab />}
+      gameDeck={LCM_HCF_GAME_DECK}
+    />
   );
 }

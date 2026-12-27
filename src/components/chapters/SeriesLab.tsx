@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { ListOrdered, Sparkles } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { Series3DStageLoader } from "@/components/three/Series3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -193,37 +192,19 @@ function SeriesLadderAndRhythmMiniLab() {
 }
 
 export function SeriesLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={SERIES_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D पायरी पद्धत (Δ₁/Δ₂) व वर्ग-घन टॉवर लॅब",
-                  semi: "Interactive 3D Difference Ladder & Power Tower Lab",
-                  en: "Interactive 3D Series Visualization Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <Series3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <SeriesLadderAndRhythmMiniLab />
-
-      <ChapterGameArena deck={SERIES_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D पायरी पद्धत (Δ₁/Δ₂) व वर्ग-घन टॉवर लॅब",
+        semi: "Interactive 3D Difference Ladder & Power Tower Lab",
+        en: "Interactive 3D Series Visualization Lab",
+      }}
+      stageContent={<Series3DStageLoader />}
+      modules={SERIES_MODULES}
+      labContent={<SeriesLadderAndRhythmMiniLab />}
+      gameDeck={SERIES_GAME_DECK}
+    />
   );
 }

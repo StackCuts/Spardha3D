@@ -2,10 +2,8 @@
 
 import React, { useState } from "react";
 import { Repeat, Scale } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { FractionsDecimals3DStageLoader } from "@/components/three/FractionsDecimals3DStageLoader";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ChapterMeta } from "@/lib/curriculum";
 import {
@@ -246,37 +244,19 @@ function FractionsDecimalsMiniLab() {
 }
 
 export function FractionsDecimalsLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={FRACTIONS_DECIMALS_MODULES}
-        accentColor="indigo"
-      >
-        <Card className="border-indigo-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D अपूर्णांक तुलना व आवर्ती दशांश (9/90) लॅब",
-                  semi: "Interactive 3D Fraction Bars & Recurring (9/90) Lab",
-                  en: "Interactive 3D Fractions & Decimals Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <FractionsDecimals3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <FractionsDecimalsMiniLab />
-
-      <ChapterGameArena deck={FRACTIONS_DECIMALS_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="ankganit"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D अपूर्णांक तुलना व आवर्ती दशांश (9/90) लॅब",
+        semi: "Interactive 3D Fraction Bars & Recurring (9/90) Lab",
+        en: "Interactive 3D Fractions & Decimals Lab",
+      }}
+      stageContent={<FractionsDecimals3DStageLoader />}
+      modules={FRACTIONS_DECIMALS_MODULES}
+      labContent={<FractionsDecimalsMiniLab />}
+      gameDeck={FRACTIONS_DECIMALS_GAME_DECK}
+    />
   );
 }

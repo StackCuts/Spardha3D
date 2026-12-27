@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Binary, KeyRound } from "lucide-react";
-import { ChapterGameArena } from "@/components/chapters/ChapterGameArena";
-import { ChapterModulesDeck } from "@/components/chapters/ChapterModulesDeck";
+import { ChapterBookReader } from "@/components/chapters/ChapterBookReader";
 import { CodingDecoding3DStageLoader } from "@/components/three/CodingDecoding3DStageLoader";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -137,37 +136,19 @@ function AlphabetSumAndOppositeMiniLab() {
 }
 
 export function CodingDecodingLab({ chapter }: { chapter: ChapterMeta }) {
-  const { t } = useLanguage();
-
   return (
-    <div className="space-y-4">
-      <ChapterModulesDeck
-        chapter={chapter}
-        modules={CODING_DECODING_MODULES}
-        accentColor="emerald"
-      >
-        <Card className="border-emerald-200 bg-white shadow-xs">
-          <CardContent className="p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold text-slate-900">
-                {t({
-                  mr: "3D EJOTY पाढे व विरुद्ध अक्षरे (बेरीज २७) लॅब",
-                  semi: "Interactive 3D EJOTY Shift & Opposite Pair Lab",
-                  en: "Interactive 3D Coding-Decoding Lab",
-                })}
-              </h2>
-              <Badge variant="success" className="text-[10px]">
-                3D Live
-              </Badge>
-            </div>
-            <CodingDecoding3DStageLoader />
-          </CardContent>
-        </Card>
-      </ChapterModulesDeck>
-
-      <AlphabetSumAndOppositeMiniLab />
-
-      <ChapterGameArena deck={CODING_DECODING_GAME_DECK} />
-    </div>
+    <ChapterBookReader
+      bookId="buddhimatta"
+      chapter={chapter}
+      stageTitle={{
+        mr: "3D EJOTY पाढे व विरुद्ध अक्षरे (बेरीज २७) लॅब",
+        semi: "Interactive 3D EJOTY Shift & Opposite Pair Lab",
+        en: "Interactive 3D Coding-Decoding Lab",
+      }}
+      stageContent={<CodingDecoding3DStageLoader />}
+      modules={CODING_DECODING_MODULES}
+      labContent={<AlphabetSumAndOppositeMiniLab />}
+      gameDeck={CODING_DECODING_GAME_DECK}
+    />
   );
 }
